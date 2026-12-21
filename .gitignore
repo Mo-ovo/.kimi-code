@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kimi Code local runtime and machine state
+bin/
+cache/
+logs/
+sessions/
+telemetry/
+updates/
+workspace-trust/
+device_id
+region.json
+workspaces.json
