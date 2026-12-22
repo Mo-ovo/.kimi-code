@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.1.1",
+  "package_hash": "b10786a23c759e7b9eb6db7540ffac28865fb658c05d2776840c6402ba41eb6f",
+  "fix": {
+    "error": "pluginService.listPlugins rejected source=local; allowed values are local-path, zip-url, and github",
+    "cause": "The deployment tool wrote an invalid local source value to plugins/installed.json",
+    "change": "Write and verify source=local-path for source-directory deployments",
+    "regression_test": "test_invalid_registry_source_is_detected"
+  },
+  "checks": {
+    "unit_tests": {
+      "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+      "exit_code": 0,
+      "tests_run": 8,
+      "evidence": "evidence/bootstrap/v0.1.1/unit-tests.txt"
+    },
+    "deployment": {
+      "status": "ok",
+      "registry_source": "local-path",
+      "issues": [],
+      "evidence": "evidence/bootstrap/v0.1.1/deployment-check.json"
+    },
+    "fresh_cli_plugin_invocation": {
+      "command": "kimi -p \"/redteam-dd:start self-check\"",
+      "working_directory": "demo",
+      "exit_code": 0,
+      "loaded_skill": "redteam-dd:start",
+      "executed_script": "D:\\kimi-code\\plugins\\managed\\redteam-dd\\scripts\\check.py",
+      "status": "ok",
+      "stdout": "evidence/bootstrap/v0.1.1/cli-self-check.txt",
+      "progress": "evidence/bootstrap/v0.1.1/cli-self-check-progress.txt"
+    }
+  },
+  "tui_follow_up": {
+    "required_commands": [
+      "/plugins reload",
+      "/plugins info redteam-dd"
+    ],
+    "reason": "Confirm native plugin-manager output after correcting the registry source value."
+  }
+}

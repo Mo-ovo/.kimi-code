@@ -9,4 +9,4 @@ If the arguments are exactly `self-check`:
 2. Run `<plugin-root>/scripts/check.py` with Python.
 3. Return its JSON output verbatim and do not create or modify project state.
 
-For every other request, explain that version 0.1.0 is the bootstrap release and that case execution will be enabled by the controller in a subsequent release.
+For every other request, explain that version 0.1.1 is the bootstrap release and that case execution will be enabled by the controller in a subsequent release.

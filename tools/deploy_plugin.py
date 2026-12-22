@@ -64,7 +64,7 @@ def update_registry(home, source, destination, manifest):
         **previous,
         "id": plugin_id,
         "root": str(destination.resolve()),
-        "source": "local",
+        "source": "local-path",
         "enabled": True,
         "installedAt": previous.get("installedAt", now),
         "updatedAt": now,
@@ -158,6 +158,8 @@ def check_deployment(source, home):
             entry = entries[0]
             if entry.get("enabled") is not True:
                 issues.append("Plugin registry entry is not enabled")
+            if entry.get("source") != "local-path":
+                issues.append("Plugin registry source must be local-path")
             root = entry.get("root")
             if not isinstance(root, str) or Path(root).resolve() != destination.resolve():
                 issues.append("Plugin registry root does not match managed directory")

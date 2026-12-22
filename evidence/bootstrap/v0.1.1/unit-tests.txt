@@ -1,0 +1,13 @@
+test_drift_is_detected_and_reinstall_removes_stale_files (test_deploy.DeploymentTests.test_drift_is_detected_and_reinstall_removes_stale_files) ... ok
+test_install_and_check (test_deploy.DeploymentTests.test_install_and_check) ... ok
+test_install_preserves_other_registry_entries (test_deploy.DeploymentTests.test_install_preserves_other_registry_entries) ... ok
+test_invalid_registry_source_is_detected (test_deploy.DeploymentTests.test_invalid_registry_source_is_detected) ... ok
+test_missing_installation_fails_check (test_deploy.DeploymentTests.test_missing_installation_fails_check) ... ok
+test_hash_changes_when_package_content_changes (test_package.PackageTests.test_hash_changes_when_package_content_changes) ... ok
+test_manifest_and_hash_are_valid (test_package.PackageTests.test_manifest_and_hash_are_valid) ... ok
+test_missing_component_path_is_rejected (test_package.PackageTests.test_missing_component_path_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.804s
+
+OK

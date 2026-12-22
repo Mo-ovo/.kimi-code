@@ -8,7 +8,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 PLUGIN_ROOT = REPOSITORY_ROOT / "firm" / "redteam-dd"
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-from tools.deploy_plugin import check_deployment, install_plugin, load_registry
+from tools.deploy_plugin import atomic_write_json, check_deployment, install_plugin, load_registry
 
 
 class DeploymentTests(unittest.TestCase):
@@ -25,6 +25,19 @@ class DeploymentTests(unittest.TestCase):
         checked = check_deployment(PLUGIN_ROOT, self.home)
         self.assertEqual(checked["status"], "ok")
         self.assertEqual(checked["package_hash"], installed["package_hash"])
+        _, registry = load_registry(self.home)
+        entry = next(entry for entry in registry["plugins"] if entry["id"] == "redteam-dd")
+        self.assertEqual(entry["source"], "local-path")
+
+    def test_invalid_registry_source_is_detected(self):
+        install_plugin(PLUGIN_ROOT, self.home)
+        registry_path, registry = load_registry(self.home)
+        entry = next(entry for entry in registry["plugins"] if entry["id"] == "redteam-dd")
+        entry["source"] = "local"
+        atomic_write_json(registry_path, registry)
+        checked = check_deployment(PLUGIN_ROOT, self.home)
+        self.assertEqual(checked["status"], "mismatch")
+        self.assertIn("Plugin registry source must be local-path", checked["issues"])
 
     def test_drift_is_detected_and_reinstall_removes_stale_files(self):
         installed = install_plugin(PLUGIN_ROOT, self.home)
