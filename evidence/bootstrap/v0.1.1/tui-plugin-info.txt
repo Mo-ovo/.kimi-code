@@ -1,0 +1,17 @@
+Reload: +0 -0
+   ╭ redteam-dd ───────────────────────────────────────────────────────────────────────────╮
+   │ RedTeam DD (redteam-dd) 0.1.1                                                         │
+   │ Status: enabled | state: ok                                                           │
+   │ Trust:  third-party                                                                   │
+   │ Source: local-path                                                                    │
+   │ Root:   D:\kimi-code\plugins\managed\redteam-dd                                       │
+   │ Original source: D:\windows\Lenovo\大三上\DSPF\finalPJ\firm\redteam-dd                │
+   │ Installed at: 2026-12-22T08:14:41.194334Z                                             │
+   │ Last updated: 2026-12-22T08:34:23.911532Z                                             │
+   │ Manifest: D:\kimi-code\plugins\managed\redteam-dd\kimi.plugin.json (kimi-plugin-root) │
+   │                                                                                       │
+   │ Skills (1):                                                                           │
+   │   - D:\kimi-code\plugins\managed\redteam-dd\skills                                    │
+   │                                                                                       │
+   │ Display:                                                                              │
+   │   - Stress-test fundraising materials with evidence-bound adversarial review.         │

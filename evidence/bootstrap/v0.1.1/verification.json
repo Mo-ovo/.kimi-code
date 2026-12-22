@@ -33,11 +33,15 @@
       "progress": "evidence/bootstrap/v0.1.1/cli-self-check-progress.txt"
     }
   },
-  "tui_follow_up": {
-    "required_commands": [
+  "tui_verification": {
+    "commands": [
       "/plugins reload",
       "/plugins info redteam-dd"
     ],
-    "reason": "Confirm native plugin-manager output after correcting the registry source value."
+    "status": "ok",
+    "enabled": true,
+    "source": "local-path",
+    "root": "D:\\kimi-code\\plugins\\managed\\redteam-dd",
+    "evidence": "evidence/bootstrap/v0.1.1/tui-plugin-info.txt"
   }
 }
