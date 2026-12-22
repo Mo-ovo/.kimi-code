@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "role": "CONTRADICTION_HUNTER",
+  "contract": "agents/contradiction-hunter.md",
+  "version": "0.3.1",
+  "overall_status": "PASS",
+  "checks": {
+    "necessity": {
+      "status": "PASS",
+      "evidence": "Cross-material semantic assertion extraction is separate from deterministic numeric comparison and independent review."
+    },
+    "role_contract": {
+      "status": "PASS",
+      "evidence": "Inputs, outputs, Read/Write tools, assertion extraction skill, permitted evidence, non-null metadata, severity enum, and output path are explicit."
+    },
+    "context": {
+      "status": "PASS",
+      "evidence": "The live request exposed only the internal financial model and external public BP required for the target comparison."
+    },
+    "model_python_boundary": {
+      "status": "PASS",
+      "evidence": "The worker proposed A-GM-EXTERNAL and F-GM-NUMERIC-CONFLICT-001; Python computed delta=0.06 and the CONTRADICTION verdict."
+    },
+    "permissions_and_privacy": {
+      "status": "PASS",
+      "evidence": "Only the requested attack.json was produced; both input hashes and verbatim quotes passed validation."
+    },
+    "state_and_errors": {
+      "status": "PASS",
+      "evidence": "v0.3.0 null metadata was rejected without advancing state; v0.3.1 added regression coverage and the corrected live artifact passed."
+    },
+    "real_verification": {
+      "status": "PASS",
+      "evidence": "Fresh redteam-dd-contradiction-hunter completed request REQ-MINI-RUN-001-2 and produced candidate 7ff32dd7aa633e22ec4653a315bb06040d53e4b057151c5b51f519331178b43c."
+    }
+  },
+  "course_check": {
+    "works": "PASS",
+    "can_be_checked": "PASS",
+    "improves": "The null-metadata live failure produced a documented role-contract repair and regression test. Formal Evo adoption requires the later held-out evaluation."
+  },
+  "evidence": [
+    "evidence/vertical-slice/v0.3.0/failed-live-attack.json",
+    "evidence/vertical-slice/v0.3.1/live/round1/attack.json",
+    "evidence/vertical-slice/v0.3.1/unit-tests.txt",
+    "evidence/vertical-slice/v0.3.1/cli-live-progress.txt"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "role": "REVIEWER",
+  "contract": "agents/reviewer.md",
+  "version": "0.3.1",
+  "overall_status": "PASS",
+  "checks": {
+    "necessity": {
+      "status": "PASS",
+      "evidence": "A fresh context independently audits the builder's frozen candidate before delivery."
+    },
+    "role_contract": {
+      "status": "PASS",
+      "evidence": "Inputs, outputs, Read/Write tools, review rubric, permitted evidence, verdict rules, and exact output path are explicit."
+    },
+    "context": {
+      "status": "PASS",
+      "evidence": "The reviewer received the review request, frozen candidate, and candidate-bound evidence in a fresh subagent context."
+    },
+    "model_python_boundary": {
+      "status": "PASS",
+      "evidence": "The reviewer assessed semantic evidence support and accepted the Python comparison without replacing deterministic state or numeric rules."
+    },
+    "permissions_and_privacy": {
+      "status": "PASS",
+      "evidence": "The reviewer wrote only review.json; a separate test proves that changing the frozen candidate is blocked even when the review hash is updated."
+    },
+    "state_and_errors": {
+      "status": "PASS",
+      "evidence": "ACCEPT, REVISE with repair, REVISE with exhaustion, wrong identity, and changed-candidate paths are covered by tests."
+    },
+    "real_verification": {
+      "status": "PASS",
+      "evidence": "Fresh redteam-dd-reviewer accepted request REQ-MINI-RUN-001-4 with zero open review findings and review hash 42be89aa27b498a883aacc5d5f0d0ca16ef8969f4ecd33ee95d0959a3d71e678."
+    }
+  },
+  "course_check": {
+    "works": "PASS",
+    "can_be_checked": "PASS",
+    "improves": "Structured verdicts and review hashes provide the baseline evidence required for later Evo evaluation."
+  },
+  "evidence": [
+    "evidence/vertical-slice/v0.3.1/live/round1/review.json",
+    "evidence/vertical-slice/v0.3.1/live/round1/candidate.json",
+    "evidence/vertical-slice/v0.3.1/unit-tests.txt",
+    "evidence/vertical-slice/v0.3.1/cli-live-progress.txt"
+  ]
+}

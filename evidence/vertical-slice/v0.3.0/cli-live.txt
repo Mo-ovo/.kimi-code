@@ -1,0 +1,18 @@
+• I’ll start the live controller and follow its requested attack and review stages through to the terminal result.
+
+• The attack artifact is ready for request `REQ-MINI-RUN-001-2`; I’m submitting it to the controller for validation and the next step.
+
+• Live workflow stopped at a controller gate error.
+
+  - **Status:** `error`
+  - **Error:** `speaker must be a non-empty string`
+  - **Active request:** `REQ-MINI-RUN-001-2`
+  - **Attack artifact:** `.redteam/rounds/1/attack.json`
+  - **Business conclusion:** Not produced
+  - **Report:** Not generated
+
+  Relevant hashes:
+  - Input manifest: `0350049e0cff1572deb84f0668502b4d7467dd3940ba0cda7029a1bb17072978`
+  - Answer response: `2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a`
+  - Internal evidence: `dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc`
+  - External evidence: `e626821bb0c1329606c69119b8ba64731745cd72d8bae96f9e2287f164f9997e`

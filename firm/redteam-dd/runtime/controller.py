@@ -130,7 +130,7 @@ class RunController:
     def update_tree(self, expected_revision, tree):
         return self.commit(expected_revision, "DECISION", details={"artifact": "tree"}, artifacts={"tree": tree.to_dict()})
 
-    def dispatch(self, expected_revision, action, node_id=None, elapsed_seconds=None):
+    def dispatch(self, expected_revision, action, node_id=None, elapsed_seconds=None, active_role=None, next_step=None):
         def mutation(state):
             if state["status"] != "IN_PROGRESS":
                 raise RuntimeError(f"Cannot dispatch while status is {state['status']}")
@@ -140,8 +140,8 @@ class RunController:
             if action == "ATTACK":
                 state["round"] += 1
             state["active_request_id"] = f"REQ-{state['run_id']}-{state['state_revision'] + 1}"
-            state["active_role"] = "worker"
-            state["next_step"] = "WAIT_FOR_WORKER_RETURN"
+            state["active_role"] = active_role or "worker"
+            state["next_step"] = next_step or "WAIT_FOR_WORKER_RETURN"
 
         try:
             return self.commit(

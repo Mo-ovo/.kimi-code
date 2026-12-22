@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.3.1",
+  "package_hash": "7502bb2ce43d01a64d47dad3a9d3c04fab78ceb75820d7875ea521a77602966e",
+  "checks": {
+    "unit_tests": {
+      "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+      "tests_run": 37,
+      "exit_code": 0,
+      "evidence": "evidence/vertical-slice/v0.3.1/unit-tests.txt"
+    },
+    "deployment": {
+      "status": "ok",
+      "issues": [],
+      "evidence": "evidence/vertical-slice/v0.3.1/deployment-check.json"
+    },
+    "replay": {
+      "exact_repeat": true,
+      "source_managed_outputs_match": true,
+      "source": "evidence/vertical-slice/v0.3.1/workflow-check.json",
+      "managed": "evidence/vertical-slice/v0.3.1/managed-workflow-check.json",
+      "cli_stdout": "evidence/vertical-slice/v0.3.1/cli-replay.txt",
+      "cli_progress": "evidence/vertical-slice/v0.3.1/cli-replay-progress.txt",
+      "report": "demo/replay-case/output/research-report.md"
+    },
+    "self_check": {
+      "command": "kimi -p \"/redteam-dd:start self-check\"",
+      "exit_code": 0,
+      "stdout": "evidence/vertical-slice/v0.3.1/cli-self-check.txt",
+      "progress": "evidence/vertical-slice/v0.3.1/cli-self-check-progress.txt"
+    },
+    "live": {
+      "command": "kimi -p \"/redteam-dd:start live\"",
+      "working_directory": "demo/live-case-v031",
+      "exit_code": 0,
+      "worker_role": "redteam-dd-contradiction-hunter",
+      "reviewer_role": "redteam-dd-reviewer",
+      "attack_request_id": "REQ-MINI-RUN-001-2",
+      "review_request_id": "REQ-MINI-RUN-001-4",
+      "status": "COMPLETED",
+      "business_conclusion": "NEEDS_WORK",
+      "finding_id": "F-GM-NUMERIC-CONFLICT-001",
+      "review_verdict": "ACCEPT",
+      "candidate_hash": "7ff32dd7aa633e22ec4653a315bb06040d53e4b057151c5b51f519331178b43c",
+      "review_hash": "42be89aa27b498a883aacc5d5f0d0ca16ef8969f4ecd33ee95d0959a3d71e678",
+      "report_hash": "937d9bf6510ce11e70f9d3c66c042dc4fc00f5a809b017c65881586ca5497636",
+      "report": "demo/live-case-v031/output/research-report.md",
+      "stdout": "evidence/vertical-slice/v0.3.1/cli-live.txt",
+      "progress": "evidence/vertical-slice/v0.3.1/cli-live-progress.txt",
+      "state": "evidence/vertical-slice/v0.3.1/live/state.json",
+      "trace": "evidence/vertical-slice/v0.3.1/live/trace.jsonl",
+      "trials": "evidence/vertical-slice/v0.3.1/live/trials.jsonl",
+      "round_artifacts": "evidence/vertical-slice/v0.3.1/live/round1/"
+    }
+  },
+  "role_reviews": [
+    "evidence/vertical-slice/v0.3.1/contradiction-hunter-role-check.json",
+    "evidence/vertical-slice/v0.3.1/reviewer-role-check.json"
+  ]
+}

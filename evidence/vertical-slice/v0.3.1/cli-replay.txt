@@ -1,0 +1,18 @@
+• 我会启动 RedTeam DD 的 replay 流程，并按插件的恢复与校验规则执行。
+
+• 根目录没有 replay 所需的 `case.json`；我会定位仓库内的回放案例，并在该案例目录重试。
+
+• 回放已在 `demo/replay-case` 完成。
+
+  ```json
+  {
+    "status": "COMPLETED",
+    "business_conclusion": "NEEDS_WORK",
+    "next_step": "DELIVERED",
+    "run_id": "MINI-RUN-001",
+    "review_verdict": "ACCEPT",
+    "report_hash": "f2f6145633d09ad79a730fb2063871effada923f4772fc00331f7d3c63a3c113"
+  }
+  ```
+
+  生成的报告：`demo/replay-case/output/research-report.md`

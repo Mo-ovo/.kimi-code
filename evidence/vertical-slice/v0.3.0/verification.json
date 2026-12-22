@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.3.0",
+  "outcome": "LIVE_GATE_REJECTED",
+  "checks": {
+    "unit_tests": {
+      "tests_run": 36,
+      "status": "PASS"
+    },
+    "replay": {
+      "status": "COMPLETED",
+      "business_conclusion": "NEEDS_WORK",
+      "evidence": "evidence/vertical-slice/v0.3.0/cli-replay.txt"
+    },
+    "first_live": {
+      "status": "GATE_REJECTED",
+      "request_id": "REQ-MINI-RUN-001-2",
+      "errors": [
+        "speaker must be a non-empty string",
+        "The artifact also used unsupported severity_candidate=HIGH and null role/date metadata"
+      ],
+      "stdout": "evidence/vertical-slice/v0.3.0/cli-live.txt",
+      "progress": "evidence/vertical-slice/v0.3.0/cli-live-progress.txt",
+      "attack_artifact": "evidence/vertical-slice/v0.3.0/failed-live-attack.json",
+      "state": "evidence/vertical-slice/v0.3.0/failed-live-state.json"
+    }
+  },
+  "finding": "The first live worker followed the broad output shape but left required metadata null and used a severity outside the role contract.",
+  "remediation": {
+    "version": "0.3.1",
+    "changes": [
+      "Require non-null evidence-grounded metadata and an explicit publication date",
+      "Restrict severity_candidate to CRITICAL, MAJOR, or MINOR",
+      "Add regression tests for null speaker and HIGH severity",
+      "Run the corrected plugin in a fresh version-bound project"
+    ]
+  }
+}

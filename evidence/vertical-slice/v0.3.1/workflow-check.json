@@ -1,0 +1,26 @@
+{
+  "check_type": "vertical_slice_replay",
+  "exact_repeat": true,
+  "package_hash": "7502bb2ce43d01a64d47dad3a9d3c04fab78ceb75820d7875ea521a77602966e",
+  "result": {
+    "business_conclusion": "NEEDS_WORK",
+    "candidate_hash": "683709c9d3fd8160a147f07bbd0a9fff59dc0bae7d8544bba9094b8fb700c32d",
+    "report_hash": "f2f6145633d09ad79a730fb2063871effada923f4772fc00331f7d3c63a3c113",
+    "review_hash": "039a43c3a0209441db65174d329981b1d1cfa4b3d15efb9ba6faadc9ca5be658",
+    "status": "COMPLETED",
+    "trace_events": [
+      "RUN_CREATED",
+      "DECISION",
+      "DISPATCH",
+      "GATE_PASS",
+      "DISPATCH",
+      "GATE_PASS",
+      "DELIVER"
+    ],
+    "trials": {
+      "attempt_count": 0,
+      "trial_count": 1
+    }
+  },
+  "status": "ok"
+}

@@ -1,0 +1,15 @@
+• I’ll load the RedTeam DD replay workflow and process the case files in this directory.
+
+• Replay completed successfully.
+
+  - **Workflow status:** `COMPLETED`
+  - **Business conclusion:** `NEEDS_WORK`
+  - **Next step:** `DELIVERED`
+  - **Run ID:** `MINI-RUN-001`
+  - **Review verdict:** `ACCEPT`
+  - **Finding:** `F-GM-001` — accepted **MAJOR** numeric contradiction
+  - **Evidence:** `internal/financial-model.csv` and `external/public-bp.md`
+  - **Rounds used:** 1 attack, 1 review
+
+  **Generated report:** `output/research-report.md`
+  **Report SHA-256:** `de8adc96a234aa7f820c87eb3de750adea4df23bb89a159a75f1ae64a46bce10`

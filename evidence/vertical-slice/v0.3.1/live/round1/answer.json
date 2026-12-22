@@ -1,0 +1,31 @@
+{
+  "answer": "内部财务模型记载为62%。",
+  "assertions": [
+    {
+      "artifact_id": "internal:financial-model.csv",
+      "assertion_id": "A-GM-INTERNAL",
+      "date": "2026-01-15",
+      "metric": "gross_margin",
+      "period": "2025",
+      "role": "founder",
+      "round": 1,
+      "scope": "consolidated",
+      "source_domain": "internal",
+      "source_hash": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+      "source_type": "structured_data",
+      "speaker": "模拟创始人",
+      "subject": "company",
+      "unit": "ratio",
+      "value": 0.62,
+      "verbatim_quote": "2025,consolidated,gross_margin,0.62"
+    }
+  ],
+  "evidence_refs": [
+    "internal:financial-model.csv"
+  ],
+  "question_id": "Q-GM-INTERNAL",
+  "responder_backend": "answer_book",
+  "response_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+  "response_mode": "simulated",
+  "status": "ANSWERED"
+}

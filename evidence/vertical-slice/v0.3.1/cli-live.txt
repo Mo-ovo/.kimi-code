@@ -1,0 +1,18 @@
+• Starting the RedTeam DD case in live mode.
+
+• The controller is awaiting round 1’s contradiction analysis. I’m dispatching the hunter with its exact request and output paths.
+
+• The hunter found a 62% versus 68% gross-margin conflict. The controller accepted the candidate and is now awaiting independent review.
+
+• Live RedTeam DD run `MINI-RUN-001` completed and the report was delivered.
+
+  - **Business conclusion:** `NEEDS_WORK`
+  - **Accepted finding:** `F-GM-NUMERIC-CONFLICT-001` — 2025 consolidated gross margin is **62%** in the internal financial model versus **68%** in the external BP, a **6-percentage-point conflict**.
+  - **Independent review:** `ACCEPT`
+  - **Report:** `output/research-report.md`
+
+  SHA-256 artifact hashes:
+
+  - Report: `937d9bf6510ce11e70f9d3c66c042dc4fc00f5a809b017c65881586ca5497636`
+  - Candidate: `7ff32dd7aa633e22ec4653a315bb06040d53e4b057151c5b51f519331178b43c`
+  - Review: `42be89aa27b498a883aacc5d5f0d0ca16ef8969f4ecd33ee95d0959a3d71e678`

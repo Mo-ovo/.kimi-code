@@ -1,0 +1,35 @@
+{
+  "request_id": "REQ-MINI-RUN-001-2",
+  "run_id": "MINI-RUN-001",
+  "candidate_id": "MINI-CANDIDATE-001",
+  "node_id": "NODE-1",
+  "role": "CONTRADICTION_HUNTER",
+  "external_assertion": {
+    "assertion_id": "A-GM-EXTERNAL",
+    "subject": "company",
+    "metric": "gross_margin",
+    "value": 0.68,
+    "period": "2025",
+    "scope": "consolidated",
+    "unit": "ratio",
+    "source_domain": "external",
+    "artifact_id": "external:public-bp.md",
+    "speaker": null,
+    "role": null,
+    "date": null,
+    "verbatim_quote": "2025年合并毛利率为68%。",
+    "source_type": "document",
+    "source_hash": "e626821bb0c1329606c69119b8ba64731745cd72d8bae96f9e2287f164f9997e",
+    "round": 1
+  },
+  "candidate": {
+    "finding_id": "F-GM-CONFLICT-001",
+    "type": "NUMERIC_CONFLICT",
+    "severity_candidate": "HIGH",
+    "evidence_refs": [
+      "internal:financial-model.csv",
+      "external:public-bp.md"
+    ],
+    "summary": "外部材料记载2025年合并毛利率为68%（0.68），与内部财务模型记载的62%（0.62）不同；两者的主体、指标、期间、范围和单位一致。"
+  }
+}
