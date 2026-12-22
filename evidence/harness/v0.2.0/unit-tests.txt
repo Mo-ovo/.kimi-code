@@ -1,0 +1,35 @@
+test_controller_lock_blocks_concurrent_writer (test_controller.ControllerTests.test_controller_lock_blocks_concurrent_writer) ... ok
+test_create_persists_state_tree_and_trace (test_controller.ControllerTests.test_create_persists_state_tree_and_trace) ... ok
+test_elapsed_limit_is_checked_before_dispatch (test_controller.ControllerTests.test_elapsed_limit_is_checked_before_dispatch) ... ok
+test_input_change_blocks_transition (test_controller.ControllerTests.test_input_change_blocks_transition) ... ok
+test_interactive_pause_and_resume_preserve_next_step (test_controller.ControllerTests.test_interactive_pause_and_resume_preserve_next_step) ... ok
+test_last_allowed_round_can_complete (test_controller.ControllerTests.test_last_allowed_round_can_complete) ... ok
+test_required_round_beyond_cap_is_exhausted (test_controller.ControllerTests.test_required_round_beyond_cap_is_exhausted) ... ok
+test_stale_revision_is_rejected_without_state_change (test_controller.ControllerTests.test_stale_revision_is_rejected_without_state_change) ... ok
+test_tree_update_is_hash_bound_to_state (test_controller.ControllerTests.test_tree_update_is_hash_bound_to_state) ... ok
+test_drift_is_detected_and_reinstall_removes_stale_files (test_deploy.DeploymentTests.test_drift_is_detected_and_reinstall_removes_stale_files) ... ok
+test_install_and_check (test_deploy.DeploymentTests.test_install_and_check) ... ok
+test_install_preserves_other_registry_entries (test_deploy.DeploymentTests.test_install_preserves_other_registry_entries) ... ok
+test_invalid_registry_source_is_detected (test_deploy.DeploymentTests.test_invalid_registry_source_is_detected) ... ok
+test_missing_installation_fails_check (test_deploy.DeploymentTests.test_missing_installation_fails_check) ... ok
+test_answer_book_cannot_escape_project_root (test_inputs_responder.InputAndResponderTests.test_answer_book_cannot_escape_project_root) ... ok
+test_manifest_and_known_answer_are_repeatable (test_inputs_responder.InputAndResponderTests.test_manifest_and_known_answer_are_repeatable) ... ok
+test_missing_answer_is_explicitly_unsupported (test_inputs_responder.InputAndResponderTests.test_missing_answer_is_explicitly_unsupported) ... ok
+test_raw_input_change_is_detected (test_inputs_responder.InputAndResponderTests.test_raw_input_change_is_detected) ... ok
+test_unknown_evidence_reference_is_rejected (test_inputs_responder.InputAndResponderTests.test_unknown_evidence_reference_is_rejected) ... ok
+test_hash_changes_when_package_content_changes (test_package.PackageTests.test_hash_changes_when_package_content_changes) ... ok
+test_manifest_and_hash_are_valid (test_package.PackageTests.test_manifest_and_hash_are_valid) ... ok
+test_missing_component_path_is_rejected (test_package.PackageTests.test_missing_component_path_is_rejected) ... ok
+test_coverage_can_be_complete_when_business_status_is_contradiction (test_schemas_budgets.SchemaAndBudgetTests.test_coverage_can_be_complete_when_business_status_is_contradiction) ... ok
+test_covered_cell_requires_all_checks (test_schemas_budgets.SchemaAndBudgetTests.test_covered_cell_requires_all_checks) ... ok
+test_elapsed_time_cannot_move_backwards (test_schemas_budgets.SchemaAndBudgetTests.test_elapsed_time_cannot_move_backwards) ... ok
+test_last_allowed_round_can_complete_but_next_round_is_blocked (test_schemas_budgets.SchemaAndBudgetTests.test_last_allowed_round_can_complete_but_next_round_is_blocked) ... ok
+test_retry_limit_means_initial_attempt_plus_two_retries (test_schemas_budgets.SchemaAndBudgetTests.test_retry_limit_means_initial_attempt_plus_two_retries) ... ok
+test_different_question_creates_a_new_canonical_node (test_tree_trials.TreeAndTrialTests.test_different_question_creates_a_new_canonical_node) ... ok
+test_duplicate_question_preserves_alias_but_schedules_only_canonical (test_tree_trials.TreeAndTrialTests.test_duplicate_question_preserves_alias_but_schedules_only_canonical) ... ok
+test_trials_and_operational_attempts_are_counted_separately (test_tree_trials.TreeAndTrialTests.test_trials_and_operational_attempts_are_counted_separately) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 7.595s
+
+OK

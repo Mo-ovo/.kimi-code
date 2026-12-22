@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.2.0",
+  "package_hash": "a5e4b0df38c353ef3ed875befe3e41552752de23e12448025724dfd3e24584fa",
+  "checks": {
+    "unit_tests": {
+      "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+      "tests_run": 30,
+      "exit_code": 0,
+      "evidence": "evidence/harness/v0.2.0/unit-tests.txt"
+    },
+    "source_harness_probe": {
+      "command": "python firm/redteam-dd/scripts/harness-check.py",
+      "status": "ok",
+      "evidence": "evidence/harness/v0.2.0/harness-check.json"
+    },
+    "managed_harness_probe": {
+      "command": "python D:/kimi-code/plugins/managed/redteam-dd/scripts/harness-check.py",
+      "status": "ok",
+      "output_matches_source": true,
+      "evidence": "evidence/harness/v0.2.0/managed-harness-check.json"
+    },
+    "fresh_cli_plugin_invocation": {
+      "command": "kimi -p \"/redteam-dd:start self-check\"",
+      "working_directory": "demo",
+      "exit_code": 0,
+      "loaded_skill": "redteam-dd:start",
+      "executed_scripts": [
+        "D:\\kimi-code\\plugins\\managed\\redteam-dd\\scripts\\check.py",
+        "D:\\kimi-code\\plugins\\managed\\redteam-dd\\scripts\\harness-check.py"
+      ],
+      "status": "ok",
+      "stdout": "evidence/harness/v0.2.0/cli-self-check.txt",
+      "progress": "evidence/harness/v0.2.0/cli-self-check-progress.txt"
+    },
+    "deployment": {
+      "status": "ok",
+      "issues": [],
+      "evidence": "evidence/harness/v0.2.0/deployment-check.json"
+    }
+  },
+  "deterministic_results": {
+    "input_manifest_hash": "0350049e0cff1572deb84f0668502b4d7467dd3940ba0cda7029a1bb17072978",
+    "known_response_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+    "completion": "COMPLETED + NEEDS_WORK",
+    "exhaustion": "EXHAUSTED + INCONCLUSIVE",
+    "exhaustion_reason": "MAX_ATTACK_ROUNDS"
+  },
+  "scope": "Deterministic contracts, input and response evidence binding, tree, trials, trace, budgets, checkpoints, locking, and state transitions. Agent workflow integration is the next implementation stage."
+}

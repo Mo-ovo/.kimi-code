@@ -1,0 +1,27 @@
+{
+  "check_type": "deterministic_harness_probe",
+  "completion": {
+    "attack_rounds": 1,
+    "business_conclusion": "NEEDS_WORK",
+    "input_manifest_hash": "0350049e0cff1572deb84f0668502b4d7467dd3940ba0cda7029a1bb17072978",
+    "known_response_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+    "missing_response_status": "UNSUPPORTED",
+    "state_revision": 3,
+    "status": "COMPLETED",
+    "trace_events": [
+      "RUN_CREATED",
+      "DECISION",
+      "DISPATCH",
+      "DELIVER"
+    ]
+  },
+  "exhaustion": {
+    "business_conclusion": "INCONCLUSIVE",
+    "reasons": [
+      "MAX_ATTACK_ROUNDS"
+    ],
+    "status": "EXHAUSTED"
+  },
+  "package_hash": "a5e4b0df38c353ef3ed875befe3e41552752de23e12448025724dfd3e24584fa",
+  "status": "ok"
+}
