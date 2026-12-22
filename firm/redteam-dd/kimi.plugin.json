@@ -1,0 +1,11 @@
+{
+  "name": "redteam-dd",
+  "version": "0.1.0",
+  "description": "AI-native adversarial due diligence for founders and founder-side advisors.",
+  "commands": "./commands/",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "RedTeam DD",
+    "shortDescription": "Stress-test fundraising materials with evidence-bound adversarial review."
+  }
+}

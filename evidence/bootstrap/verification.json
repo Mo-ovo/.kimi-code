@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.1.0",
+  "package_hash": "3e154e9509d12aaf3f2887177ec42ba608459f5fd8052dd26c6a675519510465",
+  "environment": {
+    "python": "3.14.6",
+    "git": "2.56.0.windows.4",
+    "kimi": "2.10.1",
+    "kimi_code_home": "D:\\kimi-code"
+  },
+  "checks": {
+    "unit_tests": {
+      "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+      "exit_code": 0,
+      "tests_run": 7,
+      "evidence": "evidence/bootstrap/unit-tests.txt"
+    },
+    "deployment": {
+      "install_command": "python tools/deploy_plugin.py --install --output evidence/bootstrap/install.json",
+      "check_command": "python tools/deploy_plugin.py --check --output evidence/bootstrap/deployment-check.json",
+      "status": "ok",
+      "issues": [],
+      "evidence": "evidence/bootstrap/deployment-check.json"
+    },
+    "fresh_cli_plugin_invocation": {
+      "command": "kimi -p \"/redteam-dd:start self-check\"",
+      "working_directory": "demo",
+      "exit_code": 0,
+      "loaded_skill": "redteam-dd:start",
+      "executed_script": "D:\\kimi-code\\plugins\\managed\\redteam-dd\\scripts\\check.py",
+      "status": "ok",
+      "stdout": "evidence/bootstrap/cli-self-check.txt",
+      "progress": "evidence/bootstrap/cli-self-check-progress.txt"
+    }
+  },
+  "tui_follow_up": {
+    "required_commands": [
+      "/plugins reload",
+      "/plugins info redteam-dd"
+    ],
+    "reason": "Non-interactive kimi -p sends /plugins info to the agent as a prompt; it is not native TUI plugin-manager output. The fresh CLI plugin command above is the verified end-to-end load check."
+  }
+}

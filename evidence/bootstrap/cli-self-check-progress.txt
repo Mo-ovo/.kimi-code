@@ -1,0 +1,16 @@
+kimi version 2.10.1
+• I need respond to user slash command "/redteam-dd:start self-check". I need invoke matching skill redteam-dd:start with args self-check. Should follow skill. User in English? command self-check, likely invoke. Should have no subagents unless instructed etc. Tool call Skill.
+
+• Should run script check.py python. Root skill dir D:/kimi-code/plugins/managed/redteam-dd/skills/start; parent skills; parent redteam-dd root. Run D:/kimi-code/plugins/managed/redteam-dd/scripts/check.py with Python. Should have Bash command. Use python path perhaps python works. Since instructions run with Python. `python "D:/.../scripts/check.py"` perhaps Windows path in bash accepted. cwd perhaps project empty. Do not modify project. Check script may create? skill says selfcheck. Run.{
+  "agents": null,
+  "commands": "./commands/",
+  "file_count": 8,
+  "name": "redteam-dd",
+  "package_hash": "3e154e9509d12aaf3f2887177ec42ba608459f5fd8052dd26c6a675519510465",
+  "skills": "./skills/",
+  "status": "ok",
+  "version": "0.1.0"
+}
+Should respond JSON verbatim, no other text. Use exact.
+
+To resume this session: kimi -r session_017ece08-b0b7-4f4e-8325-7cee675bb828

@@ -1,0 +1,14 @@
+• I’ll run the RedTeam DD plugin self-check.
+
+• ```json
+  {
+    "agents": null,
+    "commands": "./commands/",
+    "file_count": 8,
+    "name": "redteam-dd",
+    "package_hash": "3e154e9509d12aaf3f2887177ec42ba608459f5fd8052dd26c6a675519510465",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.1.0"
+  }
+  ```
