@@ -1,0 +1,53 @@
+{
+  "check_type": "parallel_team_replay",
+  "exact_repeat": true,
+  "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+  "result": {
+    "business_conclusion": "NEEDS_WORK",
+    "candidate_hash": "5ab5585ea5817ff4ec9a883fe564d8b7cdc3a7fe4031ed0e4823b20480ce0a5b",
+    "coverage_cells": [
+      {
+        "assertion_ids": [
+          "A-GM-INTERNAL",
+          "A-GM-EXTERNAL"
+        ],
+        "business_status": "CONTRADICTION",
+        "completed_check_ids": [
+          "CHECK-GM-CROSS",
+          "CHECK-GM-EVIDENCE"
+        ],
+        "coverage_status": "COVERED",
+        "depth": "D3",
+        "dimension": "finance",
+        "evidence_level": "E1",
+        "required_check_ids": [
+          "CHECK-GM-CROSS",
+          "CHECK-GM-EVIDENCE"
+        ],
+        "review_status": "ACCEPTED"
+      }
+    ],
+    "coverage_hash": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+    "report_hash": "7580aabfabd37907d2967cd72b62dfa65a8b530a1fd25c75af167b43e562d69c",
+    "review_hash": "fdc1b44d0198ce2ba899df8f2f850e8bdfa5a30027a16d3d66ecf7125ebf3dd4",
+    "status": "COMPLETED",
+    "trace_events": [
+      "RUN_CREATED",
+      "DECISION",
+      "DISPATCH",
+      "DECISION",
+      "RETURN",
+      "RETURN",
+      "GATE_PASS",
+      "GATE_PASS",
+      "DISPATCH",
+      "GATE_PASS",
+      "DELIVER"
+    ],
+    "trials": {
+      "attempt_count": 0,
+      "trial_count": 3
+    }
+  },
+  "status": "ok"
+}

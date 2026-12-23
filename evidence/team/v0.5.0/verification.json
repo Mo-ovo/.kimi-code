@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.5.0",
+  "package_hash": "eed09c15ef54cd69300e082871cb5e09a4944d21b012ec467558dadc8a2a179f",
+  "outcome": "COMPLETED_AFTER_SCHEMA_REPAIR",
+  "live": {
+    "status": "COMPLETED",
+    "business_conclusion": "NEEDS_WORK",
+    "review_verdict": "ACCEPT",
+    "required_roles_returned": [
+      "CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR",
+      "ASSUMPTION_BREAKER"
+    ],
+    "review_rounds_used": 1,
+    "attack_rounds_used": 1,
+    "candidate_hash": "4dec33705fee498df0bde8a452c4c19787c98942cfa2dc7dc07ba48a3bdef656",
+    "review_hash": "be506e1289b64d0a9c99de192366f828306a18f5f0681e567940927fdbe33cfd",
+    "report_hash": "2190b27286deaabfaa9389ca9cc428516cedffd3b6a972bb166790c8269f54ea",
+    "coverage_hash": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+    "stdout": "evidence/team/v0.5.0/cli-live.txt",
+    "progress": "evidence/team/v0.5.0/cli-live-progress.txt",
+    "state": "evidence/team/v0.5.0/live/state.json",
+    "trace": "evidence/team/v0.5.0/live/trace.jsonl",
+    "round_artifacts": "evidence/team/v0.5.0/live/round1/"
+  },
+  "observed_issue": {
+    "gate": "batch_id does not match the active parallel batch",
+    "cause": "The parallel request required_output lists and role contracts did not explicitly require top-level batch_id",
+    "resolution": "The original workers copied batch_id into their artifacts and the same controller gates then passed",
+    "permanent_fix_version": "0.5.1",
+    "regression_coverage": "Every parallel role request now lists batch_id in required_output and every role contract requires copying it"
+  }
+}

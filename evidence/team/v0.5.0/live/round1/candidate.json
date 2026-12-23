@@ -1,0 +1,322 @@
+{
+  "answer_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+  "arbitration": {
+    "canonical_findings": [
+      {
+        "business_status": "CONTRADICTION",
+        "contributor_roles": [
+          "CONTRADICTION_HUNTER"
+        ],
+        "dimension": "finance",
+        "evidence_refs": [
+          "internal:financial-model.csv",
+          "external:public-bp.md"
+        ],
+        "fact": {
+          "metric": "gross_margin",
+          "period": "2025",
+          "scope": "consolidated",
+          "subject": "company",
+          "unit": "ratio"
+        },
+        "finding_id": "F-GM-2025-CONFLICT-001",
+        "node_id": "NODE-1",
+        "review_status": "PENDING",
+        "severity_candidate": "MAJOR",
+        "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+        "type": "NUMERIC_CONFLICT"
+      },
+      {
+        "business_status": "WEAK",
+        "contributor_roles": [
+          "EVIDENCE_AUDITOR"
+        ],
+        "dimension": "finance",
+        "evidence_refs": [
+          "external:public-bp.md"
+        ],
+        "fact": {
+          "metric": "gross_margin",
+          "period": "2025",
+          "scope": "consolidated",
+          "subject": "company",
+          "unit": "ratio"
+        },
+        "finding_id": "AUDIT-A-GM-EXTERNAL",
+        "node_id": null,
+        "rationale": "材料原文记载“2025年合并毛利率为68%”，与断言的期间、口径和0.68数值在语义上对应，且所载发布日期2026-01-15与断言日期一致，具备时间点相关性。但材料明确声明其为全合成虚构数据、仅用于教学与系统测试，发布主体也是虚构公司；该表述只能视为材料中的自我陈述或 testimony，不能作为可外部核验的第三方E3证据，因此降级为E1并仅给予WEAK支持。",
+        "review_status": "PENDING",
+        "severity_candidate": "MINOR",
+        "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR",
+        "trial_ids": [
+          "TRIAL-REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR"
+        ],
+        "type": "EVIDENCE_LEVEL_CONFLICT"
+      }
+    ],
+    "conflicts": [],
+    "related_groups": [
+      {
+        "finding_ids": [
+          "F-GM-2025-CONFLICT-001",
+          "AUDIT-A-GM-EXTERNAL"
+        ]
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "artifact_id": "internal:financial-model.csv",
+      "assertion_id": "A-GM-INTERNAL",
+      "date": "2026-01-15",
+      "metric": "gross_margin",
+      "period": "2025",
+      "role": "founder",
+      "round": 1,
+      "scope": "consolidated",
+      "source_domain": "internal",
+      "source_hash": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+      "source_type": "structured_data",
+      "speaker": "模拟创始人",
+      "subject": "company",
+      "unit": "ratio",
+      "value": 0.62,
+      "verbatim_quote": "2025,consolidated,gross_margin,0.62"
+    },
+    {
+      "artifact_id": "external:public-bp.md",
+      "assertion_id": "A-GM-EXTERNAL",
+      "date": "2026-01-15",
+      "metric": "gross_margin",
+      "period": "2025",
+      "role": "external_bp",
+      "round": 1,
+      "scope": "consolidated",
+      "source_domain": "external",
+      "source_hash": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62",
+      "source_type": "public_bp",
+      "speaker": "虚构公司",
+      "subject": "company",
+      "unit": "ratio",
+      "value": 0.68,
+      "verbatim_quote": "2025年合并毛利率为68%。"
+    }
+  ],
+  "batch_id": "REQ-TEAM-RUN-001-2",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "comparison": {
+    "absolute_delta": "0.06",
+    "comparison_fields": [
+      "subject",
+      "metric",
+      "period",
+      "scope",
+      "unit"
+    ],
+    "delta": "0.06",
+    "left_value": "0.62",
+    "mismatched_fields": [],
+    "right_value": "0.68",
+    "tolerance": "0",
+    "verdict": "CONTRADICTION"
+  },
+  "finding": {
+    "business_status": "CONTRADICTION",
+    "contributor_roles": [
+      "CONTRADICTION_HUNTER"
+    ],
+    "dimension": "finance",
+    "evidence_refs": [
+      "internal:financial-model.csv",
+      "external:public-bp.md"
+    ],
+    "fact": {
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "subject": "company",
+      "unit": "ratio"
+    },
+    "finding_id": "F-GM-2025-CONFLICT-001",
+    "node_id": "NODE-1",
+    "review_status": "PENDING",
+    "severity_candidate": "MAJOR",
+    "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+    "type": "NUMERIC_CONFLICT"
+  },
+  "node_id": "NODE-1",
+  "package_version": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 59,
+    "name": "redteam-dd",
+    "package_hash": "eed09c15ef54cd69300e082871cb5e09a4944d21b012ec467558dadc8a2a179f",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.5.0"
+  },
+  "request_id": "REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+  "run_id": "TEAM-RUN-001",
+  "schema_version": "1.0",
+  "summary": "外部材料记载2025年合并毛利率为68%（0.68），与内部财务模型记载的62%（0.62）在相同subject、metric、period、scope和unit下数值不同。",
+  "supporting_results": {
+    "ASSUMPTION_BREAKER": {
+      "result": {
+        "assumptions": [
+          {
+            "assumption_id": "ASM-GM-001",
+            "basis_refs": [
+              "internal:financial-model.csv",
+              "external:public-bp.md"
+            ],
+            "rationale": "两份材料均标注2025年和合并口径，但数值不同；相同的期间与范围标签并不足以证明毛利率定义、计算输入及合并处理一致。",
+            "statement": "内部财务模型的0.62与公开BP的68%采用相同的毛利率定义和合并范围明细，因此可直接作为同一指标的可比数值。"
+          },
+          {
+            "assumption_id": "ASM-GM-002",
+            "basis_refs": [
+              "internal:financial-model.csv"
+            ],
+            "rationale": "现有内部证据直接列示0.62，但未展示该结果的计算与复核链条；将单行结果视为充分证据是本任务需要检验的隐含前提。",
+            "statement": "内部财务模型中的单行结果0.62足以支持62%的回答，无需进一步核验其计算输入、公式、合并过程或底层记录。"
+          },
+          {
+            "assumption_id": "ASM-GM-003",
+            "basis_refs": [
+              "internal:financial-model.csv",
+              "external:public-bp.md"
+            ],
+            "rationale": "公开BP载明发布日期为2026-01-15，而内部材料仅给出单行结果；在缺少版本和变更记录时，不能默认两个数值反映同一数据状态。",
+            "statement": "公开BP中的68%并非同一事项经更新或更正后的数值，且内部模型与公开BP之间不存在需要解释的版本或编制差异。"
+          }
+        ],
+        "batch_id": "REQ-TEAM-RUN-001-2",
+        "candidate_id": "TEAM-CANDIDATE-001",
+        "questions": [
+          {
+            "canonical_question": "2025年合并毛利率0.62的内部计算依据是什么？",
+            "depth_level": "D1",
+            "dimension": "finance",
+            "expected_evidence_fields": [
+              "period",
+              "scope",
+              "metric",
+              "revenue",
+              "cost_of_revenue",
+              "gross_profit",
+              "gross_margin_formula",
+              "consolidation_scope",
+              "consolidation_eliminations",
+              "source_record_id",
+              "source_artifact_id"
+            ],
+            "question": "请提供内部财务模型中2025年合并毛利率0.62对应的计算底稿和底层财务记录，列示计算输入、计算公式、合并范围及合并抵销处理，并说明结果如何复核为0.62。",
+            "question_fingerprint": "dec2dae551ce3e175f039353cd69035b3bc6e492a5a0cc4d33f4bb0d47aa7c94",
+            "question_id": "ABQ-GM-001",
+            "target": {
+              "metric": "gross_margin",
+              "period": "2025",
+              "scope": "consolidated",
+              "subject": "company",
+              "unit": "ratio"
+            }
+          },
+          {
+            "canonical_question": "内部模型62%与公开BP68%的差异如何调节？",
+            "depth_level": "D2",
+            "dimension": "finance",
+            "expected_evidence_fields": [
+              "internal_gross_margin",
+              "comparison_gross_margin",
+              "reconciliation_item",
+              "reconciliation_amount",
+              "comparable_gross_margin",
+              "definition_basis",
+              "scope_basis",
+              "period",
+              "source_artifact_id"
+            ],
+            "question": "请提供内部财务模型0.62与2026-01-15公开BP所述68%的内部差异调节表，逐项量化毛利率定义、计算输入、合并范围或其他编制调整造成的差异，并给出可比口径下的数值及支持记录。",
+            "question_fingerprint": "468f13645de115fad7aa901ac8483981db9e45610a35dcfd2ba4d29107d43c95",
+            "question_id": "ABQ-GM-002",
+            "target": {
+              "metric": "gross_margin",
+              "period": "2025",
+              "scope": "consolidated",
+              "subject": "company",
+              "unit": "ratio"
+            }
+          },
+          {
+            "canonical_question": "两份材料是否来自不同数据版本，或其中一份已被更新或更正？",
+            "depth_level": "D3",
+            "dimension": "finance",
+            "expected_evidence_fields": [
+              "model_version",
+              "data_version",
+              "prepared_at",
+              "approval_status",
+              "effective_at",
+              "change_reason",
+              "corrected_gross_margin",
+              "change_log_id",
+              "source_artifact_id"
+            ],
+            "question": "请提供0.62所在内部模型与公开BP所用数据的版本、编制日期、审批状态和变更记录；如任一数值后来被更新或更正，请提供生效时间、更正原因及更正后的内部记录。",
+            "question_fingerprint": "08bfa5a816773373ac77010ff57278ade9ebdeb04d8bee2177297c3d07def85c",
+            "question_id": "ABQ-GM-003",
+            "target": {
+              "metric": "gross_margin",
+              "period": "2025",
+              "scope": "consolidated",
+              "subject": "company",
+              "unit": "ratio"
+            }
+          }
+        ],
+        "request_id": "REQ-TEAM-RUN-001-2:ASSUMPTION_BREAKER",
+        "role": "ASSUMPTION_BREAKER",
+        "run_id": "TEAM-RUN-001"
+      },
+      "sha256": "920f902dd4ad0cb1325a087a30390366cb7782a287c080b5d2309e6f397d866a"
+    },
+    "EVIDENCE_AUDITOR": {
+      "result": {
+        "assessments": [
+          {
+            "actual_level": "E2",
+            "assertion_id": "A-GM-INTERNAL",
+            "claimed_level": "E2",
+            "effective_level": "E2",
+            "evidence_refs": [
+              "internal:financial-model.csv"
+            ],
+            "rationale": "内部CSV直接列示2025、consolidated、gross_margin、0.62，与断言的期间、合并口径、指标、单位和数值完全一致，也直接支持响应中的62%。该文件属于内部结构化数据，故为E2而非第三方证据。其2025报告期间与目标相符；CSV未载发布日期，因此2026-01-15这一断言日期不能由该文件独立核验，但不影响对2025年指标值的直接支持。",
+            "support_status": "SUPPORTED"
+          },
+          {
+            "actual_level": "E1",
+            "assertion_id": "A-GM-EXTERNAL",
+            "claimed_level": "E3",
+            "effective_level": "E1",
+            "evidence_refs": [
+              "external:public-bp.md"
+            ],
+            "rationale": "材料原文记载“2025年合并毛利率为68%”，与断言的期间、口径和0.68数值在语义上对应，且所载发布日期2026-01-15与断言日期一致，具备时间点相关性。但材料明确声明其为全合成虚构数据、仅用于教学与系统测试，发布主体也是虚构公司；该表述只能视为材料中的自我陈述或 testimony，不能作为可外部核验的第三方E3证据，因此降级为E1并仅给予WEAK支持。",
+            "support_status": "WEAK"
+          }
+        ],
+        "batch_id": "REQ-TEAM-RUN-001-2",
+        "candidate_id": "TEAM-CANDIDATE-001",
+        "findings": [
+          "响应围绕Q-GM-INTERNAL引用internal:financial-model.csv，62%的回答与A-GM-INTERNAL及内部CSV一致，内部证据引用充分。",
+          "external:public-bp.md中的A-GM-EXTERNAL记载68%，与内部记录62%存在口径相同而数值不同的对照差异；该外部材料为明确标注的合成虚构自我陈述，不能升级为E3，也不足以单独否定内部E2记录。"
+        ],
+        "request_id": "REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR",
+        "role": "EVIDENCE_AUDITOR",
+        "run_id": "TEAM-RUN-001"
+      },
+      "sha256": "624cab3a6a54ed3533fb93d604c9042181f7d645173f1286648e3d51748d6f9d"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+• Running the four plugin self-checks in the required order.
+
+• ```json
+  {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 59,
+    "name": "redteam-dd",
+    "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.5.1"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "deterministic_harness_probe",
+    "completion": {
+      "attack_rounds": 1,
+      "business_conclusion": "NEEDS_WORK",
+      "input_manifest_hash": "953dbb320367175c9bbc6e0ace58e91f509eb9595e0a835ba0486e626db01857",
+      "known_response_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+      "missing_response_status": "UNSUPPORTED",
+      "state_revision": 3,
+      "status": "COMPLETED",
+      "trace_events": [
+        "RUN_CREATED",
+        "DECISION",
+        "DISPATCH",
+        "DELIVER"
+      ]
+    },
+    "exhaustion": {
+      "business_conclusion": "INCONCLUSIVE",
+      "reasons": [
+        "MAX_ATTACK_ROUNDS"
+      ],
+      "status": "EXHAUSTED"
+    },
+    "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+    "status": "ok"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "vertical_slice_replay",
+    "exact_repeat": true,
+    "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+    "result": {
+      "business_conclusion": "NEEDS_WORK",
+      "candidate_hash": "128c020b91606ffaebf99dca9146176eb67894d94e20cdf3871983aa6987cade",
+      "report_hash": "fde4058c358522cb4f5c2e9459681d339af7a7eef4497b74aadc1a42d105e101",
+      "review_hash": "e9d34d969fde20a0b9be63239a7192549fa4eb6893c8a13ae5258d6ed01d4931",
+      "status": "COMPLETED",
+      "trace_events": [
+        "RUN_CREATED",
+        "DECISION",
+        "DISPATCH",
+        "GATE_PASS",
+        "DISPATCH",
+        "GATE_PASS",
+        "DELIVER"
+      ],
+      "trials": {
+        "attempt_count": 0,
+        "trial_count": 1
+      }
+    },
+    "status": "ok"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "parallel_team_replay",
+    "exact_repeat": true,
+    "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+    "result": {
+      "business_conclusion": "NEEDS_WORK",
+      "candidate_hash": "5ab5585ea5817ff4ec9a883fe564d8b7cdc3a7fe4031ed0e4823b20480ce0a5b",
+      "coverage_cells": [
+        {
+          "assertion_ids": [
+            "A-GM-INTERNAL",
+            "A-GM-EXTERNAL"
+          ],
+          "business_status": "CONTRADICTION",
+          "completed_check_ids": [
+            "CHECK-GM-CROSS",
+            "CHECK-GM-EVIDENCE"
+          ],
+          "coverage_status": "COVERED",
+          "depth": "D3",
+          "dimension": "finance",
+          "evidence_level": "E1",
+          "required_check_ids": [
+            "CHECK-GM-CROSS",
+            "CHECK-GM-EVIDENCE"
+          ],
+          "review_status": "ACCEPTED"
+        }
+      ],
+      "coverage_hash": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+      "report_hash": "7580aabfabd37907d2967cd72b62dfa65a8b530a1fd25c75af167b43e562d69c",
+      "review_hash": "fdc1b44d0198ce2ba899df8f2f850e8bdfa5a30027a16d3d66ecf7125ebf3dd4",
+      "status": "COMPLETED",
+      "trace_events": [
+        "RUN_CREATED",
+        "DECISION",
+        "DISPATCH",
+        "DECISION",
+        "RETURN",
+        "RETURN",
+        "GATE_PASS",
+        "GATE_PASS",
+        "DISPATCH",
+        "GATE_PASS",
+        "DELIVER"
+      ],
+      "trials": {
+        "attempt_count": 0,
+        "trial_count": 3
+      }
+    },
+    "status": "ok"
+  }
+  ```

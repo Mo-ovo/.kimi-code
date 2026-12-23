@@ -1,0 +1,284 @@
+{
+  "answer_hash": "8ac92df7e9e599b400e74dcbf2bbe43f489eb8110e7675e653045c57b315ad1c",
+  "arbitration": {
+    "canonical_findings": [
+      {
+        "business_status": "CONTRADICTION",
+        "contributor_roles": [
+          "CONTRADICTION_HUNTER"
+        ],
+        "dimension": "finance",
+        "evidence_refs": [
+          "internal:financial-model.csv",
+          "external:public-bp.md"
+        ],
+        "fact": {
+          "metric": "gross_margin",
+          "period": "2025",
+          "scope": "consolidated",
+          "subject": "company",
+          "unit": "ratio"
+        },
+        "finding_id": "F-GM-NUMERIC-CONFLICT",
+        "node_id": "NODE-1",
+        "review_status": "PENDING",
+        "severity_candidate": "MAJOR",
+        "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+        "type": "NUMERIC_CONFLICT"
+      }
+    ],
+    "conflicts": [],
+    "related_groups": []
+  },
+  "assertions": [
+    {
+      "artifact_id": "internal:financial-model.csv",
+      "assertion_id": "A-GM-INTERNAL",
+      "claimed_level": "E2",
+      "date": "2026-01-15",
+      "metric": "gross_margin",
+      "period": "2025",
+      "role": "founder",
+      "round": 1,
+      "scope": "consolidated",
+      "source_domain": "internal",
+      "source_hash": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+      "source_type": "structured_data",
+      "speaker": "模拟创始人",
+      "subject": "company",
+      "unit": "ratio",
+      "value": 0.62,
+      "verbatim_quote": "2025,consolidated,gross_margin,0.62"
+    },
+    {
+      "artifact_id": "external:public-bp.md",
+      "assertion_id": "A-GM-EXTERNAL",
+      "date": "2026-01-15",
+      "metric": "gross_margin",
+      "period": "2025",
+      "role": "external_bp",
+      "round": 1,
+      "scope": "consolidated",
+      "source_domain": "external",
+      "source_hash": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62",
+      "source_type": "public_bp",
+      "speaker": "虚构公司",
+      "subject": "company",
+      "unit": "ratio",
+      "value": 0.68,
+      "verbatim_quote": "2025年合并毛利率为68%。"
+    }
+  ],
+  "batch_id": "REQ-TEAM-RUN-001-2",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "comparison": {
+    "absolute_delta": "0.06",
+    "comparison_fields": [
+      "subject",
+      "metric",
+      "period",
+      "scope",
+      "unit"
+    ],
+    "delta": "0.06",
+    "left_value": "0.62",
+    "mismatched_fields": [],
+    "right_value": "0.68",
+    "tolerance": "0",
+    "verdict": "CONTRADICTION"
+  },
+  "finding": {
+    "business_status": "CONTRADICTION",
+    "contributor_roles": [
+      "CONTRADICTION_HUNTER"
+    ],
+    "dimension": "finance",
+    "evidence_refs": [
+      "internal:financial-model.csv",
+      "external:public-bp.md"
+    ],
+    "fact": {
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "subject": "company",
+      "unit": "ratio"
+    },
+    "finding_id": "F-GM-NUMERIC-CONFLICT",
+    "node_id": "NODE-1",
+    "review_status": "PENDING",
+    "severity_candidate": "MAJOR",
+    "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+    "type": "NUMERIC_CONFLICT"
+  },
+  "node_id": "NODE-1",
+  "package_version": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 59,
+    "name": "redteam-dd",
+    "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.5.1"
+  },
+  "request_id": "REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+  "run_id": "TEAM-RUN-001",
+  "schema_version": "1.0",
+  "summary": "内部财务模型记载2025年合并毛利率为62%，外部公开BP记载为68%；两者的主体、指标、期间、合并口径及比例单位一致，构成候选数值冲突。",
+  "supporting_results": {
+    "ASSUMPTION_BREAKER": {
+      "result": {
+        "assumptions": [
+          {
+            "assumption_id": "AS-GM-001",
+            "basis_refs": [
+              "internal:financial-model.csv"
+            ],
+            "rationale": "所列内部证据只有一行汇总记录，未展示版本、调整或更正状态；单行存在本身不能排除其他有效记录或后续修订。",
+            "statement": "内部财务模型中唯一的 0.62 记录是当前有效且未被调整或更正取代的 2025 年合并毛利率。"
+          },
+          {
+            "assumption_id": "AS-GM-002",
+            "basis_refs": [
+              "internal:financial-model.csv"
+            ],
+            "rationale": "CSV 仅列出 period、scope、metric 和 value，未列示收入、毛利、营业成本、合并抵销或计算过程，因此数值的可复算性仍是隐含假设。",
+            "statement": "内部模型中的 0.62 能够由同期、同合并范围的基础财务数据和明确公式复算，而不只是一个汇总录入值。"
+          },
+          {
+            "assumption_id": "AS-GM-003",
+            "basis_refs": [
+              "internal:financial-model.csv",
+              "external:public-bp.md"
+            ],
+            "rationale": "两份材料均指向 2025 年合并毛利率但数值不同；现有文字未证明双方的指标定义、合并边界和数据版本一致，差异可能来自口径或版本而非同一基础上的计算分歧。",
+            "statement": "内部模型的 0.62 与外部材料的 68% 使用相同指标定义、合并范围和数据基础，因而可以直接比较。"
+          }
+        ],
+        "batch_id": "REQ-TEAM-RUN-001-2",
+        "candidate_id": "TEAM-CANDIDATE-001",
+        "questions": [
+          {
+            "canonical_question": "确认内部 0.62 是否为唯一且当前有效的同期同口径记录，并识别任何调整或更正。",
+            "depth_level": "D1",
+            "dimension": "finance",
+            "expected_evidence_fields": [
+              "period",
+              "scope",
+              "metric",
+              "value",
+              "record_version",
+              "adjustment_status",
+              "correction_reference"
+            ],
+            "question": "请确认内部财务模型中是否只有这一条 period=2025、scope=consolidated、metric=gross_margin 的记录，并说明 0.62 是否为当前有效版本；如存在调整或更正，请列出对应内部记录。",
+            "question_fingerprint": "b2ec8a0bdd01d6a5cb11ca6c30ba58926f087fdbea9b9007e37f87e9dd40bf45",
+            "question_id": "Q-AB-GM-001",
+            "target": {
+              "metric": "gross_margin",
+              "period": "2025",
+              "scope": "consolidated",
+              "subject": "company",
+              "unit": "ratio"
+            }
+          },
+          {
+            "canonical_question": "要求以同期同范围基础数据、合并抵销和公式复算内部 0.62。",
+            "depth_level": "D2",
+            "dimension": "finance",
+            "expected_evidence_fields": [
+              "period",
+              "scope",
+              "metric",
+              "value",
+              "revenue",
+              "gross_profit",
+              "cost_of_revenue",
+              "consolidation_eliminations",
+              "calculation_formula"
+            ],
+            "question": "请提供 0.62 的内部计算链：2025 年 consolidated 口径下使用了哪些收入、毛利或营业成本数据，合并抵销如何处理，并按所列公式复算该值。",
+            "question_fingerprint": "080f004cc2e35b8fe7abc4271a448cf12b1ac90b0aac229c1e885ae4a712de8d",
+            "question_id": "Q-AB-GM-002",
+            "target": {
+              "metric": "gross_margin",
+              "period": "2025",
+              "scope": "consolidated",
+              "subject": "company",
+              "unit": "ratio"
+            }
+          },
+          {
+            "canonical_question": "用内部口径、版本和调整记录解释内部 0.62 与外部 68% 的可比性及差异。",
+            "depth_level": "D3",
+            "dimension": "finance",
+            "expected_evidence_fields": [
+              "period",
+              "scope",
+              "metric",
+              "value",
+              "metric_definition",
+              "consolidation_scope",
+              "source_version",
+              "adjustment_or_correction",
+              "reconciliation_note"
+            ],
+            "question": "外部材料称 2025 年合并毛利率为 68%，内部模型为 0.62。请提供内部对账依据，逐项说明双方的指标定义、合并范围和数据版本是否一致，并区分差异是否来自口径、版本、调整、更正或其他可证实原因。",
+            "question_fingerprint": "7929862a2b452ea3b37d437d22a21adfc36d9b4731e35ff82c42554100ffaf45",
+            "question_id": "Q-AB-GM-003",
+            "target": {
+              "metric": "gross_margin",
+              "period": "2025",
+              "scope": "consolidated",
+              "subject": "company",
+              "unit": "ratio"
+            }
+          }
+        ],
+        "request_id": "REQ-TEAM-RUN-001-2:ASSUMPTION_BREAKER",
+        "role": "ASSUMPTION_BREAKER",
+        "run_id": "TEAM-RUN-001"
+      },
+      "sha256": "c27ed26ca83ccdb1844cdff87257fdcdff740720d7639e3da9b8c7cb9dd91b7e"
+    },
+    "EVIDENCE_AUDITOR": {
+      "result": {
+        "assessments": [
+          {
+            "actual_level": "E2",
+            "assertion_id": "A-GM-INTERNAL",
+            "claimed_level": "E2",
+            "effective_level": "E2",
+            "evidence_refs": [
+              "internal:financial-model.csv"
+            ],
+            "rationale": "The internal structured-data row exactly states period 2025, scope consolidated, metric gross_margin, and value 0.62, matching the assertion and the requested historical period. This is direct internal data at E2, not third-party verification. The CSV does not independently state a publication date, but it contains no conflicting date and is explicitly relevant to 2025.",
+            "support_status": "SUPPORTED"
+          },
+          {
+            "actual_level": "E2",
+            "assertion_id": "A-GM-EXTERNAL",
+            "claimed_level": "E2",
+            "effective_level": "E2",
+            "evidence_refs": [
+              "external:public-bp.md"
+            ],
+            "rationale": "The business plan explicitly states a 2025 consolidated gross margin of 68% (0.68), and its stated release date is 2026-01-15, so it semantically supports the assertion and is relevant to the same historical period. Because the document is company-issued and expressly synthetic, it is a documentary clue at E2 rather than externally verifiable independent third-party evidence at E3.",
+            "support_status": "SUPPORTED"
+          }
+        ],
+        "batch_id": "REQ-TEAM-RUN-001-2",
+        "candidate_id": "TEAM-CANDIDATE-001",
+        "findings": [
+          "A-GM-INTERNAL and A-GM-EXTERNAL are each supported by their cited artifacts but report unreconciled values of 0.62 and 0.68 for the same company, period, scope, metric, and unit.",
+          "The response's 62% answer uses the requested internal evidence. external:public-bp.md is synthetic and company-issued, so it does not independently verify or reconcile the conflicting 68% figure."
+        ],
+        "request_id": "REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR",
+        "role": "EVIDENCE_AUDITOR",
+        "run_id": "TEAM-RUN-001"
+      },
+      "sha256": "523e2e0c1c4eb1a6e50aa5aedf93651d942a1136c6c520d865d4666858840622"
+    }
+  }
+}

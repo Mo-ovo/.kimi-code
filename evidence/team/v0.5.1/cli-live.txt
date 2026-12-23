@@ -1,0 +1,28 @@
+• I’ll start the live RedTeam DD workflow and follow its controller through the required specialist, attack, and review stages.
+
+• The controller opened round 1 for candidate `TEAM-CANDIDATE-001`, with three required workers: contradiction hunter, evidence auditor, and assumption breaker. I’m dispatching all three against their bound requests now.
+
+• All three workers returned request-bound artifacts. I’m submitting them to the controller in sequence so it can validate the evidence gates and choose the next step.
+
+• The controller accepted all three artifacts and froze candidate hash `3bd797876d52c4ae287edcd9025de26d80f3d83ee4cc6db69d7cd52c3ec46cce`. It now requires an independent reviewer before any repair round.
+
+• The independent reviewer returned `ACCEPT`, and the controller completed and delivered the report. The accepted finding is a 6-percentage-point conflict in 2025 consolidated gross margin: 62% internally versus 68% in the external public BP.
+
+• ## Live run completed
+
+  - **Run:** `TEAM-RUN-001`
+  - **Workflow status:** `COMPLETED` / `DELIVERED`
+  - **Business conclusion:** **NEEDS_WORK**
+  - **Independent review:** `ACCEPT`
+  - **Report:** `output/research-report.md`
+
+  **Accepted finding:** `F-GM-NUMERIC-CONFLICT` — the internal financial model reports **62%** for 2025 consolidated gross margin, while the external public BP reports **68%**. The subject, metric, period, scope, and unit match, producing a **0.06 delta (6 percentage points)** against zero tolerance. Severity candidate: `MAJOR`.
+
+  **Artifact SHA-256 hashes:**
+
+  - Candidate: `3bd797876d52c4ae287edcd9025de26d80f3d83ee4cc6db69d7cd52c3ec46cce`
+  - Evidence auditor: `523e2e0c1c4eb1a6e50aa5aedf93651d942a1136c6c520d865d4666858840622`
+  - Assumption breaker: `c27ed26ca83ccdb1844cdff87257fdcdff740720d7639e3da9b8c7cb9dd91b7e`
+  - Review: `1d6573eca2e322c9449c55874a46b21a0ae7a9b7da31eca9c9b2d12dfc5f2382`
+  - Coverage: `cd5ca10072a5e1f8982857f6a9af621148c23bf74f57620bc6ca95219e9c7608`
+  - Report: `f8374bf70071b897c66dd885199a715f7969922f858447ae4f2971453492d945`

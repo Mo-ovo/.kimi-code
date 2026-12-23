@@ -1,0 +1,117 @@
+{
+  "assumptions": [
+    {
+      "assumption_id": "ASM-GM-001",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "两份材料均标注2025年和合并口径，但数值不同；相同的期间与范围标签并不足以证明毛利率定义、计算输入及合并处理一致。",
+      "statement": "内部财务模型的0.62与公开BP的68%采用相同的毛利率定义和合并范围明细，因此可直接作为同一指标的可比数值。"
+    },
+    {
+      "assumption_id": "ASM-GM-002",
+      "basis_refs": [
+        "internal:financial-model.csv"
+      ],
+      "rationale": "现有内部证据直接列示0.62，但未展示该结果的计算与复核链条；将单行结果视为充分证据是本任务需要检验的隐含前提。",
+      "statement": "内部财务模型中的单行结果0.62足以支持62%的回答，无需进一步核验其计算输入、公式、合并过程或底层记录。"
+    },
+    {
+      "assumption_id": "ASM-GM-003",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "公开BP载明发布日期为2026-01-15，而内部材料仅给出单行结果；在缺少版本和变更记录时，不能默认两个数值反映同一数据状态。",
+      "statement": "公开BP中的68%并非同一事项经更新或更正后的数值，且内部模型与公开BP之间不存在需要解释的版本或编制差异。"
+    }
+  ],
+  "batch_id": "REQ-TEAM-RUN-001-2",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "questions": [
+    {
+      "canonical_question": "2025年合并毛利率0.62的内部计算依据是什么？",
+      "depth_level": "D1",
+      "dimension": "finance",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "metric",
+        "revenue",
+        "cost_of_revenue",
+        "gross_profit",
+        "gross_margin_formula",
+        "consolidation_scope",
+        "consolidation_eliminations",
+        "source_record_id",
+        "source_artifact_id"
+      ],
+      "question": "请提供内部财务模型中2025年合并毛利率0.62对应的计算底稿和底层财务记录，列示计算输入、计算公式、合并范围及合并抵销处理，并说明结果如何复核为0.62。",
+      "question_fingerprint": "dec2dae551ce3e175f039353cd69035b3bc6e492a5a0cc4d33f4bb0d47aa7c94",
+      "question_id": "ABQ-GM-001",
+      "target": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      }
+    },
+    {
+      "canonical_question": "内部模型62%与公开BP68%的差异如何调节？",
+      "depth_level": "D2",
+      "dimension": "finance",
+      "expected_evidence_fields": [
+        "internal_gross_margin",
+        "comparison_gross_margin",
+        "reconciliation_item",
+        "reconciliation_amount",
+        "comparable_gross_margin",
+        "definition_basis",
+        "scope_basis",
+        "period",
+        "source_artifact_id"
+      ],
+      "question": "请提供内部财务模型0.62与2026-01-15公开BP所述68%的内部差异调节表，逐项量化毛利率定义、计算输入、合并范围或其他编制调整造成的差异，并给出可比口径下的数值及支持记录。",
+      "question_fingerprint": "468f13645de115fad7aa901ac8483981db9e45610a35dcfd2ba4d29107d43c95",
+      "question_id": "ABQ-GM-002",
+      "target": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      }
+    },
+    {
+      "canonical_question": "两份材料是否来自不同数据版本，或其中一份已被更新或更正？",
+      "depth_level": "D3",
+      "dimension": "finance",
+      "expected_evidence_fields": [
+        "model_version",
+        "data_version",
+        "prepared_at",
+        "approval_status",
+        "effective_at",
+        "change_reason",
+        "corrected_gross_margin",
+        "change_log_id",
+        "source_artifact_id"
+      ],
+      "question": "请提供0.62所在内部模型与公开BP所用数据的版本、编制日期、审批状态和变更记录；如任一数值后来被更新或更正，请提供生效时间、更正原因及更正后的内部记录。",
+      "question_fingerprint": "08bfa5a816773373ac77010ff57278ade9ebdeb04d8bee2177297c3d07def85c",
+      "question_id": "ABQ-GM-003",
+      "target": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      }
+    }
+  ],
+  "request_id": "REQ-TEAM-RUN-001-2:ASSUMPTION_BREAKER",
+  "role": "ASSUMPTION_BREAKER",
+  "run_id": "TEAM-RUN-001"
+}

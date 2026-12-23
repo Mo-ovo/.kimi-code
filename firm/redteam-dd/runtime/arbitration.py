@@ -20,6 +20,35 @@ def route_issue(issue_type):
     return ISSUE_ROUTES.get(issue_type, "CONFLICTED")
 
 
+def audit_findings(evidence_result, assertions, dimension):
+    assertion_map = {assertion["assertion_id"]: assertion for assertion in assertions}
+    findings = []
+    for assessment in evidence_result["assessments"]:
+        unsupported = assessment["support_status"] == "UNSUPPORTED"
+        downgraded = assessment["effective_level"] != assessment["claimed_level"]
+        if not unsupported and not downgraded:
+            continue
+        assertion = assertion_map[assessment["assertion_id"]]
+        findings.append(
+            {
+                "finding_id": f"AUDIT-{assessment['assertion_id']}",
+                "node_id": evidence_result.get("node_id"),
+                "trial_id": f"TRIAL-{evidence_result['request_id']}",
+                "trial_ids": [f"TRIAL-{evidence_result['request_id']}"],
+                "type": "UNSUPPORTED" if unsupported else "EVIDENCE_LEVEL_CONFLICT",
+                "business_status": "UNSUPPORTED" if unsupported else "WEAK",
+                "severity_candidate": "MAJOR" if unsupported else "MINOR",
+                "evidence_refs": assessment["evidence_refs"],
+                "contributor_roles": ["EVIDENCE_AUDITOR"],
+                "review_status": "PENDING",
+                "fact": {field: assertion.get(field) for field in ("subject", "metric", "period", "scope", "unit")},
+                "dimension": dimension,
+                "rationale": assessment["rationale"],
+            }
+        )
+    return findings
+
+
 def statuses_conflict(first, second):
     if first == second or first == "WEAK" or second == "WEAK":
         return False

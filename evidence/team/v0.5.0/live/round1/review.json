@@ -1,0 +1,19 @@
+{
+  "request_id": "REQ-TEAM-RUN-001-8",
+  "run_id": "TEAM-RUN-001",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "role": "REVIEWER",
+  "candidate_hash": "4dec33705fee498df0bde8a452c4c19787c98942cfa2dc7dc07ba48a3bdef656",
+  "verdict": "ACCEPT",
+  "findings": [
+    {
+      "severity": "MINOR",
+      "message": "A-GM-INTERNAL 将 date 记为 2026-01-15，但 internal:financial-model.csv 仅含表头及“2025,consolidated,gross_margin,0.62”，不含该发布日期；候选的 EVIDENCE_AUDITOR 也已明确此日期不能由该文件独立核验。该日期元数据应标为未核验或补充来源，但不影响 2025 期间、合并口径、ratio 单位及 0.62/0.68 差异结论。"
+    }
+  ],
+  "rationale": "两份原始材料的逐字引文与候选一致：internal:financial-model.csv 明列 2025、consolidated、gross_margin、0.62，external:public-bp.md 明列“2025年合并毛利率为68%。”（即 0.68）及发布日期 2026-01-15。两者在比较字段 subject=company、metric=gross_margin、period=2025、scope=consolidated、unit=ratio 上一致；候选记录的 Python 比较结果 left_value=0.62、right_value=0.68、delta=absolute_delta=0.06、mismatched_fields=[]、tolerance=0、verdict=CONTRADICTION 与证据相符。候选摘要仅陈述同口径数值差异，并未据此判定哪一数值正确。外部材料明确自述为全合成虚构数据且发布主体为虚构公司，因此将其由 E3 降为 E1、支持状态记为 WEAK 有原文依据；该材料不足以单独否定内部 E2 记录，候选亦未作此过度推断。arbitration.conflicts 为空，无需 resolutions。唯一遗留问题为内部断言日期元数据未获 CSV 支持，属 MINOR，不构成 BLOCKING 或 MAJOR 交付发现。",
+  "evidence_refs": [
+    "internal:financial-model.csv",
+    "external:public-bp.md"
+  ]
+}

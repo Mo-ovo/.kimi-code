@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.5.1",
+  "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+  "stage": "parallel_specialists_arbitration_and_coverage",
+  "status": "PASS",
+  "unit_tests": {
+    "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+    "tests_run": 55,
+    "exit_code": 0,
+    "evidence": "evidence/team/v0.5.1/unit-tests.txt"
+  },
+  "replay": {
+    "exact_repeat": true,
+    "source_managed_outputs_match": true,
+    "source": "evidence/team/v0.5.1/team-check.json",
+    "managed": "evidence/team/v0.5.1/managed-team-check.json"
+  },
+  "live": {
+    "command": "kimi -p \"/redteam-dd:start live\"",
+    "working_directory": "demo/team-case-v051",
+    "exit_code": 0,
+    "schema_repairs_required": false,
+    "required_roles_returned": [
+      "CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR",
+      "ASSUMPTION_BREAKER"
+    ],
+    "batch_id": "REQ-TEAM-RUN-001-2",
+    "review_request_id": "REQ-TEAM-RUN-001-8",
+    "status": "COMPLETED",
+    "business_conclusion": "NEEDS_WORK",
+    "review_verdict": "ACCEPT",
+    "arbitration_conflicts": 0,
+    "candidate_hash": "3bd797876d52c4ae287edcd9025de26d80f3d83ee4cc6db69d7cd52c3ec46cce",
+    "evidence_auditor_hash": "523e2e0c1c4eb1a6e50aa5aedf93651d942a1136c6c520d865d4666858840622",
+    "assumption_breaker_hash": "c27ed26ca83ccdb1844cdff87257fdcdff740720d7639e3da9b8c7cb9dd91b7e",
+    "review_hash": "1d6573eca2e322c9449c55874a46b21a0ae7a9b7da31eca9c9b2d12dfc5f2382",
+    "coverage_hash": "cd5ca10072a5e1f8982857f6a9af621148c23bf74f57620bc6ca95219e9c7608",
+    "report_hash": "f8374bf70071b897c66dd885199a715f7969922f858447ae4f2971453492d945",
+    "report": "demo/team-case-v051/output/research-report.md",
+    "stdout": "evidence/team/v0.5.1/cli-live.txt",
+    "progress": "evidence/team/v0.5.1/cli-live-progress.txt",
+    "state": "evidence/team/v0.5.1/live/state.json",
+    "trace": "evidence/team/v0.5.1/live/trace.jsonl",
+    "round_artifacts": "evidence/team/v0.5.1/live/round1/"
+  },
+  "self_check": {
+    "command": "kimi -p \"/redteam-dd:start self-check\"",
+    "exit_code": 0,
+    "stdout": "evidence/team/v0.5.1/cli-self-check.txt",
+    "progress": "evidence/team/v0.5.1/cli-self-check-progress.txt"
+  },
+  "role_reviews": [
+    "evidence/vertical-slice/v0.3.1/contradiction-hunter-role-check.json",
+    "evidence/vertical-slice/v0.3.1/reviewer-role-check.json",
+    "evidence/team/v0.4.0/evidence-auditor-role-check.json",
+    "evidence/team/v0.4.2/assumption-breaker-role-check.json"
+  ],
+  "deployment": {
+    "status": "ok",
+    "issues": [],
+    "evidence": "evidence/team/v0.5.1/deployment-check.json"
+  }
+}

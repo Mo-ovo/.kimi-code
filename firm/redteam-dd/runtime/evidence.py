@@ -18,7 +18,8 @@ def validate_evidence_report(value, request, state):
     require_object(value, ("assessments", "findings"), "evidence report")
     require_identity(value, state, "EVIDENCE_AUDITOR")
     allowed_artifacts = {artifact["artifact_id"] for artifact in request["artifacts"]}
-    allowed_assertions = {assertion["assertion_id"] for assertion in request["assertions"]}
+    request_assertions = {assertion["assertion_id"]: assertion for assertion in request["assertions"]}
+    allowed_assertions = set(request_assertions)
     seen = set()
     for assessment in value["assessments"]:
         require_object(assessment, ("assertion_id", "claimed_level", "actual_level", "support_status", "evidence_refs", "rationale"), "evidence assessment")
@@ -28,6 +29,9 @@ def validate_evidence_report(value, request, state):
         if assessment["assertion_id"] in seen:
             raise ValueError(f"Duplicate evidence assessment: {assessment['assertion_id']}")
         seen.add(assessment["assertion_id"])
+        expected_claimed = request_assertions[assessment["assertion_id"]].get("claimed_level")
+        if expected_claimed and assessment["claimed_level"] != expected_claimed:
+            raise ValueError(f"claimed_level does not match the requested assertion: {assessment['assertion_id']}")
         if assessment["support_status"] not in SUPPORT_STATUSES:
             raise ValueError(f"Invalid support_status: {assessment['support_status']}")
         if not set(assessment["evidence_refs"]).issubset(allowed_artifacts):

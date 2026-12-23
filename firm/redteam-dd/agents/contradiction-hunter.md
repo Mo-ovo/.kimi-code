@@ -17,7 +17,7 @@ Task: Compare the response assertion with the requested external material. Extra
 Python owns numeric comparison, verdicts, gates, and state transitions. You only propose assertions and a candidate. Do not calculate a final verdict, modify raw inputs, read unrelated files, or invent facts.
 
 Write one JSON object to the exact output_path with:
-- request_id, run_id, candidate_id, node_id, role set to CONTRADICTION_HUNTER;
+- request_id, batch_id copied exactly from a parallel request, run_id, candidate_id, node_id, role set to CONTRADICTION_HUNTER;
 - external_assertion with assertion_id, subject, metric, value, period, scope, unit, source_domain, artifact_id, speaker, role, date, verbatim_quote, source_type, source_hash, round;
 - candidate with finding_id, type, severity_candidate, evidence_refs, summary.
 

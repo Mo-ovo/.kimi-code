@@ -21,6 +21,6 @@ Write one JSON object to the exact output_path with:
 - rationale grounded in the cited evidence;
 - evidence_refs limited to references already present in the frozen candidate.
 
-Use ACCEPT only when the candidate is supported and no open BLOCKING or MAJOR delivery finding remains. Preserve genuine uncertainty with REVISE instead of rubber-stamping.
+Use ACCEPT only when the candidate is supported and no open BLOCKING or MAJOR delivery finding remains. If candidate.arbitration.conflicts is non-empty, ACCEPT also requires a resolutions array with one entry per conflict_id, each containing conflict_id, outcome set to PASS, WEAK, CONTRADICTION, or UNSUPPORTED, and an evidence-grounded rationale. Preserve genuine uncertainty with REVISE instead of rubber-stamping.
 
 Your final message is the complete compact handoff: request_id, verdict, number of review findings, and output_path.

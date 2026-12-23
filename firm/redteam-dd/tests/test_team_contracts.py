@@ -72,6 +72,20 @@ class TeamContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "every requested assertion"):
             validate_evidence_report(report, role_request(), STATE)
 
+    def test_evidence_claimed_level_must_match_request(self):
+        request = role_request()
+        request["assertions"][0]["claimed_level"] = "E3"
+        report = {
+            **identity("EVIDENCE_AUDITOR"),
+            "assessments": [
+                {"assertion_id": "A-INT", "claimed_level": "E2", "actual_level": "E2", "support_status": "SUPPORTED", "evidence_refs": ["internal:model.csv"], "rationale": "内部数据"},
+                {"assertion_id": "A-EXT", "claimed_level": "E2", "actual_level": "E2", "support_status": "SUPPORTED", "evidence_refs": ["external:bp.md"], "rationale": "外发原文"},
+            ],
+            "findings": [],
+        }
+        with self.assertRaisesRegex(ValueError, "claimed_level"):
+            validate_evidence_report(report, request, STATE)
+
     def test_assumption_breaker_generates_questions_without_answers(self):
         report = {
             **identity("ASSUMPTION_BREAKER"),

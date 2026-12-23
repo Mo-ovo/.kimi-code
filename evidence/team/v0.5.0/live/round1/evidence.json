@@ -1,0 +1,35 @@
+{
+  "assessments": [
+    {
+      "actual_level": "E2",
+      "assertion_id": "A-GM-INTERNAL",
+      "claimed_level": "E2",
+      "effective_level": "E2",
+      "evidence_refs": [
+        "internal:financial-model.csv"
+      ],
+      "rationale": "内部CSV直接列示2025、consolidated、gross_margin、0.62，与断言的期间、合并口径、指标、单位和数值完全一致，也直接支持响应中的62%。该文件属于内部结构化数据，故为E2而非第三方证据。其2025报告期间与目标相符；CSV未载发布日期，因此2026-01-15这一断言日期不能由该文件独立核验，但不影响对2025年指标值的直接支持。",
+      "support_status": "SUPPORTED"
+    },
+    {
+      "actual_level": "E1",
+      "assertion_id": "A-GM-EXTERNAL",
+      "claimed_level": "E3",
+      "effective_level": "E1",
+      "evidence_refs": [
+        "external:public-bp.md"
+      ],
+      "rationale": "材料原文记载“2025年合并毛利率为68%”，与断言的期间、口径和0.68数值在语义上对应，且所载发布日期2026-01-15与断言日期一致，具备时间点相关性。但材料明确声明其为全合成虚构数据、仅用于教学与系统测试，发布主体也是虚构公司；该表述只能视为材料中的自我陈述或 testimony，不能作为可外部核验的第三方E3证据，因此降级为E1并仅给予WEAK支持。",
+      "support_status": "WEAK"
+    }
+  ],
+  "batch_id": "REQ-TEAM-RUN-001-2",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "findings": [
+    "响应围绕Q-GM-INTERNAL引用internal:financial-model.csv，62%的回答与A-GM-INTERNAL及内部CSV一致，内部证据引用充分。",
+    "external:public-bp.md中的A-GM-EXTERNAL记载68%，与内部记录62%存在口径相同而数值不同的对照差异；该外部材料为明确标注的合成虚构自我陈述，不能升级为E3，也不足以单独否定内部E2记录。"
+  ],
+  "request_id": "REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR",
+  "role": "EVIDENCE_AUDITOR",
+  "run_id": "TEAM-RUN-001"
+}

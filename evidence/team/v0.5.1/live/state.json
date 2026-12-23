@@ -1,0 +1,128 @@
+{
+  "active_request_id": "REQ-TEAM-RUN-001-8",
+  "active_role": "controller",
+  "answer_book_hash": "50094c7580440d3bb29feddd8eba396b08828025ebb39b47b2ee4235886c8928",
+  "batch": {
+    "batch_id": "REQ-TEAM-RUN-001-2",
+    "request_ids": {
+      "ASSUMPTION_BREAKER": "REQ-TEAM-RUN-001-2:ASSUMPTION_BREAKER",
+      "CONTRADICTION_HUNTER": "REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR": "REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR"
+    },
+    "required_roles": [
+      "CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR",
+      "ASSUMPTION_BREAKER"
+    ],
+    "returned_roles": [
+      "ASSUMPTION_BREAKER",
+      "CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR"
+    ],
+    "status": "COMPLETE"
+  },
+  "budgets": {
+    "limits": {
+      "max_attack_rounds": 4,
+      "max_elapsed_seconds": 60,
+      "max_nodes": 12,
+      "max_retries_per_node": 2,
+      "max_review_rounds": 6
+    },
+    "used": {
+      "attack_rounds": 1,
+      "elapsed_seconds": 0,
+      "nodes": 0,
+      "retries_by_node": {},
+      "review_rounds": 1
+    }
+  },
+  "business_conclusion": "NEEDS_WORK",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "case_id": "TEAM-001",
+  "created_at": "2026-12-23T03:36:51.060582Z",
+  "exhaustion_reasons": [],
+  "input_manifest_hash": "9baba55df42ebfcbe62848e2201b18e6e13a631b64cb090d07505f984217b211",
+  "latest_finding": {
+    "business_status": "CONTRADICTION",
+    "contributor_roles": [
+      "CONTRADICTION_HUNTER"
+    ],
+    "dimension": "finance",
+    "evidence_refs": [
+      "internal:financial-model.csv",
+      "external:public-bp.md"
+    ],
+    "fact": {
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "subject": "company",
+      "unit": "ratio"
+    },
+    "finding_id": "F-GM-NUMERIC-CONFLICT",
+    "node_id": "NODE-1",
+    "review_status": "ACCEPTED",
+    "severity_candidate": "MAJOR",
+    "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+    "type": "NUMERIC_CONFLICT"
+  },
+  "next_step": "DELIVERED",
+  "open_conflicts": [],
+  "open_findings": [
+    {
+      "business_status": "CONTRADICTION",
+      "contributor_roles": [
+        "CONTRADICTION_HUNTER"
+      ],
+      "dimension": "finance",
+      "evidence_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "fact": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      },
+      "finding_id": "F-GM-NUMERIC-CONFLICT",
+      "node_id": "NODE-1",
+      "review_status": "ACCEPTED",
+      "severity_candidate": "MAJOR",
+      "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+      "type": "NUMERIC_CONFLICT"
+    }
+  ],
+  "package_version": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 59,
+    "name": "redteam-dd",
+    "package_hash": "aef44aee36c7405ec8e0c994ebd9acf668a8a638068658d7b8578fdcacbab1a2",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.5.1"
+  },
+  "resolved_findings": [],
+  "response_mode": "simulated",
+  "review_verdict": "ACCEPT",
+  "round": 1,
+  "run_id": "TEAM-RUN-001",
+  "schema_version": "1.0",
+  "state_revision": 10,
+  "status": "COMPLETED",
+  "trials": [],
+  "updated_at": "2026-12-23T03:41:32.822639Z",
+  "verified_artifacts": {
+    "assumption_breaker": "c27ed26ca83ccdb1844cdff87257fdcdff740720d7639e3da9b8c7cb9dd91b7e",
+    "candidate": "3bd797876d52c4ae287edcd9025de26d80f3d83ee4cc6db69d7cd52c3ec46cce",
+    "coverage": "cd5ca10072a5e1f8982857f6a9af621148c23bf74f57620bc6ca95219e9c7608",
+    "evidence_auditor": "523e2e0c1c4eb1a6e50aa5aedf93651d942a1136c6c520d865d4666858840622",
+    "input_manifest_file": "a6ea100aa13f8d44ff831e64e35b3c04d264fb30659a79b0e5183328705ff1ed",
+    "report": "f8374bf70071b897c66dd885199a715f7969922f858447ae4f2971453492d945",
+    "review": "1d6573eca2e322c9449c55874a46b21a0ae7a9b7da31eca9c9b2d12dfc5f2382",
+    "tree": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+  }
+}

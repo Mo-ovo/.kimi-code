@@ -1,0 +1,27 @@
+{
+  "business_conclusion": "NEEDS_WORK",
+  "cells": [
+    {
+      "assertion_ids": [
+        "A-GM-INTERNAL",
+        "A-GM-EXTERNAL"
+      ],
+      "business_status": "CONTRADICTION",
+      "completed_check_ids": [
+        "CHECK-GM-CROSS",
+        "CHECK-GM-EVIDENCE"
+      ],
+      "coverage_status": "COVERED",
+      "depth": "D3",
+      "dimension": "finance",
+      "evidence_level": "E1",
+      "required_check_ids": [
+        "CHECK-GM-CROSS",
+        "CHECK-GM-EVIDENCE"
+      ],
+      "review_status": "ACCEPTED"
+    }
+  ],
+  "reasons": [],
+  "workflow_status": "COMPLETED"
+}

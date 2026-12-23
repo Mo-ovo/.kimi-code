@@ -1,0 +1,35 @@
+{
+  "assessments": [
+    {
+      "actual_level": "E2",
+      "assertion_id": "A-GM-INTERNAL",
+      "claimed_level": "E2",
+      "effective_level": "E2",
+      "evidence_refs": [
+        "internal:financial-model.csv"
+      ],
+      "rationale": "The internal structured-data row exactly states period 2025, scope consolidated, metric gross_margin, and value 0.62, matching the assertion and the requested historical period. This is direct internal data at E2, not third-party verification. The CSV does not independently state a publication date, but it contains no conflicting date and is explicitly relevant to 2025.",
+      "support_status": "SUPPORTED"
+    },
+    {
+      "actual_level": "E2",
+      "assertion_id": "A-GM-EXTERNAL",
+      "claimed_level": "E2",
+      "effective_level": "E2",
+      "evidence_refs": [
+        "external:public-bp.md"
+      ],
+      "rationale": "The business plan explicitly states a 2025 consolidated gross margin of 68% (0.68), and its stated release date is 2026-01-15, so it semantically supports the assertion and is relevant to the same historical period. Because the document is company-issued and expressly synthetic, it is a documentary clue at E2 rather than externally verifiable independent third-party evidence at E3.",
+      "support_status": "SUPPORTED"
+    }
+  ],
+  "batch_id": "REQ-TEAM-RUN-001-2",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "findings": [
+    "A-GM-INTERNAL and A-GM-EXTERNAL are each supported by their cited artifacts but report unreconciled values of 0.62 and 0.68 for the same company, period, scope, metric, and unit.",
+    "The response's 62% answer uses the requested internal evidence. external:public-bp.md is synthetic and company-issued, so it does not independently verify or reconcile the conflicting 68% figure."
+  ],
+  "request_id": "REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR",
+  "role": "EVIDENCE_AUDITOR",
+  "run_id": "TEAM-RUN-001"
+}

@@ -1,0 +1,155 @@
+{
+  "active_request_id": "REQ-TEAM-RUN-001-8",
+  "active_role": "controller",
+  "answer_book_hash": "9d99df7a48f9d82650f0dcdaf3828481bc5e6750ea50c03ab4cb5863f23c5ae6",
+  "batch": {
+    "batch_id": "REQ-TEAM-RUN-001-2",
+    "request_ids": {
+      "ASSUMPTION_BREAKER": "REQ-TEAM-RUN-001-2:ASSUMPTION_BREAKER",
+      "CONTRADICTION_HUNTER": "REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR": "REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR"
+    },
+    "required_roles": [
+      "CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR",
+      "ASSUMPTION_BREAKER"
+    ],
+    "returned_roles": [
+      "ASSUMPTION_BREAKER",
+      "CONTRADICTION_HUNTER",
+      "EVIDENCE_AUDITOR"
+    ],
+    "status": "COMPLETE"
+  },
+  "budgets": {
+    "limits": {
+      "max_attack_rounds": 4,
+      "max_elapsed_seconds": 60,
+      "max_nodes": 12,
+      "max_retries_per_node": 2,
+      "max_review_rounds": 6
+    },
+    "used": {
+      "attack_rounds": 1,
+      "elapsed_seconds": 0,
+      "nodes": 0,
+      "retries_by_node": {},
+      "review_rounds": 1
+    }
+  },
+  "business_conclusion": "NEEDS_WORK",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "case_id": "TEAM-001",
+  "created_at": "2026-12-23T03:25:46.049048Z",
+  "exhaustion_reasons": [],
+  "input_manifest_hash": "9baba55df42ebfcbe62848e2201b18e6e13a631b64cb090d07505f984217b211",
+  "latest_finding": {
+    "business_status": "CONTRADICTION",
+    "contributor_roles": [
+      "CONTRADICTION_HUNTER"
+    ],
+    "dimension": "finance",
+    "evidence_refs": [
+      "internal:financial-model.csv",
+      "external:public-bp.md"
+    ],
+    "fact": {
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "subject": "company",
+      "unit": "ratio"
+    },
+    "finding_id": "F-GM-2025-CONFLICT-001",
+    "node_id": "NODE-1",
+    "review_status": "ACCEPTED",
+    "severity_candidate": "MAJOR",
+    "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+    "type": "NUMERIC_CONFLICT"
+  },
+  "next_step": "DELIVERED",
+  "open_conflicts": [],
+  "open_findings": [
+    {
+      "business_status": "CONTRADICTION",
+      "contributor_roles": [
+        "CONTRADICTION_HUNTER"
+      ],
+      "dimension": "finance",
+      "evidence_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "fact": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      },
+      "finding_id": "F-GM-2025-CONFLICT-001",
+      "node_id": "NODE-1",
+      "review_status": "ACCEPTED",
+      "severity_candidate": "MAJOR",
+      "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:CONTRADICTION_HUNTER",
+      "type": "NUMERIC_CONFLICT"
+    },
+    {
+      "business_status": "WEAK",
+      "contributor_roles": [
+        "EVIDENCE_AUDITOR"
+      ],
+      "dimension": "finance",
+      "evidence_refs": [
+        "external:public-bp.md"
+      ],
+      "fact": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      },
+      "finding_id": "AUDIT-A-GM-EXTERNAL",
+      "node_id": null,
+      "rationale": "材料原文记载“2025年合并毛利率为68%”，与断言的期间、口径和0.68数值在语义上对应，且所载发布日期2026-01-15与断言日期一致，具备时间点相关性。但材料明确声明其为全合成虚构数据、仅用于教学与系统测试，发布主体也是虚构公司；该表述只能视为材料中的自我陈述或 testimony，不能作为可外部核验的第三方E3证据，因此降级为E1并仅给予WEAK支持。",
+      "review_status": "ACCEPTED",
+      "severity_candidate": "MINOR",
+      "trial_id": "TRIAL-REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR",
+      "trial_ids": [
+        "TRIAL-REQ-TEAM-RUN-001-2:EVIDENCE_AUDITOR"
+      ],
+      "type": "EVIDENCE_LEVEL_CONFLICT"
+    }
+  ],
+  "package_version": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 59,
+    "name": "redteam-dd",
+    "package_hash": "eed09c15ef54cd69300e082871cb5e09a4944d21b012ec467558dadc8a2a179f",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.5.0"
+  },
+  "resolved_findings": [],
+  "response_mode": "simulated",
+  "review_verdict": "ACCEPT",
+  "round": 1,
+  "run_id": "TEAM-RUN-001",
+  "schema_version": "1.0",
+  "state_revision": 10,
+  "status": "COMPLETED",
+  "trials": [],
+  "updated_at": "2026-12-23T03:32:54.805398Z",
+  "verified_artifacts": {
+    "assumption_breaker": "920f902dd4ad0cb1325a087a30390366cb7782a287c080b5d2309e6f397d866a",
+    "candidate": "4dec33705fee498df0bde8a452c4c19787c98942cfa2dc7dc07ba48a3bdef656",
+    "coverage": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+    "evidence_auditor": "624cab3a6a54ed3533fb93d604c9042181f7d645173f1286648e3d51748d6f9d",
+    "input_manifest_file": "a6ea100aa13f8d44ff831e64e35b3c04d264fb30659a79b0e5183328705ff1ed",
+    "report": "2190b27286deaabfaa9389ca9cc428516cedffd3b6a972bb166790c8269f54ea",
+    "review": "be506e1289b64d0a9c99de192366f828306a18f5f0681e567940927fdbe33cfd",
+    "tree": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+  }
+}
