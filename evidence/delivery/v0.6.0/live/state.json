@@ -1,6 +1,6 @@
 {
   "active_request_id": "REQ-VERIFIED-RUN-001-12",
-  "active_role": "founder",
+  "active_role": "controller",
   "answer_book_hash": "50094c7580440d3bb29feddd8eba396b08828025ebb39b47b2ee4235886c8928",
   "batch": {
     "batch_id": "REQ-VERIFIED-RUN-001-2",
@@ -37,12 +37,19 @@
       "review_rounds": 2
     }
   },
-  "business_conclusion": null,
+  "business_conclusion": "NEEDS_WORK",
   "candidate_id": "VERIFIED-CANDIDATE-001",
   "case_id": "VERIFIED-001",
   "created_at": "2026-12-23T04:24:06.429694Z",
   "delivery_verdict": "ACCEPT",
   "exhaustion_reasons": [],
+  "founder_approval": {
+    "actor": "Betty",
+    "approval_type": "HUMAN",
+    "decision": "APPROVE",
+    "note": "Approved through the Kimi TUI",
+    "recorded_at": "2026-12-23T04:57:54.063879Z"
+  },
   "input_manifest_hash": "e2db3343850c728bb963b5652e44f068731145f99d52532b7b0b90ac3ead4370",
   "latest_finding": {
     "business_status": "CONTRADICTION",
@@ -68,7 +75,7 @@
     "trial_id": "TRIAL-REQ-VERIFIED-RUN-001-2:CONTRADICTION_HUNTER",
     "type": "NUMERIC_CONFLICT"
   },
-  "next_step": "AWAIT_FOUNDER_APPROVAL",
+  "next_step": "DELIVERED",
   "open_conflicts": [],
   "open_findings": [
     {
@@ -112,17 +119,18 @@
   "round": 1,
   "run_id": "VERIFIED-RUN-001",
   "schema_version": "1.0",
-  "state_revision": 13,
-  "status": "IN_PROGRESS",
+  "state_revision": 15,
+  "status": "COMPLETED",
   "tree_frozen": true,
   "trials": [],
-  "updated_at": "2026-12-23T04:41:44.864984Z",
+  "updated_at": "2026-12-23T04:57:54.138485Z",
   "verified_artifacts": {
     "assumption_breaker": "06e79aba2cb29e54a8683ba13bf57f1cc34ee979307ae68c6b9db7130afbf7dd",
     "candidate": "3c295d89f11f0e3dc2295aa7969c58dfbd85ec145a5210ef77da38b096c67f03",
     "coach_return": "106cfeaa6502bdab09fcb17c34d16bce1d2e49222599a44490ff8a25c911f035",
     "coverage": "cd5ca10072a5e1f8982857f6a9af621148c23bf74f57620bc6ca95219e9c7608",
     "defense_playbook": "f12bf424ce81f95a66ca7b0cf898fa0efe6663f935992786a1843a7601dd5e66",
+    "delivery_manifest": "23cd4d15dd6661d16d1aded522733d3da4fd7cc2afce1aab5cb4a5a26a11fd03",
     "delivery_package": "195edc156be24dcb0cde31c5f6e1544ae3183664ebcec952173a6efe450b617c",
     "delivery_review": "f756f6067400ec263262cd961f1b83bedf3f2398f1a4495ffb1ec14fc779deff",
     "evidence_auditor": "b45674d04c15d92eb7537f7d6e97617640b5d564dc57d9a5a13b898a7b200174",

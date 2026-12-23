@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "candidate": {
+      "path": ".redteam/rounds/1/candidate.json",
+      "sha256": "3c295d89f11f0e3dc2295aa7969c58dfbd85ec145a5210ef77da38b096c67f03"
+    },
+    "coverage": {
+      "path": ".redteam/rounds/1/coverage.json",
+      "sha256": "cd5ca10072a5e1f8982857f6a9af621148c23bf74f57620bc6ca95219e9c7608"
+    },
+    "defense_playbook": {
+      "path": "output/defense-playbook.md",
+      "sha256": "f12bf424ce81f95a66ca7b0cf898fa0efe6663f935992786a1843a7601dd5e66"
+    },
+    "input_manifest": {
+      "path": ".redteam/input-manifest.json",
+      "sha256": "48f95f89f57f4601c553e42943dc7ae803bbefe07be5ce7788165ce1c097db1f"
+    },
+    "redteam_report": {
+      "path": "output/redteam-report.md",
+      "sha256": "ebaabcf0a17a355e4bfe1d957a4e55d145dd6db79765c1e61db2b456123b653c"
+    },
+    "round_review": {
+      "path": ".redteam/rounds/1/review.json",
+      "sha256": "cd470eb0c80a3541b2bba7264ee5a1f1834b4c0927e0790d6f3cd440b5d2c6e0"
+    },
+    "tree": {
+      "path": ".redteam/tree.json",
+      "sha256": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+    }
+  },
+  "business_conclusion": "NEEDS_WORK",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "case_id": "VERIFIED-001",
+  "delivery_review": {
+    "path": ".redteam/delivery/delivery-review.json",
+    "sha256": "f756f6067400ec263262cd961f1b83bedf3f2398f1a4495ffb1ec14fc779deff",
+    "verdict": "ACCEPT"
+  },
+  "founder_approval": {
+    "actor": "Betty",
+    "approval_type": "HUMAN",
+    "decision": "APPROVE",
+    "note": "Approved through the Kimi TUI",
+    "recorded_at": "2026-12-23T04:57:54.063879Z"
+  },
+  "input_manifest_hash": "e2db3343850c728bb963b5652e44f068731145f99d52532b7b0b90ac3ead4370",
+  "package_version": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 75,
+    "name": "redteam-dd",
+    "package_hash": "a4923181e423d20c5113a35bc76365cc4ed0eef2621ddec19718fbb79c9deb74",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.6.0"
+  },
+  "response_mode": "simulated",
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0",
+  "workflow_status": "COMPLETED"
+}
