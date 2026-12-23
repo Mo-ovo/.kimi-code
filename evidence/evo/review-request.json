@@ -1,0 +1,11 @@
+{
+  "candidate_hash": "0b4aa90955f79ca5ff7b630dd021d0cc996d815ea4343642a95cee3c011fb516",
+  "candidate_id": "0.8.0",
+  "candidate_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\evidence\\evo\\candidate-evaluation.json",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\evidence\\evo\\independent-review.json",
+  "request_id": "EVO-REVIEW-001",
+  "review_type": "EVO",
+  "role": "REVIEWER",
+  "run_id": "EVO-001",
+  "schema_version": "1.0"
+}

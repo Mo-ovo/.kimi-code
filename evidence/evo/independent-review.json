@@ -1,0 +1,27 @@
+{
+  "request_id": "EVO-REVIEW-001",
+  "run_id": "EVO-001",
+  "candidate_id": "0.8.0",
+  "role": "REVIEWER",
+  "candidate_hash": "0b4aa90955f79ca5ff7b630dd021d0cc996d815ea4343642a95cee3c011fb516",
+  "verdict": "REVISE",
+  "findings": [
+    {
+      "severity": "BLOCKING",
+      "message": "The exact three-file scope cannot be independently verified. The frozen record supplies a diff hash and three path names but references no exact diff artifact, and the baseline file_count of 88 versus candidate file_count of 87 is not reconciled with that scope. Provide the hash-bound diff and explain the file-count difference before adoption."
+    },
+    {
+      "severity": "MAJOR",
+      "message": "The attempt history does not independently establish the held-out non-tuning gate. None of the cited evidence corroborates attempts 1-3, commits c70cca3/a376b8c, or the timing of the development fixes relative to held-out evaluation; heldout-validation.json contains no execution chronology. Attempt 4 also claims three archived baseline tests, while candidate-tests.txt records only the 73 active tests."
+    }
+  ],
+  "rationale": "Identity and dataset pairing are consistent: evaluation_id matches run_id EVO-001, candidate version 0.8.0 matches candidate_id, and baseline and candidate rules hashes are each consistent across development and held-out results. The comparison fields match the cited aggregate records for both datasets: miss_rate is 1.0 for baseline and 0.0 for candidate, false_positive_rate remains 0.0, and unmatched findings remain zero. candidate-tests.txt reports 73 tests passing, and heldout-validation.json reports status ok for the same four held-out case IDs. These facts support the reported detection improvement and active-test success, but they do not resolve the exact-diff/file-count discrepancy or prove that held-out data was not used for tuning. The acceptance policy is therefore not fully supported.",
+  "evidence_refs": [
+    "evidence/evo/baseline-dev.json",
+    "evidence/evo/candidate-dev.json",
+    "evidence/evo/baseline-heldout.json",
+    "evidence/evo/candidate-heldout.json",
+    "evidence/evo/candidate-tests.txt",
+    "evidence/evo/heldout-validation.json"
+  ]
+}

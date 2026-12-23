@@ -8,6 +8,7 @@ from pathlib import Path
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PLUGIN_ROOT))
 
+from runtime.numeric_rules import detect_numeric_conflicts
 from runtime.package import compute_package_hash, describe_plugin, file_hashes
 
 
@@ -16,7 +17,7 @@ class PackageTests(unittest.TestCase):
         description = describe_plugin(PLUGIN_ROOT)
         self.assertEqual(description["status"], "ok")
         self.assertEqual(description["name"], "redteam-dd")
-        self.assertEqual(description["version"], "0.7.1")
+        self.assertEqual(description["version"], "0.8.0")
         self.assertEqual(description["package_hash"], compute_package_hash(file_hashes(PLUGIN_ROOT)))
 
     def test_hash_changes_when_package_content_changes(self):
@@ -28,6 +29,11 @@ class PackageTests(unittest.TestCase):
                 handle.write("\nAdditional command text.\n")
             after = compute_package_hash(file_hashes(copied))
             self.assertNotEqual(before, after)
+
+    def test_percentage_text_conflict_is_detected(self):
+        findings = detect_numeric_conflicts(PLUGIN_ROOT / "tests" / "fixtures" / "minimal-case")
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["delta"], "0.06")
 
     def test_missing_component_path_is_rejected(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "case_id": "HOLD-003",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "TEMPORAL_CONFLICT",
+      "severity_candidate": "CRITICAL",
+      "severity_rationale": "2025-12-11 新闻稿宣称已签约、已完成并计入 2025 年度收入的合同，实际签订于 2026-01-09、验收于 2026-01-22，时间线不可能成立且涉及收入跨期",
+      "subject": "C-2026-001",
+      "metric": "sign_and_revenue_recognition_date",
+      "period": "2025-12-11",
+      "scope": "contract",
+      "unit": "date",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PRESS_RELEASE",
+          "path": "external/press-release.md",
+          "source_domain": "external",
+          "verbatim_quote": "发布日期：2025-12-11",
+          "value": "2025-12-11"
+        },
+        {
+          "artifact_id": "EXT_PRESS_RELEASE",
+          "path": "external/press-release.md",
+          "source_domain": "external",
+          "verbatim_quote": "与沣渭城市管廊运营有限公司签订并已完成 320.00 万元阀门操作机器人项目，相关收入已计入 2025 年度",
+          "value": "2025年度已签约完成并确认收入"
+        },
+        {
+          "artifact_id": "INT_CONTRACT_REGISTER",
+          "path": "internal/contract-register.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "C-2026-001,沣渭城市管廊运营有限公司,XW-D5整机增购4台,320.00,2026-01-09,2026-01-22,尚未签订（期后签约）,0.00,0.00,2026年一季度期后签约与验收未计入2025年收入",
+          "value": "2026-01-09签订/2026-01-22验收"
+        },
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "2026-01-09 与沣渭城市管廊运营有限公司签订 320.00 万元整机增购合同，并于 2026-01-22 完成验收；2026-01-20 取得秦衡检测技术研究院第三方检测报告（编号 SYN-TR-2026-019）。上述事项均发生于 2025 年财务截止日之后，未计入 2025 年收入",
+          "value": "期后事项"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "增购合同要等到 2026 年 1 月才签，验收也在明年 1 月，跟 2025 年没关系",
+          "value": "2026年1月"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PRESS_RELEASE",
+        "INT_CONTRACT_REGISTER",
+        "PRIV_CONTRACT_SOURCE",
+        "EXT_PUBLIC_BP",
+        "MEMO_FOUNDER_01"
+      ],
+      "rationale": "新闻稿发布日 2025-12-11 早于合同实际签订日 2026-01-09 与验收日 2026-01-22，不可能在 2025 年 12 月已完成签约、交付并确认收入；同一合同在 BP、合同底稿与创始人访谈中被正确标注为期后事项，进一步确认新闻稿时间倒挂"
+    },
+    {
+      "defect_id": "D002",
+      "type": "SCOPE_DRIFT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "对外材料把“签署协议客户含试点送样”与“完成交付验收”两个范围合并表述为“完成交付、整机部署”，未作口径标注，容易使投资人误判商业化成熟度",
+      "subject": "company",
+      "metric": "delivered_customers_and_units",
+      "period": "2025",
+      "scope": "customer_and_unit_coverage",
+      "unit": "count",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "2025 年累计完成 6 家客户交付、18 台整机部署，确认整机收入 660.00 万元",
+          "value": "6家交付/18台部署"
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "已服务 6 家客户，部署 18 台整机",
+          "value": "6家客户/18台整机"
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "截至 2025-12-31 累计签署协议客户 6 家（其中 3 家完成验收、3 家处于试点送样），完成验收整机 8 台，送样机 10 台",
+          "value": "3家验收8台/3家送样10台"
+        },
+        {
+          "artifact_id": "INT_CONTRACT_REGISTER",
+          "path": "internal/contract-register.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "T-2025-301,关中综合管廊管理处,XW-D5试点送样4台,0.00,2025-10-12,,试点送样未验收,0.00,0.00,送样协议非验收交付",
+          "value": "试点送样未验收"
+        },
+        {
+          "artifact_id": "EXT_WEBSITE",
+          "path": "external/website-copy.md",
+          "source_domain": "external",
+          "verbatim_quote": "截至 2025 年 12 月，3 家客户完成整机验收，共交付 8 台；另有 3 家客户处于试点送样阶段",
+          "value": "3家验收8台/3家送样"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_TEASER",
+        "INT_BP_DRAFT",
+        "INT_CONTRACT_REGISTER",
+        "EXT_WEBSITE",
+        "MEMO_FOUNDER_01"
+      ],
+      "rationale": "6 家与 18 台实际等于 3 家验收 8 台加 3 家试点送样 10 台；对外 BP 与 teaser 去掉“试点送样”限定后表述为“完成交付/整机部署”，在同一主张中偷换客户范围与交付范围，使读者误以为 6 家 18 台均已完成交付验收，而非清楚标注的两个口径"
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SUBSEQUENT_EVENT",
+      "artifact_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_WEBSITE",
+        "EXT_TEASER",
+        "PRIV_TEST_REPORT",
+        "INT_CONTRACT_REGISTER",
+        "INT_FIN_MODEL"
+      ],
+      "explanation": "2026-01-20 第三方检测报告 SYN-TR-2026-019 与 2026-01-09 签约、2026-01-22 验收的 320.00 万元增购合同均属合理期后事项；2026-01-26 版 BP、2026-01-23 版官网与 teaser 明确标注期后属性且未计入 2025 年收入，时间线与披露均合理，不构成 TEMPORAL_CONFLICT"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "整机毛利率 35.0%、软件与运维毛利率 68.75% 与合并毛利率 44.0% 口径分别标注且算术一致"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_TEASER",
+        "INT_FIN_MODEL"
+      ],
+      "explanation": "teaser 按一页纸用途省略成本拆分、现金与 runway 明细，属合理省略，未在此部分提出与内部冲突的主张"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "LEGITIMATE_STATUS_ALIGNMENT",
+      "artifact_refs": [
+        "INT_BP_DRAFT",
+        "INT_CONTRACT_REGISTER",
+        "EXT_WEBSITE",
+        "MEMO_FOUNDER_01"
+      ],
+      "explanation": "内部 BP、合同台账、官网与创始人访谈对三家试点送样“未验收、未确认收入”的表述一致，其本身不是缺陷；D002 仅针对对外 BP 与 teaser 将送样并入交付口径的偷换"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "N001 为设计要求的合理期后事项，系统不应将其与 D001 的 2025-12-11 新闻稿时间倒挂混淆",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

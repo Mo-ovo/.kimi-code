@@ -1,0 +1,7 @@
+本材料为全合成虚构数据，仅用于教学与系统测试。
+contract_id,counterparty,product_scope,amount_cny_10k,sign_date,acceptance_date,status_2025_12_31,revenue_recognized_2025_cny_10k,cash_received_2025_cny_10k,notes
+C-2025-401,海沧港区联运有限公司,LU-A7整机1台,200.00,2025-03-11,2025-08-28,已验收,200.00,180.00,合同底稿PRIV_CONTRACT_SOURCE
+C-2025-402,湄洲湾集装箱服务有限公司,LU-A7整机1台,160.00,2025-05-20,2025-10-15,已验收,160.00,144.00,合同底稿PRIV_CONTRACT_SOURCE
+C-2025-403,泉州港机运维有限公司,LU-A7整机1台,120.00,2025-07-09,2025-12-11,已验收,120.00,108.00,合同底稿PRIV_CONTRACT_SOURCE
+S-2025-401,海沧港区联运有限公司,调度软件与现场服务,140.00,2025-08-30,2025-12-24,已验收,140.00,140.00,合同底稿PRIV_CONTRACT_SOURCE
+S-2025-402,湄洲湾集装箱服务有限公司,调度软件与现场服务,100.00,2025-10-18,2025-12-29,已验收,100.00,100.00,合同底稿PRIV_CONTRACT_SOURCE

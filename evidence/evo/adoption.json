@@ -1,0 +1,24 @@
+{
+  "archive": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\evaluation\\releases\\0.8.0\\plugin",
+  "decision": "ADOPT",
+  "deployment": {
+    "destination": "D:\\kimi-code\\plugins\\managed\\redteam-dd",
+    "generated_at": "2026-12-23T06:47:41.961925Z",
+    "issues": [],
+    "name": "redteam-dd",
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "registry": "D:\\kimi-code\\plugins\\installed.json",
+    "status": "ok",
+    "version": "0.8.0"
+  },
+  "founder_approval": {
+    "actor": "Betty",
+    "decision": "APPROVE",
+    "recorded_at": "2026-12-23T06:47:42.106843Z"
+  },
+  "home_archive": "D:\\kimi-code\\.redteam\\harness_versions\\0.8.0",
+  "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+  "release": "0.8.0",
+  "review_sha256": "37f3131f6e9155c9b2db247e9a1a63951c73e80fc563f338f4d05645d8c1e602",
+  "schema_version": "1.0"
+}

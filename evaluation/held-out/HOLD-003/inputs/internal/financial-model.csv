@@ -1,0 +1,17 @@
+本材料为全合成虚构数据，仅用于教学与系统测试。
+period,scope,metric,value,unit,status,source_ref,notes
+2025,consolidated,revenue,900.00,CNY_10K,actual,INT_CONTRACT_REGISTER,整机660.00与软件运维240.00合计
+2025,hardware,revenue,660.00,CNY_10K,actual,INT_CONTRACT_REGISTER,3份整机合同验收确认
+2025,software_service,revenue,240.00,CNY_10K,actual,INT_CONTRACT_REGISTER,2份软件与运维协议确认
+2025,consolidated,cost_of_revenue,504.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,整机429.00与服务75.00合计
+2025,hardware,cost_of_revenue,429.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,8台整机BOM与装配测试
+2025,software_service,cost_of_revenue,75.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,软件实施与运维人工
+2025,consolidated,gross_profit,396.00,CNY_10K,actual,,900.00-504.00
+2025,consolidated,gross_margin,0.440,ratio,actual,,396.00/900.00
+2025,hardware,gross_margin,0.350,ratio,actual,,(660.00-429.00)/660.00
+2025,software_service,gross_margin,0.6875,ratio,actual,,(240.00-75.00)/240.00
+2025,consolidated,accepted_hardware_units,8,unit,actual,INT_CONTRACT_REGISTER,2025年验收整机台数
+2025,consolidated,sample_units,10,unit,actual,INT_CONTRACT_REGISTER,2025年试点送样台数
+2025-12-31,consolidated,cash,1350.00,CNY_10K,actual,,货币资金
+2025-12-31,consolidated,monthly_net_burn,135.00,CNY_10K,actual,,近6个月月均净现金消耗
+2025-12-31,consolidated,runway_months,10.0,month,actual,,1350.00/135.00

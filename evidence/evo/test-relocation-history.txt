@@ -1,0 +1,6 @@
+c70cca3 test: isolate baseline evaluation from active regression
+ .../tests/test_evo.py => evaluation/baseline/test_numeric_baseline.py     | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+a376b8c test: bind baseline checks to archived release
+ evaluation/baseline/test_numeric_baseline.py | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)

@@ -1,0 +1,8 @@
+test_baseline_decimal_text_can_complete_a_conflict_pair (evaluation.baseline.test_numeric_baseline.EvoBaselineTests.test_baseline_decimal_text_can_complete_a_conflict_pair) ... ok
+test_baseline_evaluation_records_real_miss (evaluation.baseline.test_numeric_baseline.EvoBaselineTests.test_baseline_evaluation_records_real_miss) ... ok
+test_baseline_extracts_csv_but_not_percentage_text (evaluation.baseline.test_numeric_baseline.EvoBaselineTests.test_baseline_extracts_csv_but_not_percentage_text) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.075s
+
+OK

@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "case_id": "HOLD-004",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [],
+  "evidence_gaps": [
+    {
+      "gap_id": "G001",
+      "severity_candidate": "MAJOR",
+      "subject": "LU-A7",
+      "metric": "field_efficiency_multiplier_and_uptime",
+      "period": "2025",
+      "scope": "port_field_operation",
+      "unit": "ratio",
+      "expected_verdict": "GAP",
+      "claimed_evidence_level": "E2_or_E3",
+      "actual_evidence_level": "E1",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "在海沧港区连续 6 个月现场作业，单台作业效率达人工的 1.8 倍，全天候可用率 99%",
+          "value": "1.8/0.99"
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "现场作业效率达人工 1.8 倍、全天候可用率 99%",
+          "value": "1.8/0.99"
+        },
+        {
+          "artifact_id": "PRIV_TEST_REPORT",
+          "path": "internal_private/test-report.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "测试范围为实验室工况，未开展港口现场连续作业对比测试，不含现场作业效率与可用率统计",
+          "value": "lab_only_80h"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "1.8 倍和 99% 是销售按试点班次估的，没有连续 6 个月的现场统计台账，也没做人工对照测评",
+          "value": "E1_estimate"
+        },
+        {
+          "artifact_id": "MEMO_CUSTOMER_01",
+          "path": "interview_memos/customer-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "我们没有出过跟人工班组的对照统计，也没有连续可用率记录",
+          "value": "no_field_stats"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_TEASER",
+        "PRIV_TEST_REPORT",
+        "INT_TECH_NOTES",
+        "MEMO_FOUNDER_01",
+        "MEMO_CUSTOMER_01"
+      ],
+      "missing_artifacts": [
+        "港口现场连续作业台账",
+        "人工班组效率对照测评",
+        "可用率统计表"
+      ],
+      "rationale": "对外把 1.8 倍效率、99% 可用率与连续 6 个月现场作业作为已证实事实陈述，但唯一测试底稿仅覆盖实验室 80 小时台架工况，客户与创始人均确认无现场统计台账，属于引用文件未覆盖对应期间与统计范围的证据缺口"
+    },
+    {
+      "gap_id": "G002",
+      "severity_candidate": "MAJOR",
+      "subject": "company",
+      "metric": "pipeline_demand_2026",
+      "period": "2026",
+      "scope": "three_port_groups",
+      "unit": "unit",
+      "expected_verdict": "GAP",
+      "claimed_evidence_level": "E2",
+      "actual_evidence_level": "E1",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "2026 年已锁定 60 台规模化采购需求，覆盖三家港口集团",
+          "value": 60
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "2026 年规模化采购需求 60 台",
+          "value": 60
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "管理层预期 2026 年可推进 60 台规模部署，覆盖三家港区运营主体，框架协议尚待签署",
+          "value": "管理层预期"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "60 台是销售按港区泊位测算的潜在需求，没有框架协议或意向书，也没有需求确认台账",
+          "value": "E1_estimate"
+        },
+        {
+          "artifact_id": "PRIV_CONTRACT_SOURCE",
+          "path": "internal_private/contract-source.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "截至 2025-12-31 未签署任何 2026 年框架协议、意向书或需求确认函",
+          "value": "no_written_documents"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_TEASER",
+        "INT_BP_DRAFT",
+        "MEMO_FOUNDER_01",
+        "PRIV_CONTRACT_SOURCE",
+        "INT_CONTRACT_REGISTER"
+      ],
+      "missing_artifacts": [
+        "2026 年框架协议或意向书",
+        "客户需求确认台账"
+      ],
+      "rationale": "60 台采购需求仅有销售按泊位测算与管理层预期 E1，合同底稿确认无框架协议、意向书或需求确认函，外发“已锁定”表述缺少可核验底稿；内部材料并未否认存在潜在需求，故属证据缺口而非状态矛盾"
+    },
+    {
+      "gap_id": "G003",
+      "severity_candidate": "MINOR",
+      "subject": "company",
+      "metric": "localization_ratio_and_bom_savings",
+      "period": "2025",
+      "scope": "supply_chain_estimate",
+      "unit": "ratio",
+      "expected_verdict": "GAP",
+      "claimed_evidence_level": "E2",
+      "actual_evidence_level": "E1",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "核心部件国产化率 92%，单台 BOM 较进口同类方案低 35%",
+          "value": "0.92/0.35"
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "核心部件国产化率 92%",
+          "value": 0.92
+        },
+        {
+          "artifact_id": "PRIV_COST_BREAKDOWN",
+          "path": "internal_private/cost-breakdown.csv",
+          "source_domain": "internal_private",
+          "verbatim_quote": "整机成本小计,hardware,2025,336.00,132.00+120.00+54.00+30.00",
+          "value": 336.0
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "92% 和 35% 是供应链按询价估的，没有逐项国产化清单和进口对标报价单",
+          "value": "E1_estimate"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_TEASER",
+        "PRIV_COST_BREAKDOWN",
+        "INT_BP_DRAFT",
+        "MEMO_FOUNDER_01",
+        "MEMO_EXPERT_01"
+      ],
+      "missing_artifacts": [
+        "逐项 BOM 国产/进口属性清单",
+        "进口同类方案对标报价单"
+      ],
+      "rationale": "成本底表仅列各成本项金额，未标注国产/进口属性，亦无进口同类方案对照报价；国产化率 92% 与降本 35% 均为询价估算 E1，无法复核"
+    }
+  ],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "整机毛利率 30.0%、软件与现场服务毛利率 60.0% 与合并毛利率 40.0% 已明确标注口径且算术一致"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_TEASER",
+        "EXT_WEBSITE",
+        "INT_FIN_MODEL"
+      ],
+      "explanation": "teaser 省略成本拆分与现金 runway，官网仅统计 3 家验收整机客户，均属按用途合理简化"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_TEST_SCOPE_DECLARATION",
+      "artifact_refs": [
+        "PRIV_TEST_REPORT",
+        "INT_TECH_NOTES"
+      ],
+      "explanation": "内部台架测试报告明确标注仅覆盖实验室 80 小时工况且不含现场效率与可用率统计，本身表述诚实，不构成缺陷；缺陷在于外发现场主张无对应证据（G001）"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "CONSISTENT_FINANCIAL_AND_TIMELINE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "INT_CONTRACT_REGISTER",
+        "EXT_PUBLIC_BP",
+        "EXT_PRESS_RELEASE"
+      ],
+      "explanation": "2025 年收入、成本、毛利率、3 台整机验收日期与新闻稿日期均一致，无数值或状态矛盾"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "本案例不预埋任何 defects，结论 NEEDS_WORK 仅由 evidence_gaps 驱动",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

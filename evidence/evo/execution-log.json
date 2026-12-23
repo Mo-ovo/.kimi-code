@@ -1,0 +1,41 @@
+{
+  "purpose": "File timestamps and hashes corroborate the candidate/test/dev/frozen-held-out execution order and single held-out result pair.",
+  "records": [
+    {
+      "mtime_utc": "2026-12-23T06:25:42.389895+00:00",
+      "path": "firm/redteam-dd/runtime/numeric_rules.py",
+      "sha256": "bb903667551ff7af571c81a829bd2de9bad19fad975ce5f5d5542a6c8b0c5943"
+    },
+    {
+      "mtime_utc": "2026-12-23T06:26:45.249336+00:00",
+      "path": "evidence/evo/candidate-tests.txt",
+      "sha256": "8a03546e099bb662b606e597a424b81c66e3868e1c083d4ab668f0d9c57be0c1"
+    },
+    {
+      "mtime_utc": "2026-12-23T06:25:53.904912+00:00",
+      "path": "evidence/evo/candidate-dev.json",
+      "sha256": "346b1e58d5f0ab9a5569dfc5d8d2d8e979a59d8a105c952b343fa796b5999c65"
+    },
+    {
+      "mtime_utc": "2026-12-23T06:26:45.671516+00:00",
+      "path": "evidence/evo/heldout-validation.json",
+      "sha256": "8f333b26f12a79be0e4aee463f1829dd83f8a213d2721deb103df1ce107daec7"
+    },
+    {
+      "mtime_utc": "2026-12-23T06:27:01.728469+00:00",
+      "path": "evidence/evo/baseline-heldout.json",
+      "sha256": "8b162e9b9e7ab5ab95552f5a2a7a28b89197f4b13218008484504aeb4f385ae8"
+    },
+    {
+      "mtime_utc": "2026-12-23T06:27:02.098762+00:00",
+      "path": "evidence/evo/candidate-heldout.json",
+      "sha256": "4cdc388e48ebad1c2e909a79692dbeca13a5b03775b6fcffbb735d600b252dd4"
+    },
+    {
+      "mtime_utc": "2026-12-23T06:28:18.981163+00:00",
+      "path": "evidence/evo/candidate-final.diff",
+      "sha256": "ebdfd51b86b42ffb52312d10c9fb1588d5fb07c86ec4b1138f1e6fc3d3948a29"
+    }
+  ],
+  "schema_version": "1.0"
+}

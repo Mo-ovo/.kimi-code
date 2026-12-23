@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "request_id": "__REQUEST_ID__",
+  "run_id": "__RUN_ID__",
+  "candidate_id": "__CANDIDATE_ID__",
+  "role": "REVIEWER",
+  "candidate_hash": "__CANDIDATE_HASH__",
+  "verdict": "ACCEPT",
+  "findings": [],
+  "rationale": "两份材料的期间、单位和合并口径一致，Python计算的数值差异及原文引用均支持该冲突候选。",
+  "evidence_refs": [
+    "internal:financial-model.csv",
+    "external:public-bp.md"
+  ]
+}

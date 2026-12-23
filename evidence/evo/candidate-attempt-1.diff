@@ -1,0 +1,70 @@
+diff --git a/firm/redteam-dd/kimi.plugin.json b/firm/redteam-dd/kimi.plugin.json
+index e9c1e20..c383451 100644
+--- a/firm/redteam-dd/kimi.plugin.json
++++ b/firm/redteam-dd/kimi.plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "redteam-dd",
+-  "version": "0.7.1",
++  "version": "0.8.0",
+   "description": "AI-native adversarial due diligence for founders and founder-side advisors.",
+   "commands": "./commands/",
+   "skills": "./skills/",
+diff --git a/firm/redteam-dd/runtime/numeric_rules.py b/firm/redteam-dd/runtime/numeric_rules.py
+index d70f0bf..f5292dc 100644
+--- a/firm/redteam-dd/runtime/numeric_rules.py
++++ b/firm/redteam-dd/runtime/numeric_rules.py
+@@ -5,6 +5,7 @@ from pathlib import Path
+ 
+ TEXT_PATTERNS = (
+     re.compile(r"(?P<period>20\d{2})\s*年[^\n。]{0,40}?合并(?:口径)?毛利率[^0-9\n]{0,16}(?P<value>0\.\d+|1\.0+)"),
++    re.compile(r"(?P<period>20\d{2})\s*年[^\n。]{0,40}?合并(?:口径)?毛利率[^0-9\n]{0,16}(?P<percentage>\d+(?:\.\d+)?)\s*%"),
+ )
+ 
+ 
+@@ -39,7 +40,11 @@ def extract_gross_margin_claims(case_root):
+                 claims.append(make_claim(row[0], row[1], row[3], artifact_id, relative, source_domain, quote))
+         for pattern in TEXT_PATTERNS:
+             for match in pattern.finditer(content):
+-                claims.append(make_claim(match["period"], "consolidated", match["value"], artifact_id, relative, source_domain, match.group(0)))
++                groups = match.groupdict()
++                value = groups.get("value")
++                if groups.get("percentage") is not None:
++                    value = str(Decimal(groups["percentage"]) / Decimal("100"))
++                claims.append(make_claim(match["period"], "consolidated", value, artifact_id, relative, source_domain, match.group(0)))
+     unique = {}
+     for claim in claims:
+         key = (claim["artifact_id"], claim["period"], claim["scope"], claim["value"], claim["verbatim_quote"])
+diff --git a/firm/redteam-dd/tests/test_package.py b/firm/redteam-dd/tests/test_package.py
+index fcc1a5b..e750e14 100644
+--- a/firm/redteam-dd/tests/test_package.py
++++ b/firm/redteam-dd/tests/test_package.py
+@@ -8,6 +8,7 @@ from pathlib import Path
+ PLUGIN_ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(PLUGIN_ROOT))
+ 
++from runtime.numeric_rules import detect_numeric_conflicts
+ from runtime.package import compute_package_hash, describe_plugin, file_hashes
+ 
+ 
+@@ -16,7 +17,7 @@ class PackageTests(unittest.TestCase):
+         description = describe_plugin(PLUGIN_ROOT)
+         self.assertEqual(description["status"], "ok")
+         self.assertEqual(description["name"], "redteam-dd")
+-        self.assertEqual(description["version"], "0.7.1")
++        self.assertEqual(description["version"], "0.8.0")
+         self.assertEqual(description["package_hash"], compute_package_hash(file_hashes(PLUGIN_ROOT)))
+ 
+     def test_hash_changes_when_package_content_changes(self):
+@@ -29,6 +30,11 @@ class PackageTests(unittest.TestCase):
+             after = compute_package_hash(file_hashes(copied))
+             self.assertNotEqual(before, after)
+ 
++    def test_percentage_text_conflict_is_detected(self):
++        findings = detect_numeric_conflicts(PLUGIN_ROOT / "tests" / "fixtures" / "minimal-case")
++        self.assertEqual(len(findings), 1)
++        self.assertEqual(findings[0]["delta"], "0.06")
++
+     def test_missing_component_path_is_rejected(self):
+         with tempfile.TemporaryDirectory() as temporary:
+             copied = Path(temporary) / "plugin"

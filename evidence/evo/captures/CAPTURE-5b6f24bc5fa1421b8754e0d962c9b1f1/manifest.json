@@ -1,0 +1,44 @@
+{
+  "capture_id": "CAPTURE-5b6f24bc5fa1421b8754e0d962c9b1f1",
+  "created_at": "2026-12-23T06:39:16.170572Z",
+  "feedback": "原始材料中的中文百分比毛利率需要被确定性抽取；保留正常口径差异，避免重复报告。",
+  "projects": [
+    {
+      "package_version": {
+        "agents": "./agents/",
+        "commands": "./commands/",
+        "file_count": 75,
+        "name": "redteam-dd",
+        "package_hash": "a4923181e423d20c5113a35bc76365cc4ed0eef2621ddec19718fbb79c9deb74",
+        "skills": "./skills/",
+        "status": "ok",
+        "version": "0.6.0"
+      },
+      "project": "verified-case",
+      "run_id": "VERIFIED-RUN-001",
+      "state_revision": 15,
+      "state_sha256": "19495815d8382bee1db9b341a69c3d2ea72bd85cff54a4b640630da136abfa57",
+      "status": "COMPLETED",
+      "trace_sha256": "72cd03e946951e5a1e3dc58d88f32a5b1e458b4aa50ae9da63eb0dbd591eebb2"
+    },
+    {
+      "package_version": {
+        "agents": "./agents/",
+        "commands": "./commands/",
+        "file_count": 85,
+        "name": "redteam-dd",
+        "package_hash": "023ce9fbec7a34774aa78eacb9c588f484ba2ff84d0413b58865cebeb262e76c",
+        "skills": "./skills/",
+        "status": "ok",
+        "version": "0.7.0"
+      },
+      "project": "recovery-case",
+      "run_id": "MINI-RUN-001",
+      "state_revision": 2,
+      "state_sha256": "1e65e74319201641a83e8e230e023443cb0d7160359c6d3a28c36230265b10f6",
+      "status": "IN_PROGRESS",
+      "trace_sha256": "30bca6860b69712d2128409dcaea980e27def572b933f48c3c8c6d0c7c463104"
+    }
+  ],
+  "schema_version": "1.0"
+}

@@ -1,0 +1,121 @@
+{
+  "acceptance_policy": {
+    "candidate_miss_rate_must_not_exceed_baseline": true,
+    "code_tests_must_pass": true,
+    "false_positive_rate_must_not_increase": true,
+    "held_out_must_not_be_used_for_candidate_tuning": true,
+    "unmatched_findings_must_not_increase": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "FAIL",
+      "reason": "Initial percentage-pattern implementation raised IndexError before held-out evaluation."
+    },
+    {
+      "attempt": 2,
+      "outcome": "HARNESS_FIX",
+      "reason": "Baseline assertions were isolated to the archived release in commits c70cca3 and a376b8c; no candidate metric was hidden."
+    },
+    {
+      "attempt": 3,
+      "outcome": "DEV_DEDUP_FIX",
+      "reason": "Normalized Decimal deltas and merged duplicate same-fact findings before held-out evaluation."
+    },
+    {
+      "attempt": 4,
+      "outcome": "FROZEN_CANDIDATE",
+      "reason": "73 active regression tests and 3 archived baseline tests passed before held-out evaluation."
+    }
+  ],
+  "baseline_package": {
+    "destination": "D:\\kimi-code\\plugins\\managed\\redteam-dd",
+    "file_count": 88,
+    "generated_at": "2026-12-23T06:17:01.107592Z",
+    "name": "redteam-dd",
+    "package_hash": "7fd0904a44eb1c404a782d42c77a8e5f681eb85ea20f6cb351b585fe65e8fe1c",
+    "registry": "D:\\kimi-code\\plugins\\installed.json",
+    "status": "installed",
+    "version": "0.7.1"
+  },
+  "candidate_diff_file_count": 3,
+  "candidate_diff_files": [
+    "firm/redteam-dd/kimi.plugin.json",
+    "firm/redteam-dd/runtime/numeric_rules.py",
+    "firm/redteam-dd/tests/test_package.py"
+  ],
+  "candidate_diff_sha256": "ebdfd51b86b42ffb52312d10c9fb1588d5fb07c86ec4b1138f1e6fc3d3948a29",
+  "candidate_package": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 87,
+    "name": "redteam-dd",
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.8.0"
+  },
+  "comparison": {
+    "dev": {
+      "baseline_false_positive_rate": 0.0,
+      "baseline_miss_rate": 1.0,
+      "baseline_unmatched": 0,
+      "candidate_false_positive_rate": 0.0,
+      "candidate_miss_rate": 0.0,
+      "candidate_unmatched": 0
+    },
+    "held_out": {
+      "baseline_false_positive_rate": 0.0,
+      "baseline_miss_rate": 1.0,
+      "baseline_unmatched": 0,
+      "candidate_false_positive_rate": 0.0,
+      "candidate_miss_rate": 0.0,
+      "candidate_unmatched": 0
+    }
+  },
+  "evaluation_id": "EVO-001",
+  "evidence_files": [
+    "evidence/evo/baseline-dev.json",
+    "evidence/evo/baseline-heldout.json",
+    "evidence/evo/baseline-regression.txt",
+    "evidence/evo/candidate-attempt-1.diff",
+    "evidence/evo/candidate-dev.json",
+    "evidence/evo/candidate-final.diff",
+    "evidence/evo/candidate-heldout.json",
+    "evidence/evo/candidate-tests.txt",
+    "evidence/evo/execution-log.json",
+    "evidence/evo/heldout-validation.json",
+    "evidence/evo/test-relocation-history.txt",
+    "evidence/evo/test-relocation.diff"
+  ],
+  "file_count_reconciliation": {
+    "baseline_file_count": 88,
+    "candidate_file_count": 87,
+    "commits": [
+      "c70cca3",
+      "a376b8c"
+    ],
+    "evidence": [
+      "evidence/evo/test-relocation.diff",
+      "evidence/evo/test-relocation-history.txt"
+    ],
+    "explanation": "One baseline-only test module moved from the plugin tests directory to evaluation/baseline; the candidate modifies exactly three existing files and adds no runtime file.",
+    "moved_from": "tests/test_evo.py",
+    "moved_to": "evaluation/baseline/test_numeric_baseline.py"
+  },
+  "heldout_non_tuning_evidence": {
+    "candidate_frozen_before_heldout": true,
+    "evidence": "evidence/evo/execution-log.json",
+    "heldout_rerun_count": 0,
+    "heldout_result_files": [
+      "evidence/evo/baseline-heldout.json",
+      "evidence/evo/candidate-heldout.json"
+    ]
+  },
+  "improvement_supported": true,
+  "review_history": [
+    "evidence/evo/independent-review.json"
+  ],
+  "schema_version": "1.0",
+  "scope": "Raw-material NUMERIC_CONFLICT extraction with percentage recognition"
+}

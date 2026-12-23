@@ -1,0 +1,45 @@
+{
+  "blocked": true,
+  "buckets": {
+    "Inconsistent": [
+      "ANCHOR:PACKAGE_VERSION"
+    ],
+    "Missing": [],
+    "Pending": [
+      ".redteam\\rounds\\1\\answer.json",
+      ".redteam\\rounds\\1\\assumptions-request.json",
+      ".redteam\\rounds\\1\\attack-request.json",
+      ".redteam\\rounds\\1\\attack.json",
+      ".redteam\\rounds\\1\\evidence-request.json",
+      ".redteam\\rounds\\1\\review-request.json",
+      ".redteam\\delivery\\coach-projection.json",
+      ".redteam\\delivery\\coach-request.json",
+      ".redteam\\delivery\\delivery-review-request.json"
+    ],
+    "Running": [],
+    "Verified": [
+      "ANCHOR:RAW_INPUTS",
+      "assumption_breaker",
+      "candidate",
+      "coach_return",
+      "coverage",
+      "defense_playbook",
+      "delivery_manifest",
+      "delivery_package",
+      "delivery_review",
+      "evidence_auditor",
+      "input_manifest_file",
+      "redteam_report",
+      "report",
+      "review",
+      "tree"
+    ]
+  },
+  "can_resume": false,
+  "next_step": "DELIVERED",
+  "state_revision": 15,
+  "state_status": "COMPLETED",
+  "status": "BLOCKED",
+  "trace_quarantine": null,
+  "trace_repaired": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "evaluation_id": "EVO-001",
+  "status": "ADOPTED_AND_VERIFIED",
+  "baseline": {
+    "version": "0.7.1",
+    "package_hash": "7fd0904a44eb1c404a782d42c77a8e5f681eb85ea20f6cb351b585fe65e8fe1c",
+    "archive": "evaluation/releases/0.7.1/plugin",
+    "development_miss_rate": 1.0,
+    "held_out_miss_rate": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "candidate": {
+    "version": "0.8.0",
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "archive": "evaluation/releases/0.8.0/plugin",
+    "development_miss_rate": 0.0,
+    "held_out_miss_rate": 0.0,
+    "false_positive_rate": 0.0,
+    "unmatched_findings": 0,
+    "candidate_diff_files": 3,
+    "candidate_diff": "evidence/evo/candidate-final.diff",
+    "candidate_diff_sha256": "ebdfd51b86b42ffb52312d10c9fb1588d5fb07c86ec4b1138f1e6fc3d3948a29"
+  },
+  "reviews": {
+    "first": {
+      "verdict": "REVISE",
+      "evidence": "evidence/evo/independent-review.json"
+    },
+    "evidence_only_repair": {
+      "verdict": "ACCEPT",
+      "evidence": "evidence/evo/independent-review-v2.json",
+      "candidate_changed": false,
+      "held_out_rerun_count": 0
+    }
+  },
+  "adoption": {
+    "decision": "ADOPT",
+    "founder": "Betty",
+    "evidence": "evidence/evo/adoption.json",
+    "history": "evidence/evo/history.jsonl"
+  },
+  "capture": "evidence/evo/capture-result.json",
+  "tests": {
+    "active_regression_tests": 73,
+    "archived_baseline_tests": 3,
+    "evo_governance_tests": 4,
+    "adopted_tests": "evidence/evo/adopted-tests.txt",
+    "self_check": "evidence/evo/adopted-self-check.txt"
+  },
+  "version_binding": {
+    "old_run_blocked": true,
+    "old_run_evidence": "evidence/evo/old-run-version-blocked.json",
+    "new_run_uses_0_8_0": true,
+    "new_run_evidence": "evidence/evo/new-run-start.json"
+  },
+  "rollback": {
+    "verified_release": "0.7.1",
+    "verified_package_hash": "7fd0904a44eb1c404a782d42c77a8e5f681eb85ea20f6cb351b585fe65e8fe1c",
+    "active_release_after_rollback_test": "0.8.0",
+    "evidence": "evidence/evo/rollback-after-adopt.json"
+  },
+  "held_out": {
+    "case_count": 4,
+    "copied_into_repository": true,
+    "copies_match_sealed_originals": true,
+    "copy_check": "evidence/evo/heldout-copy-check.json",
+    "validation": "evidence/evo/heldout-final-validation.json"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "next_step": "AWAIT_ATTACK",
+  "request": {
+    "artifacts": [
+      {
+        "absolute_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\temp\\evo-new-run\\internal\\financial-model.csv",
+        "artifact_id": "internal:financial-model.csv",
+        "path": "internal/financial-model.csv",
+        "sha256": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+        "size_bytes": 62,
+        "source_domain": "internal"
+      },
+      {
+        "absolute_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\temp\\evo-new-run\\external\\public-bp.md",
+        "artifact_id": "external:public-bp.md",
+        "path": "external/public-bp.md",
+        "sha256": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62",
+        "size_bytes": 158,
+        "source_domain": "external"
+      }
+    ],
+    "candidate_id": "MINI-CANDIDATE-001",
+    "comparison_artifact_id": "external:public-bp.md",
+    "node_id": "NODE-1",
+    "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\temp\\evo-new-run\\.redteam\\rounds\\1\\attack.json",
+    "question": "请说明2025年合并毛利率，并引用内部证据。",
+    "question_id": "Q-GM-INTERNAL",
+    "repair_findings": [],
+    "request_id": "REQ-MINI-RUN-001-2",
+    "request_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\temp\\evo-new-run\\.redteam\\rounds\\1\\attack-request.json",
+    "required_output": [
+      "request_id",
+      "run_id",
+      "candidate_id",
+      "node_id",
+      "role",
+      "external_assertion",
+      "candidate"
+    ],
+    "response": {
+      "answer": "内部财务模型记载为62%。",
+      "assertions": [
+        {
+          "artifact_id": "internal:financial-model.csv",
+          "assertion_id": "A-GM-INTERNAL",
+          "date": "2026-01-15",
+          "metric": "gross_margin",
+          "period": "2025",
+          "role": "founder",
+          "round": 1,
+          "scope": "consolidated",
+          "source_domain": "internal",
+          "source_hash": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+          "source_type": "structured_data",
+          "speaker": "模拟创始人",
+          "subject": "company",
+          "unit": "ratio",
+          "value": 0.62,
+          "verbatim_quote": "2025,consolidated,gross_margin,0.62"
+        }
+      ],
+      "evidence_refs": [
+        "internal:financial-model.csv"
+      ],
+      "question_id": "Q-GM-INTERNAL",
+      "responder_backend": "answer_book",
+      "response_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+      "response_mode": "simulated",
+      "status": "ANSWERED"
+    },
+    "response_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\temp\\evo-new-run\\.redteam\\rounds\\1\\answer.json",
+    "role": "CONTRADICTION_HUNTER",
+    "run_id": "MINI-RUN-001",
+    "schema_version": "1.0",
+    "target": {
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "subject": "company",
+      "unit": "ratio"
+    }
+  },
+  "state": {
+    "active_request_id": "REQ-MINI-RUN-001-2",
+    "active_role": "CONTRADICTION_HUNTER",
+    "answer_book_hash": "9d99df7a48f9d82650f0dcdaf3828481bc5e6750ea50c03ab4cb5863f23c5ae6",
+    "budgets": {
+      "limits": {
+        "max_attack_rounds": 4,
+        "max_elapsed_seconds": 60,
+        "max_nodes": 12,
+        "max_retries_per_node": 2,
+        "max_review_rounds": 6
+      },
+      "used": {
+        "attack_rounds": 1,
+        "elapsed_seconds": 0,
+        "nodes": 0,
+        "retries_by_node": {},
+        "review_rounds": 0
+      }
+    },
+    "business_conclusion": null,
+    "candidate_id": "MINI-CANDIDATE-001",
+    "case_id": "MINI-001",
+    "created_at": "2026-12-23T06:50:21.520032Z",
+    "exhaustion_reasons": [],
+    "input_manifest_hash": "953dbb320367175c9bbc6e0ace58e91f509eb9595e0a835ba0486e626db01857",
+    "next_step": "AWAIT_ATTACK",
+    "open_findings": [],
+    "package_version": {
+      "agents": "./agents/",
+      "commands": "./commands/",
+      "file_count": 87,
+      "name": "redteam-dd",
+      "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+      "skills": "./skills/",
+      "status": "ok",
+      "version": "0.8.0"
+    },
+    "resolved_findings": [],
+    "response_mode": "simulated",
+    "round": 1,
+    "run_id": "MINI-RUN-001",
+    "schema_version": "1.0",
+    "state_revision": 2,
+    "status": "IN_PROGRESS",
+    "trials": [],
+    "updated_at": "2026-12-23T06:50:21.673470Z",
+    "verified_artifacts": {
+      "input_manifest_file": "7e89ff119a661d6988c75e89dab78004e7de28d657e4d6c41e566a01defbd2ec",
+      "tree": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "HOLD-001",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 5,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "HOLD-002",
+      "expected_numeric_conflicts": 1,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 1,
+      "matched": [
+        {
+          "defect_id": "D001",
+          "finding_id": "RULE-INT_FIN_MODEL-EXT_PUBLIC_BP"
+        }
+      ],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 4,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "HOLD-003",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 4,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "HOLD-004",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 4,
+      "unmatched_findings": []
+    }
+  ],
+  "detected_numeric_conflicts": 1,
+  "expected_numeric_conflicts": 1,
+  "false_positive_rate": 0.0,
+  "miss_rate": 0.0,
+  "rules_sha256": "bb903667551ff7af571c81a829bd2de9bad19fad975ce5f5d5542a6c8b0c5943",
+  "schema_version": "1.0",
+  "scope": "NUMERIC_CONFLICT raw-material extraction",
+  "total_findings": 1,
+  "unmatched_finding_count": 0
+}

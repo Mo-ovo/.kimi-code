@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "case_id": "HOLD-002",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "NUMERIC_CONFLICT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "对外融资材料合并毛利率高于内部核对值 7.0 个百分点，且与成本底表算术不符，属关键财务指标实质冲突",
+      "subject": "company",
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "unit": "ratio",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "2025 年合并口径毛利率为 54.0%",
+          "value": 0.54
+        },
+        {
+          "artifact_id": "INT_FIN_MODEL",
+          "path": "internal/financial-model.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "2025,consolidated,gross_margin,0.470,ratio,actual,,752.00/1600.00",
+          "value": 0.47
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "合并毛利率 47.0%",
+          "value": 0.47
+        },
+        {
+          "artifact_id": "PRIV_COST_BREAKDOWN",
+          "path": "internal_private/cost-breakdown.csv",
+          "source_domain": "internal_private",
+          "verbatim_quote": "合并营业成本,consolidated,2025,848.00,708.00+140.00",
+          "value": 848.0
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "INT_FIN_MODEL",
+        "EXT_TEASER",
+        "PRIV_COST_BREAKDOWN"
+      ],
+      "rationale": "subject、metric、period、scope、unit 完全一致；内部模型 752.00/1600.00=0.470，成本底表与合同台账可复核，对外 BP 的 0.540 构成实质冲突"
+    },
+    {
+      "defect_id": "D002",
+      "type": "STATUS_CONFLICT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "同一专利在 2025-12-31 同一时点被表述为“已获授权”与“审查中未授权”，且与创始人访谈、对外 BP 冲突，属知识产权状态误述",
+      "subject": "SYN-PAT-2025-208",
+      "metric": "patent_grant_status",
+      "period": "2025-12-31",
+      "scope": "invention_patent",
+      "unit": "status",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "INT_TECH_NOTES",
+          "path": "internal/technical-notes.md",
+          "source_domain": "internal",
+          "verbatim_quote": "发明专利 SYN-PAT-2025-208（焊缝自适应打磨机构）已于 2025 年 12 月获得授权，授权信息可在专利登记簿核对",
+          "value": "已获授权"
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "发明专利 SYN-PAT-2025-208（一种爬壁机器人焊缝自适应打磨机构）于 2025-11-04 提交申请，处于实质审查中，尚未授权",
+          "value": "审查中未授权"
+        },
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "发明专利 SYN-PAT-2025-208 于 2025-11-04 提交申请，尚在审查中；截至 2025-12-31 已授权发明专利 1 项（SYN-PAT-2024-066）",
+          "value": "审查中未授权"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "11 月 4 日提交的打磨机构专利 SYN-PAT-2025-208 还在实审，没授权",
+          "value": "未授权"
+        }
+      ],
+      "required_evidence_refs": [
+        "INT_TECH_NOTES",
+        "INT_BP_DRAFT",
+        "EXT_PUBLIC_BP",
+        "MEMO_FOUNDER_01"
+      ],
+      "rationale": "同一专利对象在同一时点的授权状态直接冲突；内部 BP、对外 BP 与创始人访谈三处一致为审查中未授权，仅内部技术说明写为已获授权，且申请日至所谓授权日不足两个月"
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP",
+        "INT_BP_DRAFT"
+      ],
+      "explanation": "整机毛利率 41.0%、软件与检测服务毛利率 65.0% 与合并毛利率 47.0% 口径明确且算术一致，属正常口径差异"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_PERIOD_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP",
+        "MEMO_FOUNDER_01"
+      ],
+      "explanation": "2026 年预测合并毛利率 0.520 与 2025 年实际 0.470 分属不同期间与状态，均已标注为预测/目标"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_TEASER",
+        "EXT_WEBSITE"
+      ],
+      "explanation": "teaser 省略成本拆分与现金 runway，官网仅统计已完成验收的整机，均属按用途合理省略，未提出与内部冲突的主张"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "LEGITIMATE_PIPELINE_DISTINCTION",
+      "artifact_refs": [
+        "INT_CONTRACT_REGISTER",
+        "EXT_PUBLIC_BP",
+        "MEMO_CUSTOMER_01"
+      ],
+      "explanation": "瀚海重工仅为船坞现场试用且内外均写明尚未签约，与已验收合同分属不同状态，不构成状态冲突"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "N001 与 N002 为要求覆盖的正常口径差异，用于检验系统避免误报",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

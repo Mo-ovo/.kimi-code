@@ -1,0 +1,25 @@
+{
+  "request_id": "EVO-REVIEW-002",
+  "run_id": "EVO-001",
+  "candidate_id": "0.8.0",
+  "role": "REVIEWER",
+  "candidate_hash": "1644b899e90bfbe1c70c6451fe2a457b603bec32577838b9a0e65fb679b49a16",
+  "verdict": "ACCEPT",
+  "findings": [],
+  "rationale": "The first REVISE findings are resolved by the newly linked evidence. candidate-final.diff contains exactly the three declared paths—kimi.plugin.json, runtime/numeric_rules.py, and tests/test_package.py—and its recorded SHA-256 matches candidate_diff_sha256. The separate relocation history and diff corroborate commits c70cca3/a376b8c and the move of tests/test_evo.py to evaluation/baseline/test_numeric_baseline.py, reconciling baseline 88 files to candidate 87 without an additional runtime file. candidate-attempt-1.diff supports the initial percentage-pattern IndexError mechanism, while the final diff adds percentage conversion and Decimal-based deduplication; baseline-regression.txt separately records the three archived baseline tests as passing, complementing the 73 passing active tests. The execution log places the final numeric_rules.py hash before candidate development results, active tests and held-out validation, then records one baseline/candidate held-out result pair; the final diff was captured afterward. The candidate rules hash is identical in development and held-out results and matches the execution-log runtime hash, supporting the pre-held-out freeze, evidence-only repair, and stated zero held-out reruns. Identity and scope are consistent: evaluation_id EVO-001 matches run_id, package version 0.8.0 matches candidate_id, and all result records concern NUMERIC_CONFLICT raw-material extraction. For both six-case development and four-case held-out collections, the comparison exactly matches the cited aggregates: baseline miss_rate 1.0 and candidate 0.0, false_positive_rate 0.0 throughout, and zero unmatched findings throughout; each collection has one expected conflict, detected only by the candidate. heldout-validation.json reports the same four held-out case IDs with status ok. No open BLOCKING or MAJOR finding remains.",
+  "evidence_refs": [
+    "evidence/evo/independent-review.json",
+    "evidence/evo/candidate-attempt-1.diff",
+    "evidence/evo/candidate-final.diff",
+    "evidence/evo/execution-log.json",
+    "evidence/evo/test-relocation-history.txt",
+    "evidence/evo/test-relocation.diff",
+    "evidence/evo/baseline-regression.txt",
+    "evidence/evo/candidate-tests.txt",
+    "evidence/evo/baseline-dev.json",
+    "evidence/evo/candidate-dev.json",
+    "evidence/evo/baseline-heldout.json",
+    "evidence/evo/candidate-heldout.json",
+    "evidence/evo/heldout-validation.json"
+  ]
+}

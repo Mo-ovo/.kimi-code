@@ -5,6 +5,7 @@ from pathlib import Path
 
 TEXT_PATTERNS = (
     re.compile(r"(?P<period>20\d{2})\s*年[^\n。]{0,40}?合并(?:口径)?毛利率[^0-9\n]{0,16}(?P<value>0\.\d+|1\.0+)"),
+    re.compile(r"(?P<period>20\d{2})\s*年[^\n。]{0,40}?合并(?:口径)?毛利率[^0-9\n]{0,16}(?P<percentage>\d+(?:\.\d+)?)\s*%"),
 )
 
 
@@ -39,7 +40,11 @@ def extract_gross_margin_claims(case_root):
                 claims.append(make_claim(row[0], row[1], row[3], artifact_id, relative, source_domain, quote))
         for pattern in TEXT_PATTERNS:
             for match in pattern.finditer(content):
-                claims.append(make_claim(match["period"], "consolidated", match["value"], artifact_id, relative, source_domain, match.group(0)))
+                groups = match.groupdict()
+                value = groups.get("value")
+                if groups.get("percentage") is not None:
+                    value = str(Decimal(groups["percentage"]) / Decimal("100"))
+                claims.append(make_claim(match["period"], "consolidated", value, artifact_id, relative, source_domain, match.group(0)))
     unique = {}
     for claim in claims:
         key = (claim["artifact_id"], claim["period"], claim["scope"], claim["value"], claim["verbatim_quote"])
@@ -86,4 +91,22 @@ def detect_numeric_conflicts(case_root):
                     "delta": str(delta),
                 }
             )
-    return findings
+    merged = {}
+    for finding in findings:
+        external = finding["assertions"][-1]
+        key = (
+            finding["fact"]["period"],
+            finding["fact"]["scope"],
+            external["artifact_id"],
+            Decimal(finding["delta"]),
+        )
+        if key not in merged:
+            merged[key] = finding
+            continue
+        existing = merged[key]
+        existing["evidence_refs"] = sorted(set(existing["evidence_refs"]) | set(finding["evidence_refs"]))
+        assertions = {assertion["artifact_id"]: assertion for assertion in existing["assertions"]}
+        assertions.update({assertion["artifact_id"]: assertion for assertion in finding["assertions"]})
+        existing["assertions"] = list(assertions.values())
+        existing["finding_id"] = "RULE-" + "-".join(existing["evidence_refs"])
+    return list(merged.values())

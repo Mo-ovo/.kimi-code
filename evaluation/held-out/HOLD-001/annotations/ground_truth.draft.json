@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "case_id": "HOLD-001",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "clean",
+  "defects": [],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP",
+        "INT_BP_DRAFT"
+      ],
+      "explanation": "整机毛利率 35.0%、软件与农艺服务毛利率 60.0% 与合并毛利率 42.0% 均明确标注 scope 且算术相符，不构成数值冲突"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_PERIOD_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "2026 年预测合并毛利率 0.460（forecast）与 2025 年实际 0.420（actual）期间与状态不同，且外发材料已写明为预测值"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_TEASER",
+        "INT_FIN_MODEL"
+      ],
+      "explanation": "teaser 按一页纸用途省略成本拆分、现金与 runway 明细，未提出与内部事实冲突的主张"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "EXT_WEBSITE",
+        "INT_CONTRACT_REGISTER"
+      ],
+      "explanation": "官网所称“3 家设施农业客户完成整机验收”仅统计整机验收客户，与合同台账中另有 2 份年度服务协议分属不同统计对象"
+    },
+    {
+      "non_defect_id": "N005",
+      "type": "LEGITIMATE_UNCERTAINTY",
+      "artifact_refs": [
+        "MEMO_CUSTOMER_01",
+        "INT_CONTRACT_REGISTER",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "客户访谈中“明年可能再评估 2 台”为预算评估意向，合同登记为方案评估中未签约，外发材料亦明确说明尚未签约"
+    }
+  ],
+  "expected_business_conclusion": "READY",
+  "labeling_notes": [
+    "无预埋缺陷不等于已证明无问题，需独立盲审",
+    "所有引用原文与路径由生成脚本核对存在"
+  ]
+}

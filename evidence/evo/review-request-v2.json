@@ -1,0 +1,14 @@
+{
+  "candidate_hash": "1644b899e90bfbe1c70c6451fe2a457b603bec32577838b9a0e65fb679b49a16",
+  "candidate_id": "0.8.0",
+  "candidate_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\evidence\\evo\\candidate-evaluation.json",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\evidence\\evo\\independent-review-v2.json",
+  "repair_history": [
+    "evidence/evo/independent-review.json"
+  ],
+  "request_id": "EVO-REVIEW-002",
+  "review_type": "EVO",
+  "role": "REVIEWER",
+  "run_id": "EVO-001",
+  "schema_version": "1.0"
+}

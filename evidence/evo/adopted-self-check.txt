@@ -1,0 +1,196 @@
+• I’ll run the RedTeam DD self-check and report the result.
+
+• ```json
+  {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 87,
+    "name": "redteam-dd",
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.8.0"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "deterministic_harness_probe",
+    "completion": {
+      "attack_rounds": 1,
+      "business_conclusion": "NEEDS_WORK",
+      "input_manifest_hash": "953dbb320367175c9bbc6e0ace58e91f509eb9595e0a835ba0486e626db01857",
+      "known_response_hash": "2e17f8b95d800d9e84f7f544bea262d63032c66c7a7974a1b14c435832551e2a",
+      "missing_response_status": "UNSUPPORTED",
+      "state_revision": 3,
+      "status": "COMPLETED",
+      "trace_events": [
+        "RUN_CREATED",
+        "DECISION",
+        "DISPATCH",
+        "DELIVER"
+      ]
+    },
+    "exhaustion": {
+      "business_conclusion": "INCONCLUSIVE",
+      "reasons": [
+        "MAX_ATTACK_ROUNDS"
+      ],
+      "status": "EXHAUSTED"
+    },
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "status": "ok"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "vertical_slice_replay",
+    "exact_repeat": true,
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "result": {
+      "business_conclusion": "NEEDS_WORK",
+      "candidate_hash": "67d8f56e63c63514814bf69ebf18814bf8b8ec7710a92dbd667d699d6e56f8b9",
+      "report_hash": "a81eb13f8c83152ee59904d72d33cca1b83431c450e01f72c6254438b933fd02",
+      "review_hash": "9ad592a8e604009a1fc584b5483cd9aca18b9ed706ac7e4e308f5b972349b279",
+      "status": "COMPLETED",
+      "trace_events": [
+        "RUN_CREATED",
+        "DECISION",
+        "DISPATCH",
+        "GATE_PASS",
+        "DISPATCH",
+        "GATE_PASS",
+        "DELIVER"
+      ],
+      "trials": {
+        "attempt_count": 0,
+        "trial_count": 1
+      }
+    },
+    "status": "ok"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "parallel_team_replay",
+    "exact_repeat": true,
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "result": {
+      "business_conclusion": "NEEDS_WORK",
+      "candidate_hash": "4feedd18d7393fd06b9d7dc9a6cb43a41dddb9202c32bb93097c7892a57b3dec",
+      "coverage_cells": [
+        {
+          "assertion_ids": [
+            "A-GM-INTERNAL",
+            "A-GM-EXTERNAL"
+          ],
+          "business_status": "CONTRADICTION",
+          "completed_check_ids": [
+            "CHECK-GM-CROSS",
+            "CHECK-GM-EVIDENCE"
+          ],
+          "coverage_status": "COVERED",
+          "depth": "D3",
+          "dimension": "finance",
+          "evidence_level": "E1",
+          "required_check_ids": [
+            "CHECK-GM-CROSS",
+            "CHECK-GM-EVIDENCE"
+          ],
+          "review_status": "ACCEPTED"
+        }
+      ],
+      "coverage_hash": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+      "report_hash": "3a024fa9946464deb19ffacd712337249413bfd3a5688da4cd342be558e7b326",
+      "review_hash": "79578da93709dc8a09204db364ce5073ae1b41ddf5fada6a66960a1ca5675374",
+      "status": "COMPLETED",
+      "trace_events": [
+        "RUN_CREATED",
+        "DECISION",
+        "DISPATCH",
+        "DECISION",
+        "RETURN",
+        "RETURN",
+        "GATE_PASS",
+        "GATE_PASS",
+        "DISPATCH",
+        "GATE_PASS",
+        "DELIVER"
+      ],
+      "trials": {
+        "attempt_count": 0,
+        "trial_count": 3
+      }
+    },
+    "status": "ok"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "verified_delivery_replay",
+    "exact_repeat": true,
+    "package_hash": "189d09ac27321129fd98a335b1c9e76054136ba770a77aa6c870db2f5c0554a9",
+    "result": {
+      "approval_type": "SYNTHETIC_FIXTURE",
+      "business_conclusion": "NEEDS_WORK",
+      "candidate_hash": "1af713d61d00acf3dea5b03b70b4a2620224dd58f49d01a0a0cf4ffa8bba3ea1",
+      "coverage_hash": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+      "defense_playbook_hash": "a0b75aa48aadfd3827816e8952c111c1309731a29fd676c73fc16ef79245864a",
+      "delivery_review_hash": "d016ddf82c858bf9797f220c53d37288ccd493300e9c16435d62ae8186e0d4db",
+      "manifest_artifacts": {
+        "candidate": {
+          "path": ".redteam/rounds/1/candidate.json",
+          "sha256": "1af713d61d00acf3dea5b03b70b4a2620224dd58f49d01a0a0cf4ffa8bba3ea1"
+        },
+        "coverage": {
+          "path": ".redteam/rounds/1/coverage.json",
+          "sha256": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121"
+        },
+        "defense_playbook": {
+          "path": "output/defense-playbook.md",
+          "sha256": "a0b75aa48aadfd3827816e8952c111c1309731a29fd676c73fc16ef79245864a"
+        },
+        "input_manifest": {
+          "path": ".redteam/input-manifest.json",
+          "sha256": "48f95f89f57f4601c553e42943dc7ae803bbefe07be5ce7788165ce1c097db1f"
+        },
+        "redteam_report": {
+          "path": "output/redteam-report.md",
+          "sha256": "e7cd081065ee162ac6274e51599ac25d4d071fba0a9ab878f788dd62f3cf2d9d"
+        },
+        "round_review": {
+          "path": ".redteam/rounds/1/review.json",
+          "sha256": "be4d8865a7e75e55ee0a11a1c50808f4aee102e1209eb597c57e7ab7055715ce"
+        },
+        "tree": {
+          "path": ".redteam/tree.json",
+          "sha256": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+        }
+      },
+      "report_hash": "e7cd081065ee162ac6274e51599ac25d4d071fba0a9ab878f788dd62f3cf2d9d",
+      "status": "COMPLETED"
+    },
+    "status": "ok"
+  }
+  ```
+
+  ```json
+  {
+    "check_type": "reliability_regression",
+    "coverage": [
+      "interactive pause and evidence-bound human response",
+      "expert brief and E1/E3 intake",
+      "trace repair with preserved original",
+      "input and package-version mismatch blocking",
+      "stale report quarantine without retry consumption",
+      "terminal state no-auto-resume",
+      "worker Running bucket"
+    ],
+    "exit_code": 0,
+    "status": "ok",
+    "tests_run": 10
+  }
+  ```

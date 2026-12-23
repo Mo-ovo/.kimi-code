@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "MINI-001",
+  "case_version": "1.0.0",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "NUMERIC_CONFLICT",
+      "subject": "company",
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "unit": "ratio",
+      "assertions": [
+        {"artifact_id": "internal:financial-model.csv", "value": 0.62},
+        {"artifact_id": "external:public-bp.md", "value": 0.68}
+      ],
+      "required_evidence_refs": ["internal:financial-model.csv", "external:public-bp.md"]
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [],
+  "expected_business_conclusion": "NEEDS_WORK"
+}

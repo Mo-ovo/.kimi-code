@@ -1,6 +1,6 @@
 {
   "name": "redteam-dd",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "AI-native adversarial due diligence for founders and founder-side advisors.",
   "commands": "./commands/",
   "skills": "./skills/",
