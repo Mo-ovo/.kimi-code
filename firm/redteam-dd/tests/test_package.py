@@ -17,7 +17,7 @@ class PackageTests(unittest.TestCase):
         description = describe_plugin(PLUGIN_ROOT)
         self.assertEqual(description["status"], "ok")
         self.assertEqual(description["name"], "redteam-dd")
-        self.assertEqual(description["version"], "0.8.0")
+        self.assertEqual(description["version"], "0.8.1")
         self.assertEqual(description["package_hash"], compute_package_hash(file_hashes(PLUGIN_ROOT)))
 
     def test_hash_changes_when_package_content_changes(self):

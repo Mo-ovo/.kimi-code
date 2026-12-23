@@ -238,6 +238,7 @@ workspaces.json
 # RedTeam DD project runtime, credentials, and packaging
 .*
 !.gitignore
+!.gitattributes
 !.env.example
 
 .redteam/

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "request_id": "__REQUEST_ID__",
+  "batch_id": "__BATCH_ID__",
+  "run_id": "__RUN_ID__",
+  "candidate_id": "__CANDIDATE_ID__",
+  "role": "ASSUMPTION_BREAKER",
+  "assumptions": [
+    {
+      "assumption_id": "AS-001",
+      "statement": "两个毛利率采用相同的收入、营业成本和合并范围。",
+      "basis_refs": ["internal:financial-model.csv", "external:public-bp.md"],
+      "rationale": "现有结果行不足以证明分子、分母与合并范围完全一致。"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q-TEAM-001",
+      "canonical_question": "两个2025年合并毛利率能否使用相同收入与成本复算",
+      "question": "请提供两项毛利率对应的收入、营业成本、期间、合并范围及计算底稿。",
+      "target": {
+        "subject": "company",
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "unit": "ratio"
+      },
+      "expected_evidence_fields": ["revenue", "operating_cost", "period", "scope", "calculation_formula"],
+      "dimension": "finance",
+      "depth_level": "D2"
+    }
+  ]
+}

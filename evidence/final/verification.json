@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "project": "RedTeam DD",
+  "founder": "岳鑫",
+  "student_id": "24300660023",
+  "active_release": "0.8.1",
+  "active_package_hash": "ddb87cf48b1ae2e2e3643e7e3883f3df469550dd52036ce9cf16bdf52c449d79",
+  "status": "PASS",
+  "regression": {
+    "active_tests": 73,
+    "archived_baseline_tests": 3,
+    "evo_governance_tests": 4,
+    "packaging_tests": 3,
+    "unit_test_evidence": "evidence/final/unit-tests.txt",
+    "self_check": "evidence/final/self-check.txt",
+    "self_check_progress": "evidence/final/self-check-progress.txt"
+  },
+  "behavior": {
+    "development_miss_rate": 0.0,
+    "development_false_positive_rate": 0.0,
+    "development_unmatched_findings": 0,
+    "held_out_miss_rate": 0.0,
+    "held_out_false_positive_rate": 0.0,
+    "held_out_unmatched_findings": 0,
+    "development_evidence": "evidence/final/behavior-dev.json",
+    "held_out_evidence": "evidence/final/behavior-heldout.json"
+  },
+  "case_validation": {
+    "development_cases": 6,
+    "held_out_cases": 4,
+    "development_evidence": "evidence/final/dev-validation.json",
+    "held_out_evidence": "evidence/final/heldout-validation.json"
+  },
+  "release_note": "0.8.1 preserves the adopted 0.8.0 Evo behavior and fixes cross-platform LF normalization, release packaging, and final submission verification.",
+  "deployment": {
+    "status": "ok",
+    "issues": [],
+    "evidence": "evidence/final/deployment-check.json"
+  },
+  "github_repository": "https://github.com/Mo-ovo/.kimi-code",
+  "zip_filename": "24300660023-aic.zip",
+  "zip_must_include": [
+    "all tracked deliverables",
+    "complete .git directory",
+    "non-shallow history"
+  ]
+}

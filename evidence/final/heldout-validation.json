@@ -1,0 +1,52 @@
+{
+  "case_count": 4,
+  "cases": [
+    {
+      "artifact_count": 15,
+      "case_id": "HOLD-001",
+      "case_version": "1.0.0",
+      "defect_count": 0,
+      "errors": [],
+      "evidence_gap_count": 0,
+      "expected_business_conclusion": "READY",
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "artifact_count": 15,
+      "case_id": "HOLD-002",
+      "case_version": "1.0.0",
+      "defect_count": 2,
+      "errors": [],
+      "evidence_gap_count": 0,
+      "expected_business_conclusion": "NEEDS_WORK",
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "artifact_count": 15,
+      "case_id": "HOLD-003",
+      "case_version": "1.0.0",
+      "defect_count": 2,
+      "errors": [],
+      "evidence_gap_count": 0,
+      "expected_business_conclusion": "NEEDS_WORK",
+      "status": "ok",
+      "warnings": []
+    },
+    {
+      "artifact_count": 15,
+      "case_id": "HOLD-004",
+      "case_version": "1.0.0",
+      "defect_count": 0,
+      "errors": [],
+      "evidence_gap_count": 3,
+      "expected_business_conclusion": "NEEDS_WORK",
+      "status": "ok",
+      "warnings": []
+    }
+  ],
+  "root": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\evaluation\\held-out",
+  "schema_version": "1.0",
+  "status": "ok"
+}

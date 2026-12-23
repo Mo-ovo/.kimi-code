@@ -3,7 +3,7 @@
 - **Founder / product owner:** 岳鑫
 - **Student ID:** 24300660023
 - **GitHub:** https://github.com/Mo-ovo/.kimi-code
-- **Active plugin release:** `redteam-dd 0.8.0`
+- **Active plugin release:** `redteam-dd 0.8.1`
 - **Product:** 为 Pre-A 至 A 轮创始人及创始人一侧的 FA 提供路演前红队压力测试，检查内部自洽、对外披露一致性、访谈线索和证据充分性。
 
 ## 客户、产品与服务
@@ -101,6 +101,7 @@ kimi
 python -m unittest discover -s firm/redteam-dd/tests -v
 python -m unittest evaluation/baseline/test_numeric_baseline.py -v
 python -m unittest evaluation/evo/test_evo_governance.py -v
+python -m unittest evaluation/packaging/test_package_submission.py -v
 python tools/validate_cases.py evaluation/dev
 python tools/validate_cases.py evaluation/held-out
 ```
@@ -133,6 +134,8 @@ RedTeamDD_生成AI合成案例要求.md
 ## Evo 与版本验证
 
 本轮 Evo 将原始材料中的中文百分比毛利率识别加入确定性规则，并合并同事实重复冲突。baseline `0.7.1` 与 candidate `0.8.0` 在相同开发集和 held-out 上比较，漏检率均由 `100%` 降为 `0%`，误报率保持 `0%`，无新增 unmatched findings。
+
+最终 `0.8.1` 仅固定跨平台 LF 换行、发布打包和提交验证，不改变该 Evo 行为。
 
 关键记录：
 

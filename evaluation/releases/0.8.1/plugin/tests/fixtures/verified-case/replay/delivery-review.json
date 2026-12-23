@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "request_id": "__REQUEST_ID__",
+  "run_id": "__RUN_ID__",
+  "candidate_id": "__CANDIDATE_ID__",
+  "role": "REVIEWER",
+  "package_hash": "__PACKAGE_HASH__",
+  "report_hash": "__REPORT_HASH__",
+  "verdict": "ACCEPT",
+  "findings": [],
+  "rationale": "冻结交付包中的报告、证据引用、覆盖度和答辩建议与已复核候选一致；未解决的业务矛盾已明确标记为 NEEDS_WORK，没有开放 BLOCKING 或 MAJOR 交付发现。",
+  "evidence_refs": [
+    "internal:financial-model.csv",
+    "external:public-bp.md"
+  ]
+}
