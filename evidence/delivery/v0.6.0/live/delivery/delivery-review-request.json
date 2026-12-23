@@ -1,0 +1,28 @@
+{
+  "agent_type": "redteam-dd-reviewer",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\delivery\\delivery-review.json",
+  "package_hash": "195edc156be24dcb0cde31c5f6e1544ae3183664ebcec952173a6efe450b617c",
+  "package_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\delivery\\delivery-package.json",
+  "playbook_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\output\\defense-playbook.md",
+  "report_hash": "ebaabcf0a17a355e4bfe1d957a4e55d145dd6db79765c1e61db2b456123b653c",
+  "report_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\output\\redteam-report.md",
+  "request_id": "REQ-VERIFIED-RUN-001-12",
+  "request_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\delivery\\delivery-review-request.json",
+  "required_output": [
+    "request_id",
+    "run_id",
+    "candidate_id",
+    "role",
+    "package_hash",
+    "report_hash",
+    "verdict",
+    "findings",
+    "rationale",
+    "evidence_refs"
+  ],
+  "review_type": "DELIVERY",
+  "role": "REVIEWER",
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0"
+}

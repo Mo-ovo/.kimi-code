@@ -1,0 +1,49 @@
+• I’ll start the live case and follow the controller through each specialist, review, and defense gate.
+
+• The run resumed at the delivery-review gate; the finding review and defense stages are already complete. I’ll dispatch the required independent delivery reviewer now.
+
+• The delivery review returned **ACCEPT**, and the controller is now awaiting founder approval. I’ll read the final report and playbook so I can present their conclusions without approving on your behalf.
+
+• ## Live workflow status
+
+  - Run: `VERIFIED-RUN-001`
+  - Status: **IN_PROGRESS — AWAIT_FOUNDER_APPROVAL**
+  - Business conclusion: **NEEDS_WORK**
+  - Independent finding review: **ACCEPT**
+  - Delivery review: **ACCEPT**, with no findings
+
+  ### RedTeam report
+
+  Report: [`output/redteam-report.md`](output/redteam-report.md)
+
+  The accepted finding is a **MAJOR-candidate numeric contradiction** in 2025 consolidated gross margin:
+
+  - Internal financial model: **62%** (`internal:financial-model.csv`)
+  - Public business plan: **68%** (`external:public-bp.md`)
+  - Difference: **6 percentage points**, with zero tolerance
+  - Coverage: **D3 / COVERED / E2**
+  - Minor caveat: the CSV does not directly support the internal assertion date.
+
+  ### Defense playbook
+
+  Playbook: [`output/defense-playbook.md`](output/defense-playbook.md)
+
+  The recommended response is to:
+
+  1. Preserve source provenance and compare definitions, period boundaries, and consolidation scope.
+  2. Independently recompute both figures on a common basis.
+  3. Reconcile the difference before selecting a corrected figure.
+  4. Correct confirmed errors through appropriate governance and disclosure controls.
+  5. Close only with traceable reconciliation, independent calculation checks, approved corrections, downstream review, and documented final severity.
+
+  The accepted conflict establishes neither the correct figure nor its root cause or final materiality.
+
+  ### Artifact hashes
+
+  - Report: `ebaabcf0a17a355e4bfe1d957a4e55d145dd6db79765c1e61db2b456123b653c`
+  - Defense playbook: `f12bf424ce81f95a66ca7b0cf898fa0efe6663f935992786a1843a7601dd5e66`
+  - Independent review: `cd470eb0c80a3541b2bba7264ee5a1f1834b4c0927e0790d6f3cd440b5d2c6e0`
+  - Delivery package: `195edc156be24dcb0cde31c5f6e1544ae3183664ebcec952173a6efe450b617c`
+  - Delivery review: `f756f6067400ec263262cd961f1b83bedf3f2398f1a4495ffb1ec14fc779deff`
+
+  Review the report and playbook, then invoke **`/redteam-dd:start approve`** to approve the delivery.

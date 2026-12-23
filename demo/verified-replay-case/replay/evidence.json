@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "request_id": "__REQUEST_ID__",
+  "batch_id": "__BATCH_ID__",
+  "run_id": "__RUN_ID__",
+  "candidate_id": "__CANDIDATE_ID__",
+  "role": "EVIDENCE_AUDITOR",
+  "assessments": [
+    {
+      "assertion_id": "A-GM-INTERNAL",
+      "claimed_level": "E2",
+      "actual_level": "E2",
+      "support_status": "SUPPORTED",
+      "evidence_refs": ["internal:financial-model.csv"],
+      "rationale": "内部结构化财务模型包含与断言一致的原始行。"
+    },
+    {
+      "assertion_id": "A-GM-EXTERNAL",
+      "claimed_level": "E2",
+      "actual_level": "E1",
+      "support_status": "SUPPORTED",
+      "evidence_refs": ["external:public-bp.md"],
+      "rationale": "外发BP支持该表述确实被发布，但属于公司自述，不构成独立第三方验证。"
+    }
+  ],
+  "findings": []
+}

@@ -1,0 +1,46 @@
+{
+  "check_type": "verified_delivery_replay",
+  "exact_repeat": true,
+  "package_hash": "a4923181e423d20c5113a35bc76365cc4ed0eef2621ddec19718fbb79c9deb74",
+  "result": {
+    "approval_type": "SYNTHETIC_FIXTURE",
+    "business_conclusion": "NEEDS_WORK",
+    "candidate_hash": "63c5e8ad938ada0bd0cb7058395b30ed86d34eaaeac41948284da99c43437a1f",
+    "coverage_hash": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121",
+    "defense_playbook_hash": "a0b75aa48aadfd3827816e8952c111c1309731a29fd676c73fc16ef79245864a",
+    "delivery_review_hash": "fff6ad408cda99ef1b375d0f2e96d8b01b2b4cef654febc8dbb9caf051410683",
+    "manifest_artifacts": {
+      "candidate": {
+        "path": ".redteam/rounds/1/candidate.json",
+        "sha256": "63c5e8ad938ada0bd0cb7058395b30ed86d34eaaeac41948284da99c43437a1f"
+      },
+      "coverage": {
+        "path": ".redteam/rounds/1/coverage.json",
+        "sha256": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121"
+      },
+      "defense_playbook": {
+        "path": "output/defense-playbook.md",
+        "sha256": "a0b75aa48aadfd3827816e8952c111c1309731a29fd676c73fc16ef79245864a"
+      },
+      "input_manifest": {
+        "path": ".redteam/input-manifest.json",
+        "sha256": "48f95f89f57f4601c553e42943dc7ae803bbefe07be5ce7788165ce1c097db1f"
+      },
+      "redteam_report": {
+        "path": "output/redteam-report.md",
+        "sha256": "730f931bb4f7699fe4062e88456535df60965f3bf20722da5ca650d6b6a69f40"
+      },
+      "round_review": {
+        "path": ".redteam/rounds/1/review.json",
+        "sha256": "f0ceb1467c881826813521be64a5edfb516c1e53e2a993aaa9457e6859ed20d6"
+      },
+      "tree": {
+        "path": ".redteam/tree.json",
+        "sha256": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+      }
+    },
+    "report_hash": "730f931bb4f7699fe4062e88456535df60965f3bf20722da5ca650d6b6a69f40",
+    "status": "COMPLETED"
+  },
+  "status": "ok"
+}

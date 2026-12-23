@@ -1,0 +1,62 @@
+{
+  "artifacts": {
+    "candidate": {
+      "path": ".redteam/rounds/1/candidate.json",
+      "sha256": "63c5e8ad938ada0bd0cb7058395b30ed86d34eaaeac41948284da99c43437a1f"
+    },
+    "coverage": {
+      "path": ".redteam/rounds/1/coverage.json",
+      "sha256": "4ef782433e792367044278274d464a8b96c7f6d432f813ff08168d88d4619121"
+    },
+    "defense_playbook": {
+      "path": "output/defense-playbook.md",
+      "sha256": "a0b75aa48aadfd3827816e8952c111c1309731a29fd676c73fc16ef79245864a"
+    },
+    "input_manifest": {
+      "path": ".redteam/input-manifest.json",
+      "sha256": "48f95f89f57f4601c553e42943dc7ae803bbefe07be5ce7788165ce1c097db1f"
+    },
+    "redteam_report": {
+      "path": "output/redteam-report.md",
+      "sha256": "730f931bb4f7699fe4062e88456535df60965f3bf20722da5ca650d6b6a69f40"
+    },
+    "round_review": {
+      "path": ".redteam/rounds/1/review.json",
+      "sha256": "f0ceb1467c881826813521be64a5edfb516c1e53e2a993aaa9457e6859ed20d6"
+    },
+    "tree": {
+      "path": ".redteam/tree.json",
+      "sha256": "3b99100625356a7dcf6df79034837192d702ac4a1dd45805a1607e95a33c1bae"
+    }
+  },
+  "business_conclusion": "NEEDS_WORK",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "case_id": "VERIFIED-001",
+  "delivery_review": {
+    "path": ".redteam/delivery/delivery-review.json",
+    "sha256": "fff6ad408cda99ef1b375d0f2e96d8b01b2b4cef654febc8dbb9caf051410683",
+    "verdict": "ACCEPT"
+  },
+  "founder_approval": {
+    "actor": "synthetic-founder-fixture",
+    "approval_type": "SYNTHETIC_FIXTURE",
+    "decision": "APPROVE",
+    "note": "Synthetic replay approval for deterministic verification only.",
+    "recorded_at": "2026-12-23T04:29:23.855831Z"
+  },
+  "input_manifest_hash": "e2db3343850c728bb963b5652e44f068731145f99d52532b7b0b90ac3ead4370",
+  "package_version": {
+    "agents": "./agents/",
+    "commands": "./commands/",
+    "file_count": 75,
+    "name": "redteam-dd",
+    "package_hash": "a4923181e423d20c5113a35bc76365cc4ed0eef2621ddec19718fbb79c9deb74",
+    "skills": "./skills/",
+    "status": "ok",
+    "version": "0.6.0"
+  },
+  "response_mode": "simulated",
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0",
+  "workflow_status": "COMPLETED"
+}

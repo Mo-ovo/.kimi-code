@@ -1,0 +1,122 @@
+{
+  "assumptions": [
+    {
+      "assumption_id": "AS-GM-001",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "内部CSV仅列出period、scope、metric和value，外部材料仅给出结论；相同的期间与指标名称不足以证明定义、公式和单位可比。",
+      "statement": "假设内部模型的0.62与外部材料的68%采用相同的毛利率定义、计算公式和ratio单位，因此无需先验证口径即可直接比较。"
+    },
+    {
+      "assumption_id": "AS-GM-002",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "scope标签本身不能证明合并边界及会计处理一致，而这些差异可能形成不同的合并毛利率。",
+      "statement": "假设两份材料中的“consolidated/合并”具有相同的合并主体范围、抵销处理、收入确认和成本归集口径。"
+    },
+    {
+      "assumption_id": "AS-GM-003",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "内部CSV没有版本、编制或批准日期、实际或预测标识及账务来源；外部材料的发布日期也不能单独证明两者信息时点一致。",
+      "statement": "假设内部0.62是与外部材料同一信息时点的最终实际值，而非不同模型版本、不同实际或预测状态、或者尚未调节的更新。"
+    }
+  ],
+  "batch_id": "REQ-VERIFIED-RUN-001-2",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "questions": [
+    {
+      "canonical_question": "2025年合并毛利率0.62的内部计算口径是什么，如何与外部材料所述68%逐项调节？",
+      "depth_level": "D3",
+      "dimension": "finance",
+      "expected_evidence_fields": [
+        "internal:financial-model.csv.period",
+        "internal:financial-model.csv.scope",
+        "internal:financial-model.csv.metric",
+        "internal:financial-model.csv.value",
+        "gross_margin_formula",
+        "revenue",
+        "cost_of_revenue",
+        "gross_profit",
+        "calculation_workpaper_ref",
+        "reconciliation_item",
+        "reconciliation_amount"
+      ],
+      "question": "请提供2025年合并毛利率的内部计算公式、收入与销售成本等分子分母明细及计算底稿，并将internal:financial-model.csv中的0.62与external:public-bp.md所述68%逐项调节；每项调节请对应内部凭证，不要仅给出结论。",
+      "question_fingerprint": "8403eb3d72f4a9b2bfdded8e99ff907bc4e23a3597165505f57a7f482249a4bb",
+      "question_id": "Q-AB-GM-001",
+      "target": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      }
+    },
+    {
+      "canonical_question": "内部模型与外部材料是否采用相同的合并范围、期间口径和会计政策？",
+      "depth_level": "D2",
+      "dimension": "finance",
+      "expected_evidence_fields": [
+        "internal:financial-model.csv.period",
+        "internal:financial-model.csv.scope",
+        "internal:financial-model.csv.metric",
+        "internal:financial-model.csv.value",
+        "consolidation_entity_list",
+        "intercompany_eliminations",
+        "revenue_recognition_policy",
+        "cost_classification_policy",
+        "period_start",
+        "period_end",
+        "scope_reconciliation"
+      ],
+      "question": "请以内部合并主体清单、合并抵销记录、收入确认及成本归集政策验证2025年合并毛利率的scope和period，并说明这些口径是否与external:public-bp.md一致；如不一致，请分别提供各口径下的支持明细及其对计算的影响。",
+      "question_fingerprint": "2bc2f50e5e830388783053a1f34919bf38428afb7a7821129b64ca7078853320",
+      "question_id": "Q-AB-GM-002",
+      "target": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      }
+    },
+    {
+      "canonical_question": "内部模型0.62的版本、实际或预测属性及批准状态是什么，是否存在可与外部材料调节的版本差异？",
+      "depth_level": "D2",
+      "dimension": "finance",
+      "expected_evidence_fields": [
+        "internal:financial-model.csv.period",
+        "internal:financial-model.csv.scope",
+        "internal:financial-model.csv.metric",
+        "internal:financial-model.csv.value",
+        "model_version",
+        "prepared_date",
+        "approved_date",
+        "actual_or_forecast",
+        "ledger_source_ref",
+        "change_log",
+        "external_reconciliation_ref"
+      ],
+      "question": "请提供internal:financial-model.csv对应行的模型版本、编制和批准日期、实际或预测标识及账务来源，并核对这些状态与external:public-bp.md发布日期所代表的信息时点是否一致；如存在版本或状态差异，请提交变更记录和内部调节凭证。",
+      "question_fingerprint": "d8f607951f558c656b54ca99f1de65aabb75f46b9659eadd91a3a7bc00f05296",
+      "question_id": "Q-AB-GM-003",
+      "target": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      }
+    }
+  ],
+  "request_id": "REQ-VERIFIED-RUN-001-2:ASSUMPTION_BREAKER",
+  "role": "ASSUMPTION_BREAKER",
+  "run_id": "VERIFIED-RUN-001"
+}

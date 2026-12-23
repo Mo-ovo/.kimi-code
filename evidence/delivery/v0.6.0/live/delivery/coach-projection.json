@@ -1,0 +1,60 @@
+{
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "coverage_cells": [
+    {
+      "assertion_ids": [
+        "A-GM-INTERNAL",
+        "A-GM-EXTERNAL"
+      ],
+      "business_status": "CONTRADICTION",
+      "completed_check_ids": [
+        "CHECK-GM-CROSS",
+        "CHECK-GM-EVIDENCE"
+      ],
+      "coverage_status": "COVERED",
+      "depth": "D3",
+      "dimension": "finance",
+      "evidence_level": "E2",
+      "required_check_ids": [
+        "CHECK-GM-CROSS",
+        "CHECK-GM-EVIDENCE"
+      ],
+      "review_status": "ACCEPTED"
+    }
+  ],
+  "evidence_index": [
+    {
+      "artifact_id": "external:public-bp.md",
+      "sha256": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62",
+      "source_domain": "external"
+    },
+    {
+      "artifact_id": "internal:financial-model.csv",
+      "sha256": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+      "source_domain": "internal"
+    }
+  ],
+  "findings": [
+    {
+      "business_status": "CONTRADICTION",
+      "dimension": "finance",
+      "evidence_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "fact": {
+        "metric": "gross_margin",
+        "period": "2025",
+        "scope": "consolidated",
+        "subject": "company",
+        "unit": "ratio"
+      },
+      "finding_id": "F-GM-NUMERIC-CONFLICT-001",
+      "severity_candidate": "MAJOR",
+      "type": "NUMERIC_CONFLICT"
+    }
+  ],
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0",
+  "tree_frozen": true
+}

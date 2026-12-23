@@ -1,0 +1,22 @@
+{
+  "candidate_hash": "3c295d89f11f0e3dc2295aa7969c58dfbd85ec145a5210ef77da38b096c67f03",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "candidate_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\rounds\\1\\candidate.json",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\rounds\\1\\review.json",
+  "request_id": "REQ-VERIFIED-RUN-001-8",
+  "request_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\rounds\\1\\review-request.json",
+  "required_output": [
+    "request_id",
+    "run_id",
+    "candidate_id",
+    "role",
+    "candidate_hash",
+    "verdict",
+    "findings",
+    "rationale",
+    "evidence_refs"
+  ],
+  "role": "REVIEWER",
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0"
+}

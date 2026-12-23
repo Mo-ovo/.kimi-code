@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "role": "DEFENSE_COACH",
+  "contract": "agents/defense-coach.md",
+  "version": "0.6.0",
+  "overall_status": "PASS",
+  "checks": {
+    "necessity": {"status": "PASS", "evidence": "A fresh customer-side context is required because Orchestrator has already seen attack reasoning and private input paths."},
+    "role_contract": {"status": "PASS", "evidence": "Projection input, playbook and return outputs, Read/Write tools, evidence rubric, permitted references, and private-content boundary are explicit."},
+    "context": {"status": "PASS", "evidence": "The live coach received coach-projection.json containing finding metadata, coverage, and permitted evidence hashes without attacker reasoning or internal_private raw content."},
+    "model_python_boundary": {"status": "PASS", "evidence": "The coach proposes defense prose; Python computes the playbook hash, validates sections and references, and owns delivery state."},
+    "permissions_and_privacy": {"status": "PASS", "evidence": "The live playbook contains no internal_private reference; a separate test blocks an attempted private-path reference."},
+    "state_and_errors": {"status": "PASS", "evidence": "Coach dispatch, hash binding, delivery-review repair, and founder approval are controlled transitions with budget checks."},
+    "real_verification": {"status": "PASS", "evidence": "The live playbook hash f12bf424ce81f95a66ca7b0cf898fa0efe6663f935992786a1843a7601dd5e66 passed the coach gate and independent delivery review."}
+  },
+  "course_check": {
+    "works": "PASS",
+    "can_be_checked": "PASS",
+    "improves": "Coach outputs now have frozen projections, hashes, and review evidence suitable for later Evo comparisons."
+  },
+  "evidence": [
+    "demo/verified-case/output/defense-playbook.md",
+    "evidence/delivery/v0.6.0/live/delivery/coach-projection.json",
+    "evidence/delivery/v0.6.0/live/delivery/coach-return.json",
+    "evidence/delivery/v0.6.0/live/delivery/delivery-review.json",
+    "evidence/delivery/v0.6.0/unit-tests.txt"
+  ]
+}

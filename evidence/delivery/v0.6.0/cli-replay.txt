@@ -1,0 +1,11 @@
+• I’ll run the replay controller and report its result and generated report path.
+
+• Replay completed successfully.
+
+  - **Status:** `COMPLETED`
+  - **Business conclusion:** `NEEDS_WORK`
+  - **Next step:** `DELIVERED`
+  - **Delivery verdict:** `ACCEPT`
+  - **Report:** `output/redteam-report.md`
+  - **Report SHA-256:** `730f931bb4f7699fe4062e88456535df60965f3bf20722da5ca650d6b6a69f40`
+  - **Delivery manifest:** `output/delivery-manifest.json`

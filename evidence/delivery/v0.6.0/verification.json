@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.6.0",
+  "package_hash": "a4923181e423d20c5113a35bc76365cc4ed0eef2621ddec19718fbb79c9deb74",
+  "status": "AWAIT_FOUNDER_APPROVAL",
+  "unit_tests": {
+    "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+    "tests_run": 62,
+    "exit_code": 0,
+    "evidence": "evidence/delivery/v0.6.0/unit-tests.txt"
+  },
+  "replay": {
+    "status": "COMPLETED",
+    "business_conclusion": "NEEDS_WORK",
+    "exact_repeat": true,
+    "source_managed_outputs_match": true,
+    "approval_type": "SYNTHETIC_FIXTURE",
+    "report_hash": "730f931bb4f7699fe4062e88456535df60965f3bf20722da5ca650d6b6a69f40",
+    "source": "evidence/delivery/v0.6.0/verified-check.json",
+    "managed": "evidence/delivery/v0.6.0/managed-verified-check.json",
+    "cli_stdout": "evidence/delivery/v0.6.0/cli-replay.txt",
+    "manifest": "demo/verified-replay-case/output/delivery-manifest.json"
+  },
+  "live": {
+    "working_directory": "demo/verified-case",
+    "initial_process": "Timed out after the final review dispatch; all completed work remained durable",
+    "resume_process": "Reused the pending delivery-review request and completed a fresh independent review without rerunning the attack team or coach",
+    "status": "IN_PROGRESS",
+    "next_step": "AWAIT_FOUNDER_APPROVAL",
+    "business_conclusion": "NEEDS_WORK",
+    "review_verdict": "ACCEPT",
+    "delivery_verdict": "ACCEPT",
+    "report_hash": "ebaabcf0a17a355e4bfe1d957a4e55d145dd6db79765c1e61db2b456123b653c",
+    "defense_playbook_hash": "f12bf424ce81f95a66ca7b0cf898fa0efe6663f935992786a1843a7601dd5e66",
+    "delivery_package_hash": "195edc156be24dcb0cde31c5f6e1544ae3183664ebcec952173a6efe450b617c",
+    "delivery_review_hash": "f756f6067400ec263262cd961f1b83bedf3f2398f1a4495ffb1ec14fc779deff",
+    "report": "demo/verified-case/output/redteam-report.md",
+    "playbook": "demo/verified-case/output/defense-playbook.md",
+    "initial_stdout": "evidence/delivery/v0.6.0/cli-live.txt",
+    "initial_progress": "evidence/delivery/v0.6.0/cli-live-progress.txt",
+    "resume_stdout": "evidence/delivery/v0.6.0/cli-resume.txt",
+    "resume_progress": "evidence/delivery/v0.6.0/cli-resume-progress.txt",
+    "state": "evidence/delivery/v0.6.0/live/state.json",
+    "trace": "evidence/delivery/v0.6.0/live/trace.jsonl",
+    "round_artifacts": "evidence/delivery/v0.6.0/live/round1/",
+    "delivery_artifacts": "evidence/delivery/v0.6.0/live/delivery/"
+  },
+  "role_review": "evidence/delivery/v0.6.0/defense-coach-role-check.json",
+  "deployment": {
+    "status": "ok",
+    "issues": [],
+    "evidence": "evidence/delivery/v0.6.0/deployment-check.json"
+  }
+}

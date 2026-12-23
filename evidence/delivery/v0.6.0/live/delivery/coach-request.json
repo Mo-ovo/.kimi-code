@@ -1,0 +1,26 @@
+{
+  "agent_type": "redteam-dd-defense-coach",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\delivery\\coach-return.json",
+  "permitted_evidence_refs": [
+    "external:public-bp.md",
+    "internal:financial-model.csv"
+  ],
+  "playbook_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\output\\defense-playbook.md",
+  "projection_hash": "96ea02715b4ed99ab775c3ceb0edd89e9cd799b3d3f4371d1ec600c38ccc9eac",
+  "projection_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\delivery\\coach-projection.json",
+  "request_id": "REQ-VERIFIED-RUN-001-10",
+  "request_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\delivery\\coach-request.json",
+  "required_output": [
+    "request_id",
+    "run_id",
+    "candidate_id",
+    "role",
+    "playbook_hash",
+    "evidence_refs",
+    "limitations"
+  ],
+  "role": "DEFENSE_COACH",
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0"
+}

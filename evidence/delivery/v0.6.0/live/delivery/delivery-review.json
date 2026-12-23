@@ -1,0 +1,15 @@
+{
+  "request_id": "REQ-VERIFIED-RUN-001-12",
+  "run_id": "VERIFIED-RUN-001",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "role": "REVIEWER",
+  "package_hash": "195edc156be24dcb0cde31c5f6e1544ae3183664ebcec952173a6efe450b617c",
+  "report_hash": "ebaabcf0a17a355e4bfe1d957a4e55d145dd6db79765c1e61db2b456123b653c",
+  "verdict": "ACCEPT",
+  "findings": [],
+  "rationale": "The delivery preserves the accepted finance finding: the frozen candidate and report identify F-GM-NUMERIC-CONFLICT-001 as a NUMERIC_CONFLICT with business_status CONTRADICTION for the company's 2025 consolidated gross_margin ratio, severity_candidate MAJOR, while the package and report retain business conclusion NEEDS_WORK. The report's verbatim quotes match the two cited sources: internal:financial-model.csv records 2025,consolidated,gross_margin,0.62 and external:public-bp.md states 2025年合并毛利率为68%。 The reported left/right values 0.62/0.68, delta and absolute_delta 0.06, tolerance 0, empty mismatched_fields, and CONTRADICTION agree with candidate.comparison. The report also preserves the independent ACCEPT, D3/COVERED/E2 coverage, completed required checks, zero arbitration conflicts, and the MINOR caveat that the internal assertion date is not directly supported by the CSV. The playbook keeps MAJOR explicitly candidate-level, does not claim which value is correct or establish root cause or final materiality, retains both permitted evidence references, and provides bounded reconciliation, governance, and closure steps consistent with the candidate's assumption and follow-up issues. Its statement that exact values and underlying evidence were unavailable to the coach projection is expressly scoped to that projection and is not presented as evidence about the sources. Neither delivery document cites or exposes internal_private content. Request, package, candidate, report, and playbook identifiers and the supplied cross-reference hashes are consistent; no BLOCKING or MAJOR delivery finding remains.",
+  "evidence_refs": [
+    "internal:financial-model.csv",
+    "external:public-bp.md"
+  ]
+}

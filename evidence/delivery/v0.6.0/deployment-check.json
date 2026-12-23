@@ -1,0 +1,10 @@
+{
+  "destination": "D:\\kimi-code\\plugins\\managed\\redteam-dd",
+  "generated_at": "2026-12-23T04:23:30.522469Z",
+  "issues": [],
+  "name": "redteam-dd",
+  "package_hash": "a4923181e423d20c5113a35bc76365cc4ed0eef2621ddec19718fbb79c9deb74",
+  "registry": "D:\\kimi-code\\plugins\\installed.json",
+  "status": "ok",
+  "version": "0.6.0"
+}

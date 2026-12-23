@@ -7,6 +7,7 @@ from runtime.assumptions import validate_assumption_report
 from runtime.controller import RunController
 from runtime.coverage import business_conclusion as evaluate_business_conclusion
 from runtime.coverage import complete_check, downgrade_evidence
+from runtime.delivery import DeliveryMixin
 from runtime.evidence import validate_evidence_report
 from runtime.identity import GateError, require_identity
 from runtime.inputs import artifact_map, build_input_manifest, validate_assertion_evidence, verify_input_manifest
@@ -32,7 +33,7 @@ def render_recorded(value, bindings):
     return value
 
 
-class VerticalSliceWorkflow:
+class VerticalSliceWorkflow(DeliveryMixin):
     def __init__(self, project_root):
         self.project_root = Path(project_root).resolve()
         self.controller = RunController(self.project_root)
@@ -88,6 +89,20 @@ class VerticalSliceWorkflow:
         state = self.controller.load_state()
         if state["status"] in {"COMPLETED", "EXHAUSTED", "CANCELLED"}:
             return self.terminal_result(state)
+        if state["next_step"] == "AWAIT_COACH" and state["active_request_id"]:
+            path = self.delivery_root() / "coach-request.json"
+            if path.exists():
+                return self.coach_request_result(read_json(path), state)
+        if state["next_step"] == "AWAIT_DELIVERY_REVIEW" and state["active_request_id"]:
+            path = self.delivery_root() / "delivery-review-request.json"
+            if path.exists():
+                return {"next_step": "AWAIT_DELIVERY_REVIEW", "request": read_json(path), "state": state}
+        if state["next_step"] == "AWAIT_FOUNDER_APPROVAL":
+            return self.approval_result(state)
+        if state["next_step"] == "DISPATCH_DELIVERY_REVIEW":
+            return self.dispatch_delivery_review()
+        if state["next_step"] == "AWAIT_COACH":
+            return self.dispatch_coach()
         if state["next_step"] == "AWAIT_SPECIALISTS" and state["active_request_id"]:
             return self.parallel_result()
         if state["next_step"] == "AWAIT_ATTACK" and state["active_request_id"]:
@@ -520,13 +535,17 @@ class VerticalSliceWorkflow:
                 updated["verified_artifacts"]["coverage"] = coverage_hash
             updated["review_verdict"] = "ACCEPT"
             updated["active_role"] = "controller"
-            updated["next_step"] = "DELIVERY"
+            updated["next_step"] = "AWAIT_COACH" if self.config.get("verified_delivery") else "DELIVERY"
+            if self.config.get("verified_delivery"):
+                updated["tree_frozen"] = True
             updated["latest_finding"]["review_status"] = "ACCEPTED"
             updated["open_findings"] = [
                 {**finding, "review_status": "ACCEPTED"} for finding in updated.get("open_findings", [])
             ]
 
         self.controller.commit(state["state_revision"], "GATE_PASS", accept_mutation, {"gate": "REVIEW"})
+        if self.config.get("verified_delivery"):
+            return self.dispatch_coach()
         conclusion = coverage["business_conclusion"] if coverage else "NEEDS_WORK" if candidate["finding"]["business_status"] in {"CONTRADICTION", "UNSUPPORTED"} else "READY"
         final = self.controller.complete(self.controller.load_state()["state_revision"], conclusion)
         return {
@@ -650,7 +669,10 @@ class VerticalSliceWorkflow:
         )
         review_path = Path(request["output_path"])
         atomic_write_json(review_path, review)
-        return self.submit_review(review_path)
+        result = self.submit_review(review_path)
+        if result["next_step"] == "AWAIT_COACH":
+            return self.replay_delivery(result)
+        return result
 
     def replay(self, package_version):
         if self.parallel_enabled:
@@ -675,4 +697,7 @@ class VerticalSliceWorkflow:
         review = render_recorded(read_json(recorded_root / "review.json"), bindings)
         review_path = Path(result["request"]["output_path"])
         atomic_write_json(review_path, review)
-        return self.submit_review(review_path)
+        result = self.submit_review(review_path)
+        if result["next_step"] == "AWAIT_COACH":
+            return self.replay_delivery(result)
+        return result

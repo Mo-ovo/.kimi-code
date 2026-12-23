@@ -12,10 +12,13 @@ from runtime.workflow import VerticalSliceWorkflow
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Controller for the RedTeam DD vertical slice")
-    parser.add_argument("command", choices=("start", "submit-attack", "submit-specialist", "submit-review", "replay", "status"))
+    parser.add_argument("command", choices=("start", "submit-attack", "submit-specialist", "submit-review", "submit-coach", "submit-delivery-review", "approve", "replay", "status"))
     parser.add_argument("--project", type=Path, default=Path.cwd())
     parser.add_argument("--artifact", type=Path)
     parser.add_argument("--role", choices=("EVIDENCE_AUDITOR", "ASSUMPTION_BREAKER"))
+    parser.add_argument("--actor")
+    parser.add_argument("--decision", choices=("APPROVE", "REJECT"))
+    parser.add_argument("--note", default="")
     arguments = parser.parse_args(argv)
     try:
         workflow = VerticalSliceWorkflow(arguments.project)
@@ -25,6 +28,10 @@ def main(argv=None):
             result = workflow.replay(describe_plugin(PLUGIN_ROOT))
         elif arguments.command == "status":
             result = workflow.terminal_result(workflow.controller.load_state())
+        elif arguments.command == "approve":
+            if not arguments.actor or not arguments.decision:
+                raise ValueError("--actor and --decision are required for founder approval")
+            result = workflow.approve(arguments.actor, arguments.decision, arguments.note)
         else:
             if not arguments.artifact:
                 raise ValueError("--artifact is required for submissions")
@@ -34,6 +41,10 @@ def main(argv=None):
                 if not arguments.role:
                     raise ValueError("--role is required for specialist submissions")
                 result = workflow.submit_specialist(arguments.role, arguments.artifact)
+            elif arguments.command == "submit-coach":
+                result = workflow.submit_coach(arguments.artifact)
+            elif arguments.command == "submit-delivery-review":
+                result = workflow.submit_delivery_review(arguments.artifact)
             else:
                 result = workflow.submit_review(arguments.artifact)
         exit_code = 0

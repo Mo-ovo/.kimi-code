@@ -1,0 +1,44 @@
+{
+  "assessments": [
+    {
+      "actual_level": "E2",
+      "assertion_id": "A-GM-INTERNAL",
+      "claimed_level": "E2",
+      "effective_level": "E2",
+      "evidence_refs": [
+        "internal:financial-model.csv"
+      ],
+      "rationale": "The internal CSV directly records 2025, consolidated, gross_margin, 0.62, matching the assertion's metric, period, scope, unit, and value and making it relevant to the requested 2025 period. This is internal structured data at E2, not independent third-party verification. The CSV does not itself corroborate the assertion's 2026-01-15 document date.",
+      "support_status": "SUPPORTED"
+    },
+    {
+      "actual_level": "E2",
+      "assertion_id": "A-GM-EXTERNAL",
+      "claimed_level": "E2",
+      "effective_level": "E2",
+      "evidence_refs": [
+        "external:public-bp.md"
+      ],
+      "rationale": "The business plan, dated 2026-01-15, directly states that 2025 consolidated gross margin was 68%, equivalent to the asserted 0.68, so it is point-in-time relevant and semantically supports the assertion. It is issuer-provided business-plan material explicitly labeled synthetic and fictional, not independently verifiable third-party evidence; accordingly, it remains E2 rather than E3.",
+      "support_status": "SUPPORTED"
+    }
+  ],
+  "batch_id": "REQ-VERIFIED-RUN-001-2",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "findings": [
+    {
+      "assertion_ids": [
+        "A-GM-INTERNAL",
+        "A-GM-EXTERNAL"
+      ],
+      "evidence_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "finding": "The two E2 artifacts report different values for the same 2025 consolidated gross margin: 0.62 in the internal model and 0.68 in the business plan. Neither artifact provides independent third-party verification that resolves the discrepancy."
+    }
+  ],
+  "request_id": "REQ-VERIFIED-RUN-001-2:EVIDENCE_AUDITOR",
+  "role": "EVIDENCE_AUDITOR",
+  "run_id": "VERIFIED-RUN-001"
+}

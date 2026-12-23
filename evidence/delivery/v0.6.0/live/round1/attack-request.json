@@ -1,0 +1,84 @@
+{
+  "agent_type": "redteam-dd-contradiction-hunter",
+  "artifacts": [
+    {
+      "absolute_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\internal\\financial-model.csv",
+      "artifact_id": "internal:financial-model.csv",
+      "path": "internal/financial-model.csv",
+      "sha256": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+      "size_bytes": 62,
+      "source_domain": "internal"
+    },
+    {
+      "absolute_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\external\\public-bp.md",
+      "artifact_id": "external:public-bp.md",
+      "path": "external/public-bp.md",
+      "sha256": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62",
+      "size_bytes": 158,
+      "source_domain": "external"
+    }
+  ],
+  "batch_id": "REQ-VERIFIED-RUN-001-2",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "comparison_artifact_id": "external:public-bp.md",
+  "node_id": "NODE-1",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\rounds\\1\\attack.json",
+  "question": "请说明2025年合并毛利率，并引用内部证据。",
+  "question_id": "Q-GM-INTERNAL",
+  "repair_findings": [],
+  "request_id": "REQ-VERIFIED-RUN-001-2:CONTRADICTION_HUNTER",
+  "request_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\rounds\\1\\attack-request.json",
+  "required_output": [
+    "request_id",
+    "batch_id",
+    "run_id",
+    "candidate_id",
+    "node_id",
+    "role",
+    "external_assertion",
+    "candidate"
+  ],
+  "response": {
+    "answer": "内部财务模型记载为62%。",
+    "assertions": [
+      {
+        "artifact_id": "internal:financial-model.csv",
+        "assertion_id": "A-GM-INTERNAL",
+        "claimed_level": "E2",
+        "date": "2026-01-15",
+        "metric": "gross_margin",
+        "period": "2025",
+        "role": "founder",
+        "round": 1,
+        "scope": "consolidated",
+        "source_domain": "internal",
+        "source_hash": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc",
+        "source_type": "structured_data",
+        "speaker": "模拟创始人",
+        "subject": "company",
+        "unit": "ratio",
+        "value": 0.62,
+        "verbatim_quote": "2025,consolidated,gross_margin,0.62"
+      }
+    ],
+    "evidence_refs": [
+      "internal:financial-model.csv"
+    ],
+    "question_id": "Q-GM-INTERNAL",
+    "responder_backend": "answer_book",
+    "response_hash": "8ac92df7e9e599b400e74dcbf2bbe43f489eb8110e7675e653045c57b315ad1c",
+    "response_mode": "simulated",
+    "status": "ANSWERED"
+  },
+  "response_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\verified-case\\.redteam\\rounds\\1\\answer.json",
+  "role": "CONTRADICTION_HUNTER",
+  "run_id": "VERIFIED-RUN-001",
+  "schema_version": "1.0",
+  "target": {
+    "metric": "gross_margin",
+    "period": "2025",
+    "scope": "consolidated",
+    "subject": "company",
+    "unit": "ratio"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "evidence_refs": [
+    "external:public-bp.md",
+    "internal:financial-model.csv"
+  ],
+  "limitations": [
+    "Guidance is based solely on the controller request and frozen coach projection; underlying evidence contents, private raw inputs, and attacker reasoning were not accessed.",
+    "The projection confirms an accepted numeric conflict in 2025 consolidated gross margin but does not supply the exact values, source excerpts, calculations, reconciliation, root cause, or a corrected figure.",
+    "No determination is made about which source is correct, final materiality, downstream financial impact, or whether restatement or disclosure is required.",
+    "The playbook hash is left as CONTROLLER_COMPUTES for controller-side SHA-256 computation and verification."
+  ],
+  "playbook_hash": "f12bf424ce81f95a66ca7b0cf898fa0efe6663f935992786a1843a7601dd5e66",
+  "request_id": "REQ-VERIFIED-RUN-001-10",
+  "role": "DEFENSE_COACH",
+  "run_id": "VERIFIED-RUN-001"
+}

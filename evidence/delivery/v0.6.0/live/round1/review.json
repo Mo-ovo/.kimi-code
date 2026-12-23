@@ -1,0 +1,19 @@
+{
+  "request_id": "REQ-VERIFIED-RUN-001-8",
+  "run_id": "VERIFIED-RUN-001",
+  "candidate_id": "VERIFIED-CANDIDATE-001",
+  "role": "REVIEWER",
+  "candidate_hash": "3c295d89f11f0e3dc2295aa7969c58dfbd85ec145a5210ef77da38b096c67f03",
+  "verdict": "ACCEPT",
+  "findings": [
+    {
+      "severity": "MINOR",
+      "message": "A-GM-INTERNAL 的 date=2026-01-15 未由 internal:financial-model.csv 逐字支持；该 CSV 仅包含 period、scope、metric 和 value 字段。此元数据缺口不影响 2025 年数值冲突结论，但该日期不应视为已由内部证据核实。"
+    }
+  ],
+  "rationale": "内部证据逐字记录“2025,consolidated,gross_margin,0.62”，外部证据逐字记录“2025年合并毛利率为68%。”。两者的指标、2025 年期间、合并范围及归一化后的 ratio 口径相符，candidate.comparison 的 mismatched_fields 为空；左值 0.62、右值 0.68、delta 与 absolute_delta 均为 0.06、tolerance 为 0，因而支持 CONTRADICTION 及候选摘要所述数值冲突。EVIDENCE_AUDITOR 对两项断言均给出 E2/SUPPORTED；ASSUMPTION_BREAKER 提出的定义、合并边界和版本问题属于后续核查事项，不消除两份材料已记录的数值差异。arbitration.conflicts 为空，无需 resolutions。唯一保留项是内部断言日期缺乏 CSV 直接支持，已列为 MINOR。",
+  "evidence_refs": [
+    "internal:financial-model.csv",
+    "external:public-bp.md"
+  ]
+}

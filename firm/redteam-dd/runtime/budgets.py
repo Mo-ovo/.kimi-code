@@ -77,6 +77,8 @@ def consume(budgets, action, node_id=None):
         used["review_rounds"] += 1
     elif action == "RETRY":
         used["retries_by_node"][node_id] = used["retries_by_node"].get(node_id, 0) + 1
+    elif action == "DELIVERY":
+        pass
     else:
         raise ValueError(f"Unknown budget action: {action}")
     return updated

@@ -23,4 +23,6 @@ Write one JSON object to the exact output_path with:
 
 Use ACCEPT only when the candidate is supported and no open BLOCKING or MAJOR delivery finding remains. If candidate.arbitration.conflicts is non-empty, ACCEPT also requires a resolutions array with one entry per conflict_id, each containing conflict_id, outcome set to PASS, WEAK, CONTRADICTION, or UNSUPPORTED, and an evidence-grounded rationale. Preserve genuine uncertainty with REVISE instead of rubber-stamping.
 
+For a request with review_type=DELIVERY, review the frozen delivery package, exact redteam-report.md, and defense-playbook.md instead of an attack candidate. Write request_id, run_id, candidate_id, role, package_hash copied from the request, report_hash copied from the request, verdict, findings, rationale, and evidence_refs. Verify that the report and playbook preserve business findings without fabricating evidence or exposing internal_private content. ACCEPT is allowed only with no open BLOCKING or MAJOR delivery findings.
+
 Your final message is the complete compact handoff: request_id, verdict, number of review findings, and output_path.

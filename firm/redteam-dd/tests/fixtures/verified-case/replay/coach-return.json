@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "request_id": "__REQUEST_ID__",
+  "run_id": "__RUN_ID__",
+  "candidate_id": "__CANDIDATE_ID__",
+  "role": "DEFENSE_COACH",
+  "playbook_hash": "__PLAYBOOK_HASH__",
+  "evidence_refs": [
+    "internal:financial-model.csv",
+    "external:public-bp.md"
+  ],
+  "limitations": [
+    "本建议仅基于冻结缺口投影，未读取内部私密材料或攻击手内部推理"
+  ]
+}
