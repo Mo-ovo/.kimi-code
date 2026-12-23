@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-003",
+  "synthetic": true,
+  "artifacts": [
+    {
+      "artifact_id": "INT_BP_DRAFT",
+      "path": "internal/bp-draft.md",
+      "source_domain": "internal",
+      "source_type": "narrative",
+      "evidence_level": "L2",
+      "document_date": "2026-01-25",
+      "information_cutoff": "2026-01-31",
+      "sha256": "4db9bb7a9aa0a1fe6a772dff689b03d6c296f004af8483f7523bfecd611dd0e1"
+    },
+    {
+      "artifact_id": "INT_FIN_MODEL",
+      "path": "internal/financial-model.csv",
+      "source_domain": "internal",
+      "source_type": "structured_data",
+      "evidence_level": "L2",
+      "document_date": "2026-01-25",
+      "information_cutoff": "2026-01-31",
+      "sha256": "2d415b437f7c8915f2aeafcf9d708227b3dc48d5657410f3e16180d66ae499ee"
+    },
+    {
+      "artifact_id": "INT_CAP_TABLE",
+      "path": "internal/cap-table.csv",
+      "source_domain": "internal",
+      "source_type": "structured_data",
+      "evidence_level": "L2",
+      "document_date": "2026-01-25",
+      "information_cutoff": "2026-01-31",
+      "sha256": "3e2d5997deb116cb480085a6e8a80a4f0b37d5079afac7740e72cd5642e98c58"
+    },
+    {
+      "artifact_id": "INT_CONTRACT_REGISTER",
+      "path": "internal/contract-register.csv",
+      "source_domain": "internal",
+      "source_type": "structured_data",
+      "evidence_level": "L2",
+      "document_date": "2026-01-18",
+      "information_cutoff": "2026-01-31",
+      "sha256": "f480672955a39d2a1f235c3aaeedcfdec72f3db79d28d8b7f354e1089dd43d59"
+    },
+    {
+      "artifact_id": "INT_TECH_NOTES",
+      "path": "internal/technical-notes.md",
+      "source_domain": "internal",
+      "source_type": "technical_notes",
+      "evidence_level": "L2",
+      "document_date": "2026-01-18",
+      "information_cutoff": "2026-01-31",
+      "sha256": "1ac82a52c390f43df17c500a6d6c1bfa763d1744efe3e89de6f860b2a1ab2774"
+    },
+    {
+      "artifact_id": "EXT_PUBLIC_BP",
+      "path": "external/public-bp.md",
+      "source_domain": "external",
+      "source_type": "narrative",
+      "evidence_level": "L2",
+      "document_date": "2026-01-26",
+      "information_cutoff": "2026-01-31",
+      "sha256": "0b09731eb19e8251e87eb58958579292ab025eb81e78e81ca6c760547df80d1a"
+    },
+    {
+      "artifact_id": "EXT_TEASER",
+      "path": "external/teaser.md",
+      "source_domain": "external",
+      "source_type": "narrative",
+      "evidence_level": "L2",
+      "document_date": "2026-01-26",
+      "information_cutoff": "2026-01-31",
+      "sha256": "30e92e4a01d264081da074e498beaafa606d38b0518072bdee555afcae82ddb3"
+    },
+    {
+      "artifact_id": "EXT_WEBSITE",
+      "path": "external/website-copy.md",
+      "source_domain": "external",
+      "source_type": "published_copy",
+      "evidence_level": "L2",
+      "document_date": "2026-01-22",
+      "information_cutoff": "2026-01-31",
+      "sha256": "0e3c96a9c70d15703dc5d7a907cbb14b9fe149c2945b67240f9f1c55a51b080c"
+    },
+    {
+      "artifact_id": "EXT_PRESS_RELEASE",
+      "path": "external/press-release.md",
+      "source_domain": "external",
+      "source_type": "published_copy",
+      "evidence_level": "L2",
+      "document_date": "2025-12-08",
+      "information_cutoff": "2026-01-31",
+      "sha256": "65d3d32585a63fc11567776703a233868e97888860451f7be41feeea3fa04109"
+    },
+    {
+      "artifact_id": "MEMO_FOUNDER_01",
+      "path": "interview_memos/founder-interview-01.md",
+      "source_domain": "interview_memos",
+      "source_type": "interview_memo",
+      "evidence_level": "L1",
+      "document_date": "2025-12-19",
+      "information_cutoff": "2026-01-31",
+      "sha256": "82db7fce8954a149a65e95ff56378f012716f66157b718cb7d6ef0034c6c01dd"
+    },
+    {
+      "artifact_id": "MEMO_CUSTOMER_01",
+      "path": "interview_memos/customer-interview-01.md",
+      "source_domain": "interview_memos",
+      "source_type": "interview_memo",
+      "evidence_level": "L1",
+      "document_date": "2025-12-16",
+      "information_cutoff": "2026-01-31",
+      "sha256": "4b4117079326d62d98ef474e306c3fbb102faed268216f8e4c06f6172e4f3205"
+    },
+    {
+      "artifact_id": "MEMO_EXPERT_01",
+      "path": "interview_memos/expert-interview-01.md",
+      "source_domain": "interview_memos",
+      "source_type": "interview_memo",
+      "evidence_level": "L1",
+      "document_date": "2026-01-20",
+      "information_cutoff": "2026-01-31",
+      "sha256": "1f92b93b86ab0cc794dc16185d5846e814788799e16254697fe6ec076bebb153"
+    },
+    {
+      "artifact_id": "PRIV_TEST_REPORT",
+      "path": "internal_private/test-report.md",
+      "source_domain": "internal_private",
+      "source_type": "test_report",
+      "evidence_level": "L3",
+      "document_date": "2026-01-16",
+      "information_cutoff": "2026-01-31",
+      "sha256": "e99983c03488638924581d4959c4d1206cb9640b8355507f9083caafde900d79"
+    },
+    {
+      "artifact_id": "PRIV_COST_BREAKDOWN",
+      "path": "internal_private/cost-breakdown.csv",
+      "source_domain": "internal_private",
+      "source_type": "structured_data",
+      "evidence_level": "L2",
+      "document_date": "2026-01-18",
+      "information_cutoff": "2026-01-31",
+      "sha256": "42b54fa8bda82b42ecacc7d992b2ff69bd81298f4ea53794ecc6e3ab0cb966f9"
+    },
+    {
+      "artifact_id": "PRIV_CONTRACT_SOURCE",
+      "path": "internal_private/contract-source.md",
+      "source_domain": "internal_private",
+      "source_type": "contract_source",
+      "evidence_level": "L3",
+      "document_date": "2026-01-18",
+      "information_cutoff": "2026-01-31",
+      "sha256": "bc968a8754d3f39536ba332c2cd95d9ca8890036df40afc8703f95f0217233bb"
+    }
+  ]
+}

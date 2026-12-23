@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-003",
+  "case_version": "1.0.1",
+  "synthetic": true,
+  "generator": "WorkBuddy / Claude Opus 6",
+  "generation_date": "2026-12-22",
+  "prompt_version": "RedTeamDD-synthetic-case-requirements-1.0",
+  "generation_parameters": {
+    "industry": "embodied_robotics",
+    "difficulty": "medium",
+    "language": "zh-CN",
+    "generation_intent": "defective",
+    "requested_defect_types": [
+      "STATUS_CONFLICT",
+      "TEMPORAL_CONFLICT"
+    ]
+  },
+  "random_seed": null,
+  "manual_edits": [
+    {
+      "date": "2026-12-23",
+      "editor": "Kimi Code",
+      "reason": "统一新闻稿正文、证据索引和候选标签中的发布日期",
+      "paths": [
+        "inputs/evidence-index.draft.json",
+        "annotations/case-design.json",
+        "annotations/ground_truth.draft.json"
+      ],
+      "old_value": "2025-12-08",
+      "new_value": "2025-12-20",
+      "raw_input_changed": false
+    }
+  ],
+  "file_hashes": {
+    "inputs/evidence-index.draft.json": "1effed61ccaead03d39e6c6b603188d04c9a3dbfa20608d72ecec38d88cda071",
+    "inputs/external/press-release.md": "65d3d32585a63fc11567776703a233868e97888860451f7be41feeea3fa04109",
+    "inputs/external/public-bp.md": "0b09731eb19e8251e87eb58958579292ab025eb81e78e81ca6c760547df80d1a",
+    "inputs/external/teaser.md": "30e92e4a01d264081da074e498beaafa606d38b0518072bdee555afcae82ddb3",
+    "inputs/external/website-copy.md": "0e3c96a9c70d15703dc5d7a907cbb14b9fe149c2945b67240f9f1c55a51b080c",
+    "inputs/internal/bp-draft.md": "4db9bb7a9aa0a1fe6a772dff689b03d6c296f004af8483f7523bfecd611dd0e1",
+    "inputs/internal/cap-table.csv": "3e2d5997deb116cb480085a6e8a80a4f0b37d5079afac7740e72cd5642e98c58",
+    "inputs/internal/contract-register.csv": "f480672955a39d2a1f235c3aaeedcfdec72f3db79d28d8b7f354e1089dd43d59",
+    "inputs/internal/financial-model.csv": "2d415b437f7c8915f2aeafcf9d708227b3dc48d5657410f3e16180d66ae499ee",
+    "inputs/internal/technical-notes.md": "1ac82a52c390f43df17c500a6d6c1bfa763d1744efe3e89de6f860b2a1ab2774",
+    "inputs/internal_private/contract-source.md": "bc968a8754d3f39536ba332c2cd95d9ca8890036df40afc8703f95f0217233bb",
+    "inputs/internal_private/cost-breakdown.csv": "42b54fa8bda82b42ecacc7d992b2ff69bd81298f4ea53794ecc6e3ab0cb966f9",
+    "inputs/internal_private/test-report.md": "e99983c03488638924581d4959c4d1206cb9640b8355507f9083caafde900d79",
+    "inputs/interview_memos/customer-interview-01.md": "4b4117079326d62d98ef474e306c3fbb102faed268216f8e4c06f6172e4f3205",
+    "inputs/interview_memos/expert-interview-01.md": "1f92b93b86ab0cc794dc16185d5846e814788799e16254697fe6ec076bebb153",
+    "inputs/interview_memos/founder-interview-01.md": "82db7fce8954a149a65e95ff56378f012716f66157b718cb7d6ef0034c6c01dd"
+  },
+  "notes": "所有 SHA-256 由生成脚本对最终文件实际计算；案例为全合成虚构数据，候选标签需独立复核。v1.0.1 仅修正日期元数据并同步更新 evidence-index 哈希，原始新闻稿未修改。"
+}

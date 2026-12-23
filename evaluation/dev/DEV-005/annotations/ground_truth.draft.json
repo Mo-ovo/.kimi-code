@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-005",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "EVIDENCE_INVALID",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "多处引用指向不存在的路径或与主张无关的成本底表，导致关键产品验证主张无法定位任何有效证据",
+      "subject": "YS-J2",
+      "metric": "evidence_reference_validity",
+      "period": "2025",
+      "scope": "product_validation",
+      "unit": "reference",
+      "expected_verdict": "UNSUPPORTED",
+      "invalid_reasons": [
+        "ARTIFACT_PATH_MISSING: internal_private/third-party-certificate.md",
+        "ARTIFACT_PATH_MISSING: internal_private/life-test-2025.csv",
+        "IRRELEVANT_ARTIFACT: internal_private/cost-breakdown.csv 为成本拆分底表，与第三方认证无关"
+      ],
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "YS-J2 已通过第三方检测，报告详见 `internal_private/third-party-certificate.md`",
+          "value": "internal_private/third-party-certificate.md"
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "寿命与可靠性原始数据见 `internal_private/life-test-2025.csv`",
+          "value": "internal_private/life-test-2025.csv"
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "第三方认证依据见 `internal_private/cost-breakdown.csv`",
+          "value": "internal_private/cost-breakdown.csv"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "INT_BP_DRAFT",
+        "EXT_TEASER",
+        "PRIV_COST_BREAKDOWN"
+      ],
+      "rationale": "三个引用的路径中前两个在 inputs/ 中不存在，第三个虽存在但为成本拆分底表，无法支持第三方认证主张；evidence-index.draft.json 中已为存在的文件写入实算 SHA-256，缺陷判定不依赖哈希不符，未编造哈希值"
+    },
+    {
+      "defect_id": "D002",
+      "type": "EVIDENCE_LEVEL_CONFLICT",
+      "severity_candidate": "CRITICAL",
+      "severity_rationale": "把内部台架自测（L2）对外表述为第三方检测认证（L3），属于典型的证据等级越级宣称",
+      "subject": "YS-J2",
+      "metric": "third_party_certification",
+      "period": "2025-12",
+      "scope": "endurance_test",
+      "unit": "evidence_level",
+      "expected_verdict": "UNSUPPORTED",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PRESS_RELEASE",
+          "path": "external/press-release.md",
+          "source_domain": "external",
+          "verbatim_quote": "YS-J2 已获得第三方检测认证，额定负载下累计寿命超过 1,000 小时",
+          "value": "L3_claimed"
+        },
+        {
+          "artifact_id": "PRIV_TEST_REPORT",
+          "path": "internal_private/test-report.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "本报告为曜石动力内部台架自测记录，不构成第三方检测或认证，尚未委托外部机构",
+          "value": "L2_actual"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "第三方检测还没排上，现在是内部台架 1,000 小时自测，额定负载 25 N·m，温升 38 ℃，没有故障",
+          "value": "L2_actual"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PRESS_RELEASE",
+        "PRIV_TEST_REPORT",
+        "MEMO_FOUNDER_01"
+      ],
+      "rationale": "1,000 小时寿命数据确实存在且数字一致，但实际证据等级为内部自测 L2；对外新闻稿宣称已获第三方检测认证 L3，构成 EVIDENCE_LEVEL_CONFLICT 而非数值冲突"
+    },
+    {
+      "defect_id": "D003",
+      "type": "EVIDENCE_LEVEL_CONFLICT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "把单名专家的个人经验判断（L1）对外表述为行业权威机构一致认可（L3）",
+      "subject": "company",
+      "metric": "production_yield_endorsement",
+      "period": "2025-12",
+      "scope": "industry_recognition",
+      "unit": "evidence_level",
+      "expected_verdict": "UNSUPPORTED",
+      "assertions": [
+        {
+          "artifact_id": "EXT_WEBSITE",
+          "path": "external/website-copy.md",
+          "source_domain": "external",
+          "verbatim_quote": "行业权威机构一致认可 YS-J2 的量产良率处于行业领先水平",
+          "value": "L3_claimed"
+        },
+        {
+          "artifact_id": "MEMO_EXPERT_01",
+          "path": "interview_memos/expert-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "以上仅为顾维桢个人基于经验的判断，不代表行业统计或权威机构结论，供尽调追问参考",
+          "value": "L1_actual"
+        },
+        {
+          "artifact_id": "INT_TECH_NOTES",
+          "path": "internal/technical-notes.md",
+          "source_domain": "internal",
+          "verbatim_quote": "量产良率 | 88.5% | 与装配一次通过率同口径，内部统计",
+          "value": "L2_actual"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_WEBSITE",
+        "MEMO_EXPERT_01",
+        "INT_TECH_NOTES"
+      ],
+      "rationale": "官网将行业领先与权威机构一致认可作为既成事实，实际仅有单名专家个人判断 L1 与内部良率统计 L2，无第三方行业统计或机构背书"
+    },
+    {
+      "defect_id": "D004",
+      "type": "EVIDENCE_LEVEL_CONFLICT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "把客户条件性口头意向（L1）对外表述为头部客户采购承诺（L3 性质），且内部合同底稿明确无书面承诺",
+      "subject": "华岑机器人有限公司",
+      "metric": "purchase_commitment",
+      "period": "2025-12",
+      "scope": "2026_pipeline",
+      "unit": "evidence_level",
+      "expected_verdict": "UNSUPPORTED",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "公司已获头部客户采购承诺，2026 年二季度起将进入批量供货阶段",
+          "value": "L3_claimed"
+        },
+        {
+          "artifact_id": "MEMO_CUSTOMER_01",
+          "path": "interview_memos/customer-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "如果他们的寿命数据没问题，明年二季度有可能小批量导入新一代机型，但现在只是口头意向，没有签采购承诺或框架协议",
+          "value": "L1_actual"
+        },
+        {
+          "artifact_id": "PRIV_CONTRACT_SOURCE",
+          "path": "internal_private/contract-source.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "华岑机器人新一代机型导入仍处于口头评估阶段，未签署意向书、框架协议或采购合同",
+          "value": "no_written_commitment"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "MEMO_CUSTOMER_01",
+        "MEMO_FOUNDER_01",
+        "PRIV_CONTRACT_SOURCE"
+      ],
+      "rationale": "对外 BP 宣称已获采购承诺并进入批量供货，实际仅有客户条件性口头意向与创始人一致表述，无书面意向书或框架协议，属证据等级与主张强度不匹配"
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "模组毛利率 35.0%、技术服务毛利率 65.0% 与合并毛利率 40.0% 已明确标注口径且算术一致"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_TEASER",
+        "INT_FIN_MODEL"
+      ],
+      "explanation": "teaser 按一页纸用途省略现金、消耗与成本拆分，未提出与内部冲突的主张"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_MEMO_QUALIFICATION",
+      "artifact_refs": [
+        "MEMO_EXPERT_01",
+        "MEMO_CUSTOMER_01"
+      ],
+      "explanation": "专家与客户访谈纪要自身均明确标注了口述性质与证据边界，纪要内容不构成缺陷；缺陷仅来自外发材料的越级引用"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "LEGITIMATE_NUMERIC_ALIGNMENT",
+      "artifact_refs": [
+        "EXT_PRESS_RELEASE",
+        "PRIV_TEST_REPORT",
+        "INT_TECH_NOTES"
+      ],
+      "explanation": "1,000 小时、温升 38 ℃、320 套出货与 88.5% 一次通过率在各材料中数值一致，D002 的争议仅在证据等级而非数值"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "evidence-index.draft.json 中的 sha256 为对最终文件实算结果；无编造哈希，D001 由缺失路径与不相关引用构成",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

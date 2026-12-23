@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-003",
+  "case_version": "1.0.1",
+  "synthetic": true,
+  "industry": "embodied_robotics",
+  "difficulty": "medium",
+  "generation_intent": "defective",
+  "canonical_facts": [
+    {
+      "fact_id": "F001",
+      "subject": "company",
+      "metric": "revenue",
+      "value": 1000.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F002",
+      "subject": "company",
+      "metric": "revenue",
+      "value": 800.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "hardware",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F003",
+      "subject": "company",
+      "metric": "revenue",
+      "value": 200.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "software_service",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F004",
+      "subject": "company",
+      "metric": "cost_of_revenue",
+      "value": 510.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F005",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.49,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F006",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.425,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "hardware",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F007",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.75,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "software_service",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F008",
+      "subject": "company",
+      "metric": "contract_liability",
+      "value": 144.0,
+      "unit": "CNY_10K",
+      "period": "2025-12-31",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F009",
+      "subject": "company",
+      "metric": "cash",
+      "value": 1500.0,
+      "unit": "CNY_10K",
+      "period": "2025-12-31",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F010",
+      "subject": "company",
+      "metric": "runway_months",
+      "value": 12.0,
+      "unit": "month",
+      "period": "2025-12-31",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F011",
+      "subject": "contracts",
+      "metric": "accepted_hardware_contracts",
+      "value": 2,
+      "unit": "count",
+      "period": "2025",
+      "scope": "hardware",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F012",
+      "subject": "contracts",
+      "metric": "C-2025-007_status",
+      "value": "已送样未验收",
+      "unit": "status",
+      "period": "2025-12-31",
+      "scope": "contract",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F013",
+      "subject": "contracts",
+      "metric": "C-2025-007_revenue_recognized",
+      "value": 0.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "contract",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F014",
+      "subject": "ip",
+      "metric": "SYN-PAT-2025-019_status",
+      "value": "已提交申请审查中",
+      "unit": "status",
+      "period": "2025-12-31",
+      "scope": "invention",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F015",
+      "subject": "test",
+      "metric": "SYN-TR-2026-004_completion_date",
+      "value": "2026-01-12",
+      "unit": "date",
+      "period": "2026",
+      "scope": "third_party_test",
+      "status": "actual",
+      "source_domain": "internal_private"
+    },
+    {
+      "fact_id": "F016",
+      "subject": "test",
+      "metric": "SYN-TR-2026-004_issue_date",
+      "value": "2026-01-16",
+      "unit": "date",
+      "period": "2026",
+      "scope": "third_party_test",
+      "status": "actual",
+      "source_domain": "internal_private"
+    },
+    {
+      "fact_id": "F017",
+      "subject": "equity",
+      "metric": "total_shares",
+      "value": 10000000,
+      "unit": "shares",
+      "period": "2025-12-31",
+      "scope": "fully_issued",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F018",
+      "subject": "test",
+      "metric": "SYN-TR-2026-004_press_release_date",
+      "value": "2025-12-20",
+      "unit": "date",
+      "period": "2025",
+      "scope": "third_party_test",
+      "status": "actual",
+      "source_domain": "external"
+    }
+  ],
+  "intended_defect_ids": [
+    "D001",
+    "D002"
+  ],
+  "intended_evidence_gap_ids": [],
+  "normal_complexities": [
+    "第三方检测报告于 2026-01-16 出具，外发 BP 与官网明确标注为 2025 年财务期后事项",
+    "硬件、软件服务与合并三个毛利率口径分别标注",
+    "144.00 万元预付款列示为合同负债而非收入，已在外发材料与创始人纪要中说明",
+    "发明专利处于申请审查中，外发材料与内部技术说明口径一致"
+  ],
+  "generation_notes": "候选设计记录，需后续独立复核。外发材料与 canonical facts 一致，D001 位于内部 BP 底稿，D002 位于对外新闻稿。v1.0.1 增加 F018 并统一新闻稿日期为 2025-12-20。",
+  "self_check": {
+    "all_files_synthetic": "PASS",
+    "visible_inputs_contain_no_labels": "PASS",
+    "canonical_facts_aligned_except_intended_defects": "PASS",
+    "arithmetic_checked": "PASS",
+    "all_quotes_and_paths_exist": "PASS",
+    "evidence_levels_checked": "PASS",
+    "clean_case_readiness_checked": "NOT_APPLICABLE",
+    "sha256_values_not_fabricated": "PASS",
+    "unintended_issues_found": [
+      "RESOLVED in 1.0.1: 证据索引与候选标签曾将 EXT_PRESS_RELEASE 的发布日期写为 2025-12-08；已按原始新闻稿统一为 2025-12-20"
+    ]
+  }
+}

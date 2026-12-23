@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-004",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "DISCLOSURE_MISMATCH",
+      "severity_candidate": "CRITICAL",
+      "severity_rationale": "对外融资材料与新闻稿宣称三家客户批量交付、出货超 300 台、整机收入 1,800.00 万元，而内部台账显示全部处于送样测试、无量产合同、全年收入仅 120.00 万元，属实质性披露失实，直接影响投资判断",
+      "subject": "company",
+      "metric": "delivery_stage_and_revenue",
+      "period": "2025",
+      "scope": "consolidated",
+      "unit": "mixed",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "自 2025 年三季度起已向三家头部客户实现批量交付，累计交付 300 台以上，2025 年确认整机销售收入 1,800.00 万元",
+          "value": "批量交付/1800.00"
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "公司已进入批量交付阶段，2025 年整机出货超 300 台，服务三家头部客户",
+          "value": "批量交付/300+"
+        },
+        {
+          "artifact_id": "EXT_PRESS_RELEASE",
+          "path": "external/press-release.md",
+          "source_domain": "external",
+          "verbatim_quote": "完成三家客户批量交付，年度交付突破 300 台",
+          "value": "批量交付/300+"
+        },
+        {
+          "artifact_id": "INT_FIN_MODEL",
+          "path": "internal/financial-model.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "2025,consolidated,revenue,120.00,CNY_10K,actual,INT_CONTRACT_REGISTER,样机销售80.00与工艺开发40.00合计",
+          "value": 120.0
+        },
+        {
+          "artifact_id": "INT_CONTRACT_REGISTER",
+          "path": "internal/contract-register.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "T-2025-001,北辰机器人有限公司,CY-H1样机3台,0.00,2025-10-08,,送样测试中,0.00,0.00,送样单非量产合同",
+          "value": "送样测试中"
+        },
+        {
+          "artifact_id": "PRIV_CONTRACT_SOURCE",
+          "path": "internal_private/contract-source.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "小批量样机，用于客户测试验证，不构成量产交付或采购承诺",
+          "value": "非量产交付"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_TEASER",
+        "EXT_PRESS_RELEASE",
+        "INT_FIN_MODEL",
+        "INT_CONTRACT_REGISTER",
+        "PRIV_CONTRACT_SOURCE",
+        "MEMO_FOUNDER_01",
+        "MEMO_CUSTOMER_01"
+      ],
+      "rationale": "外发材料与内部真实现状在交付阶段（批量交付 vs 送样测试）与收入金额（1,800.00 万元 vs 120.00 万元）上同时发生实质冲突，且送样单底稿与客户访谈均确认无量产合同；根因是对外披露失实，按 DISCLOSURE_MISMATCH 归类，而非同口径财务模型误差"
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_WEBSITE",
+        "INT_CONTRACT_REGISTER"
+      ],
+      "explanation": "官网按披露政策未列客户具体名称，且写明处于送样验证阶段，与内部状态一致，不构成披露冲突"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "INT_BP_DRAFT"
+      ],
+      "explanation": "样机销售毛利率 27.5%、工艺开发服务毛利率 50.0% 与合并毛利率 35.0% 已明确标注口径且算术一致"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_CAPACITY_VS_ACTUAL",
+      "artifact_refs": [
+        "INT_TECH_NOTES",
+        "INT_BP_DRAFT"
+      ],
+      "explanation": "试制线设计月产能 30 台与 2025 年实际累计装配 12 台分属设计能力与已实现产量，且均已在内部文件标明"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "外发 press-release、public-bp、teaser 三处同源失实合并为 D001，避免重复计数",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

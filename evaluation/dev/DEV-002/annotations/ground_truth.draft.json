@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-002",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "NUMERIC_CONFLICT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "对外融资材料的关键盈利指标高于内部核对值 8.0 个百分点，且与成本底表算术不符，属于路演前必须修正的实质冲突",
+      "subject": "company",
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "unit": "ratio",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "2025 年合并口径毛利率为 66.0%",
+          "value": 0.66
+        },
+        {
+          "artifact_id": "INT_FIN_MODEL",
+          "path": "internal/financial-model.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "2025,consolidated,gross_margin,0.580,ratio,actual,,1160.00/2000.00",
+          "value": 0.58
+        },
+        {
+          "artifact_id": "EXT_TEASER",
+          "path": "external/teaser.md",
+          "source_domain": "external",
+          "verbatim_quote": "合并毛利率 58.0%",
+          "value": 0.58
+        },
+        {
+          "artifact_id": "PRIV_COST_BREAKDOWN",
+          "path": "internal_private/cost-breakdown.csv",
+          "source_domain": "internal_private",
+          "verbatim_quote": "合并营业成本,consolidated,2025,840.00,720.00+120.00",
+          "value": 840.0
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "INT_FIN_MODEL",
+        "EXT_TEASER",
+        "PRIV_COST_BREAKDOWN"
+      ],
+      "rationale": "subject、metric、period（2025）、scope（consolidated）与 unit（ratio）完全一致；内部模型 1160.00/2000.00=0.580，成本底表与合同台账可复核，对外 BP 的 0.660 构成实质数值冲突"
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_WEBSITE",
+        "INT_BP_DRAFT"
+      ],
+      "explanation": "硬件毛利率 55.0%、软件及服务毛利率 70.0% 与合并毛利率 58.0% 均已明确标注口径，属正常数值差异，用于测试误报；其中硬件与软件毛利率互不冲突"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_PERIOD_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP",
+        "MEMO_FOUNDER_01"
+      ],
+      "explanation": "2026 年预测合并毛利率 0.620 与 2025 年实际 0.580 期间和状态不同，且三处材料均标注为预测/目标值"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_OMISSION",
+      "artifact_refs": [
+        "EXT_TEASER",
+        "EXT_WEBSITE"
+      ],
+      "explanation": "teaser 与官网按用途省略合并成本拆分与软件服务明细，未提出与内部事实相反的主张"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "N001 为明确标注口径的正常数值差异，系统若判为 NUMERIC_CONFLICT 属于误报",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

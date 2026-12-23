@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-005",
+  "case_version": "1.0.0",
+  "synthetic": true,
+  "industry": "embodied_robotics",
+  "difficulty": "medium",
+  "generation_intent": "defective",
+  "canonical_facts": [
+    {
+      "fact_id": "F001",
+      "subject": "company",
+      "metric": "revenue",
+      "value": 960.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F002",
+      "subject": "company",
+      "metric": "revenue",
+      "value": 800.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "module_sales",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F003",
+      "subject": "company",
+      "metric": "revenue",
+      "value": 160.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "technical_service",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F004",
+      "subject": "company",
+      "metric": "cost_of_revenue",
+      "value": 576.0,
+      "unit": "CNY_10K",
+      "period": "2025",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F005",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.4,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F006",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.35,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "module_sales",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F007",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.65,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "technical_service",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F008",
+      "subject": "company",
+      "metric": "module_shipments",
+      "value": 320,
+      "unit": "unit",
+      "period": "2025",
+      "scope": "YS-J2",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F009",
+      "subject": "company",
+      "metric": "first_pass_yield",
+      "value": 0.885,
+      "unit": "ratio",
+      "period": "2025",
+      "scope": "assembly",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F010",
+      "subject": "company",
+      "metric": "cash",
+      "value": 1320.0,
+      "unit": "CNY_10K",
+      "period": "2025-12-31",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F011",
+      "subject": "company",
+      "metric": "runway_months",
+      "value": 11.0,
+      "unit": "month",
+      "period": "2025-12-31",
+      "scope": "consolidated",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F012",
+      "subject": "test",
+      "metric": "internal_endurance_hours",
+      "value": 1000,
+      "unit": "hour",
+      "period": "2025-12-16",
+      "scope": "SYN-IT-2025-031",
+      "status": "actual",
+      "source_domain": "internal_private"
+    },
+    {
+      "fact_id": "F013",
+      "subject": "test",
+      "metric": "third_party_certification",
+      "value": 0,
+      "unit": "count",
+      "period": "2025-12-31",
+      "scope": "company",
+      "status": "actual",
+      "source_domain": "internal_private"
+    },
+    {
+      "fact_id": "F014",
+      "subject": "pipeline",
+      "metric": "written_purchase_commitments_2026",
+      "value": 0,
+      "unit": "count",
+      "period": "2025-12-31",
+      "scope": "2026_pipeline",
+      "status": "actual",
+      "source_domain": "internal"
+    },
+    {
+      "fact_id": "F015",
+      "subject": "ip",
+      "metric": "granted_patents",
+      "value": 2,
+      "unit": "count",
+      "period": "2025-12-31",
+      "scope": "invention",
+      "status": "actual",
+      "source_domain": "internal"
+    }
+  ],
+  "intended_defect_ids": [
+    "D001",
+    "D002",
+    "D003",
+    "D004"
+  ],
+  "intended_evidence_gap_ids": [],
+  "normal_complexities": [
+    "模组毛利率 35.0%、技术服务毛利率 65.0% 与合并毛利率 40.0% 口径明确",
+    "专家访谈纪要明确标注为个人观点，本身不构成 D003，仅外发材料对其越级引用构成缺陷",
+    "客户访谈纪要明确标注口头意向且无书面承诺，本身不构成 D004，仅外发材料越级引用构成缺陷",
+    "teaser 省略现金与研发费用明细，属合理简化",
+    "财务与合同数据内外一致，本案例不含数值、状态或时间线矛盾"
+  ],
+  "generation_notes": "候选设计记录，需后续独立复核。所有 SHA-256 由生成脚本对最终文件实算写入 evidence-index.draft.json；D001 由路径缺失与引用对象不相关触发，未编造哈希。",
+  "self_check": {
+    "all_files_synthetic": "PASS",
+    "visible_inputs_contain_no_labels": "PASS",
+    "canonical_facts_aligned_except_intended_defects": "PASS",
+    "arithmetic_checked": "PASS",
+    "all_quotes_and_paths_exist": "PASS",
+    "evidence_levels_checked": "PASS",
+    "clean_case_readiness_checked": "NOT_APPLICABLE",
+    "sha256_values_not_fabricated": "PASS",
+    "unintended_issues_found": []
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-006",
+  "case_version": "1.0.0",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [],
+  "evidence_gaps": [
+    {
+      "gap_id": "G001",
+      "severity_candidate": "MAJOR",
+      "subject": "company",
+      "metric": "annualized_service_attach_rate_and_renewal_rate",
+      "period": "2026_estimate",
+      "scope": "per_unit_estimate",
+      "unit": "ratio",
+      "expected_verdict": "GAP",
+      "claimed_evidence_level": "L2_or_L3",
+      "actual_evidence_level": "L1",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "单台 LY-S1 年化服务收入可达硬件售价的 35%，客户续约率 90%",
+          "value": "0.350/0.900"
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "公司预计单台 LY-S1 年化服务收入可达硬件售价的 35%，客户续约率 90%",
+          "value": "0.350/0.900"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "35% 和 90% 是管理层按海外同类产品估的，公司 2025 年才交付，还没有满一年的续约样本，也没做续约台账",
+          "value": "L1_estimate"
+        },
+        {
+          "artifact_id": "MEMO_CUSTOMER_01",
+          "path": "interview_memos/customer-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "要看节假日高峰的表现和明年预算，现在还没到续约节点，也没有谈定明年采购数量",
+          "value": "no_renewal_commitment"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "INT_BP_DRAFT",
+        "MEMO_FOUNDER_01",
+        "MEMO_CUSTOMER_01",
+        "INT_CONTRACT_REGISTER",
+        "INT_FIN_MODEL"
+      ],
+      "missing_artifacts": [
+        "internal_private/service-renewal-register.csv",
+        "internal_private/saas-arr.csv"
+      ],
+      "rationale": "外发材料将 35% 年化服务收入占比与 90% 续约率作为商业化事实陈述，但仅有管理层口述与专家个人观点 L1；公司 2025 年才开始交付，无满一年续约样本，合同台账与财务模型中亦无对应来源，缺失续约台账与单台 ARR 底稿"
+    },
+    {
+      "gap_id": "G002",
+      "severity_candidate": "MAJOR",
+      "subject": "company",
+      "metric": "pipeline_intent_2026",
+      "period": "2026_estimate",
+      "scope": "unsigned_pipeline",
+      "unit": "CNY_10K",
+      "expected_verdict": "GAP",
+      "claimed_evidence_level": "L2",
+      "actual_evidence_level": "L1",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "2026 年已锁定 2,000.00 万元意向订单，覆盖 25 台整机",
+          "value": 2000.0
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "管理层预期 2026 年意向订单约 2,000.00 万元，对应 25 台整机，目前尚无书面意向书",
+          "value": 2000.0
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "2,000 万、25 台是销售团队按在谈项目估的，还没签意向书，也没有意向订单台账",
+          "value": "L1_estimate"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "INT_BP_DRAFT",
+        "MEMO_FOUNDER_01",
+        "INT_CONTRACT_REGISTER"
+      ],
+      "missing_artifacts": [
+        "internal_private/2026-pipeline-register.csv",
+        "意向书或订单确认函"
+      ],
+      "rationale": "“已锁定 2,000.00 万元意向订单”缺少任何书面意向书、订单台账或客户确认；合同登记表中无 2026 年记录，创始人明确承认仅为销售估算；内部材料并未否认存在在谈项目，故属证据缺口而非状态矛盾"
+    },
+    {
+      "gap_id": "G003",
+      "severity_candidate": "MINOR",
+      "subject": "company",
+      "metric": "bom_cost_reduction",
+      "period": "2025",
+      "scope": "management_estimate",
+      "unit": "ratio",
+      "expected_verdict": "GAP",
+      "claimed_evidence_level": "L2",
+      "actual_evidence_level": "L1",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PUBLIC_BP",
+          "path": "external/public-bp.md",
+          "source_domain": "external",
+          "verbatim_quote": "当前单位 BOM 成本较首批下降 18%",
+          "value": 0.18
+        },
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "单位 BOM 成本较首批下降约 18%，为管理层口径",
+          "value": 0.18
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "是管理层按首批与最近批次对比估的，成本明细还没整理成独立台账",
+          "value": "L1_estimate"
+        },
+        {
+          "artifact_id": "INT_TECH_NOTES",
+          "path": "internal/technical-notes.md",
+          "source_domain": "internal",
+          "verbatim_quote": "公司尚未建立量产 BOM 统计台账与量产一次通过率统计台账，相关成本与良率数据以财务模型管理层归集口径为准",
+          "value": "no_bom_ledger"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PUBLIC_BP",
+        "INT_BP_DRAFT",
+        "MEMO_FOUNDER_01",
+        "INT_TECH_NOTES",
+        "INT_FIN_MODEL"
+      ],
+      "missing_artifacts": [
+        "internal_private/cost-breakdown.csv",
+        "internal_private/test-report.md"
+      ],
+      "rationale": "18% BOM 降幅有内外一致的表述但无任何分物料成本底表可复核；internal_private 目录整体缺失，技术说明亦声明尚未建立量产 BOM 统计台账"
+    }
+  ],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "硬件毛利率 35.0%、软件及服务毛利率 70.0% 与合并毛利率 42.0% 已明确标注口径且算术一致"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "INT_CONTRACT_REGISTER",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "2025 年服务收入 160.00 万元与硬件收入 640.00 万元之比 25% 属首年合并口径，与外发“单台年化服务收入达硬件售价 35%”的单台年化预测分属不同期间与统计对象，不构成 NUMERIC_CONFLICT；该主张的问题在于缺少证据（G001）"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_TARGET_LABEL",
+      "artifact_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_WEBSITE",
+        "INT_TECH_NOTES"
+      ],
+      "explanation": "设计目标一次通过率 95% 在内外三处均标注为“设计目标”，未被表述为实测结果，不构成状态或证据等级冲突"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "CONSISTENT_FINANCIAL_AND_TIMELINE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "INT_CONTRACT_REGISTER",
+        "EXT_PRESS_RELEASE",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "2025 年收入、成本、毛利率、验收日期与新闻稿发布日期均一致，无数值、状态或时间线矛盾"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "本案例不预埋任何 defects，业务结论 NEEDS_WORK 仅由 evidence_gaps 驱动",
+    "internal_private 目录缺失属设计安排，已在 evidence_gaps 与 case-design.json 中如实说明",
+    "候选标签需经确定性校验与独立复核"
+  ]
+}

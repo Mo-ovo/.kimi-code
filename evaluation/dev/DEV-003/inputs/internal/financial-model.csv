@@ -1,0 +1,16 @@
+本材料为全合成虚构数据，仅用于教学与系统测试。
+period,scope,metric,value,unit,status,source_ref,notes
+2025,consolidated,revenue,1000.00,CNY_10K,actual,INT_CONTRACT_REGISTER,硬件800.00与软件服务200.00合计
+2025,hardware,revenue,800.00,CNY_10K,actual,INT_CONTRACT_REGISTER,2份整机合同验收确认
+2025,software_service,revenue,200.00,CNY_10K,actual,INT_CONTRACT_REGISTER,2份软件与运维协议确认
+2025,consolidated,cost_of_revenue,510.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,硬件460.00与软件服务50.00合计
+2025,hardware,cost_of_revenue,460.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,4台整机BOM与装配测试
+2025,software_service,cost_of_revenue,50.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,实施与运维人工
+2025,consolidated,gross_profit,490.00,CNY_10K,actual,,1000.00-510.00
+2025,consolidated,gross_margin,0.490,ratio,actual,,490.00/1000.00
+2025,hardware,gross_margin,0.425,ratio,actual,,(800.00-460.00)/800.00
+2025,software_service,gross_margin,0.750,ratio,actual,,(200.00-50.00)/200.00
+2025-12-31,consolidated,contract_liability,144.00,CNY_10K,actual,INT_CONTRACT_REGISTER,宁东能源30%预收款未确认收入
+2025-12-31,consolidated,cash,1500.00,CNY_10K,actual,,货币资金
+2025-12-31,consolidated,monthly_net_burn,125.00,CNY_10K,actual,,近6个月月均净现金消耗
+2025-12-31,consolidated,runway_months,12.0,month,actual,,1500.00/125.00

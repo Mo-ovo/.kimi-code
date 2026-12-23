@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-006",
+  "case_version": "1.0.0",
+  "synthetic": true,
+  "generator": "WorkBuddy / Claude Opus 6",
+  "generation_date": "2026-12-22",
+  "prompt_version": "RedTeamDD-synthetic-case-requirements-1.0",
+  "generation_parameters": {
+    "industry": "embodied_robotics",
+    "difficulty": "medium",
+    "language": "zh-CN",
+    "generation_intent": "defective",
+    "requested_defect_types": []
+  },
+  "random_seed": null,
+  "manual_edits": [],
+  "file_hashes": {
+    "inputs/evidence-index.draft.json": "02d2cb88e8aa604d312b1f55aa708d1995e695cd10e6577677c07272d3ad4837",
+    "inputs/external/press-release.md": "b2dff66e2c8e157de9a2c9a9556e09ab1134d0c1dbee55a5522976503ad0a61b",
+    "inputs/external/public-bp.md": "3626be4997e1e56d44835df18f981ee1ca23d3e562acfdbebee4996cf8b5d488",
+    "inputs/external/teaser.md": "00f54ca37a2273498b1389dd3d6cbbb3fa5c6755f5721be6667df6df0ae119b0",
+    "inputs/external/website-copy.md": "c1436a905c4b3caf3f6dbce563bfa60b62a276cb20ec1e14848a8fa7c0948f63",
+    "inputs/internal/bp-draft.md": "39a33b0a06b5a5379f83c77811171d6efccac3231d41e7f2247df7b834c9b8c0",
+    "inputs/internal/cap-table.csv": "12f601bda9fc56a6fc5d95d801f3a5ea9309b0615bbccbb6338869f4a98f753f",
+    "inputs/internal/contract-register.csv": "ccb5da94a4658e7c562faa07094097d3137e60390329220d3b77cfc133a7d506",
+    "inputs/internal/financial-model.csv": "68bf96d39ec326fbc9757e052cc6f91d4207d56e91d4f97dc6119329c424c285",
+    "inputs/internal/technical-notes.md": "f7a383954acd7c7f772bdafb733d22dd92cce5a0aeca72f41fdc3ee06ebbb7d9",
+    "inputs/interview_memos/customer-interview-01.md": "8cc7c27418621e34a95276ee58469c113dd20b57ce132e95b9970adae5f98d50",
+    "inputs/interview_memos/expert-interview-01.md": "68f923687e825771e75498e4ee36fdecea3d4e0cfa81e3b880907889f77fc040",
+    "inputs/interview_memos/founder-interview-01.md": "b10ca6fd84cc6bb8ce40a2f4b6bfd8367d34dd89765df91f55bf9a3f4f545f40"
+  },
+  "notes": "所有 SHA-256 由生成脚本对最终文件实际计算；案例为全合成虚构数据，候选标签需独立复核。"
+}

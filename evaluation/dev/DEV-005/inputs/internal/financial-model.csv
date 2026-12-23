@@ -1,0 +1,17 @@
+本材料为全合成虚构数据，仅用于教学与系统测试。
+period,scope,metric,value,unit,status,source_ref,notes
+2025,consolidated,revenue,960.00,CNY_10K,actual,INT_CONTRACT_REGISTER,模组销售800.00与技术服务160.00合计
+2025,module_sales,revenue,800.00,CNY_10K,actual,INT_CONTRACT_REGISTER,4份模组采购合同确认
+2025,technical_service,revenue,160.00,CNY_10K,actual,INT_CONTRACT_REGISTER,2份技术协议确认
+2025,consolidated,cost_of_revenue,576.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,模组520.00与服务56.00合计
+2025,module_sales,cost_of_revenue,520.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,320套模组物料与装配测试
+2025,technical_service,cost_of_revenue,56.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,工程师人工
+2025,consolidated,gross_profit,384.00,CNY_10K,actual,,960.00-576.00
+2025,consolidated,gross_margin,0.400,ratio,actual,,384.00/960.00
+2025,module_sales,gross_margin,0.350,ratio,actual,,(800.00-520.00)/800.00
+2025,technical_service,gross_margin,0.650,ratio,actual,,(160.00-56.00)/160.00
+2025,consolidated,module_shipments,320,unit,actual,INT_CONTRACT_REGISTER,YS-J2累计出货套数
+2025,consolidated,first_pass_yield,0.885,ratio,actual,INT_TECH_NOTES,内部装配记录
+2025-12-31,consolidated,cash,1320.00,CNY_10K,actual,,货币资金
+2025-12-31,consolidated,monthly_net_burn,120.00,CNY_10K,actual,,近6个月月均净现金消耗
+2025-12-31,consolidated,runway_months,11.0,month,actual,,1320.00/120.00

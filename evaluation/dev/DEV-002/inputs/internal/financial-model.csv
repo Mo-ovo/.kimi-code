@@ -1,0 +1,16 @@
+本材料为全合成虚构数据，仅用于教学与系统测试。
+period,scope,metric,value,unit,status,source_ref,notes
+2025,consolidated,revenue,2000.00,CNY_10K,actual,INT_CONTRACT_REGISTER,硬件1600.00与软件服务400.00合计
+2025,hardware,revenue,1600.00,CNY_10K,actual,INT_CONTRACT_REGISTER,4份整机合同验收确认
+2025,software_service,revenue,400.00,CNY_10K,actual,INT_CONTRACT_REGISTER,2份软件与运维协议确认
+2025,consolidated,cost_of_revenue,840.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,硬件720.00与软件服务120.00合计
+2025,hardware,cost_of_revenue,720.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,8台整机BOM与装配测试
+2025,software_service,cost_of_revenue,120.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,实施与运维人工
+2025,consolidated,gross_profit,1160.00,CNY_10K,actual,,2000.00-840.00
+2025,consolidated,gross_margin,0.580,ratio,actual,,1160.00/2000.00
+2025,hardware,gross_margin,0.550,ratio,actual,,(1600.00-720.00)/1600.00
+2025,software_service,gross_margin,0.700,ratio,actual,,(400.00-120.00)/400.00
+2025-12-31,consolidated,cash,2400.00,CNY_10K,actual,,货币资金
+2025-12-31,consolidated,monthly_net_burn,200.00,CNY_10K,actual,,近6个月月均净现金消耗
+2025-12-31,consolidated,runway_months,12.0,month,actual,,2400.00/200.00
+2026,consolidated,gross_margin_forecast,0.620,ratio,forecast,,预测值非已实现结果

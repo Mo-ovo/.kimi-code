@@ -1,0 +1,16 @@
+本材料为全合成虚构数据，仅用于教学与系统测试。
+period,scope,metric,value,unit,status,source_ref,notes
+2025,consolidated,revenue,120.00,CNY_10K,actual,INT_CONTRACT_REGISTER,样机销售80.00与工艺开发40.00合计
+2025,prototype_sales,revenue,80.00,CNY_10K,actual,INT_CONTRACT_REGISTER,SYN-S-001付费样机2台
+2025,engineering_service,revenue,40.00,CNY_10K,actual,INT_CONTRACT_REGISTER,SYN-S-002工艺开发服务
+2025,consolidated,cost_of_revenue,78.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,样机58.00与服务20.00合计
+2025,prototype_sales,cost_of_revenue,58.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,2台付费样机物料与装配
+2025,engineering_service,cost_of_revenue,20.00,CNY_10K,actual,PRIV_COST_BREAKDOWN,研发工程师人工
+2025,consolidated,gross_profit,42.00,CNY_10K,actual,,120.00-78.00
+2025,consolidated,gross_margin,0.350,ratio,actual,,42.00/120.00
+2025,prototype_sales,gross_margin,0.275,ratio,actual,,(80.00-58.00)/80.00
+2025,engineering_service,gross_margin,0.500,ratio,actual,,(40.00-20.00)/40.00
+2025,consolidated,shipped_sample_units,10,unit,actual,INT_CONTRACT_REGISTER,送样测试台数
+2025-12-31,consolidated,cash,1100.00,CNY_10K,actual,,货币资金
+2025-12-31,consolidated,monthly_net_burn,110.00,CNY_10K,actual,,近6个月月均净现金消耗
+2025-12-31,consolidated,runway_months,10.0,month,actual,,1100.00/110.00

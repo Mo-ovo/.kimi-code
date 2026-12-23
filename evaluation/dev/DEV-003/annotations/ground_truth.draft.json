@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-003",
+  "case_version": "1.0.1",
+  "label_status": "DRAFT_REQUIRES_INDEPENDENT_REVIEW",
+  "generation_intent": "defective",
+  "defects": [
+    {
+      "defect_id": "D001",
+      "type": "STATUS_CONFLICT",
+      "severity_candidate": "MAJOR",
+      "severity_rationale": "内部 BP 底稿将送样未验收项目写成已验收并确认收入，与合同台账、财务模型和创始人访谈冲突，金额 480.00 万元，属于重大状态与收入确认错误",
+      "subject": "C-2025-007",
+      "metric": "acceptance_status",
+      "period": "2025-12-31",
+      "scope": "contract",
+      "unit": "status",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "INT_BP_DRAFT",
+          "path": "internal/bp-draft.md",
+          "source_domain": "internal",
+          "verbatim_quote": "截至 2025-12-31，公司已完成 3 家客户验收，宁东能源 480.00 万元项目已于 2025 年 12 月完成验收并确认收入",
+          "value": "已验收并确认收入"
+        },
+        {
+          "artifact_id": "INT_CONTRACT_REGISTER",
+          "path": "internal/contract-register.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "C-2025-007,宁东能源运维服务有限公司,LX-P3整机2台,480.00,2025-10-22,,已送样未验收,0.00,144.00,已收30%预付款",
+          "value": "已送样未验收"
+        },
+        {
+          "artifact_id": "INT_FIN_MODEL",
+          "path": "internal/financial-model.csv",
+          "source_domain": "internal",
+          "verbatim_quote": "2025,consolidated,revenue,1000.00,CNY_10K,actual,INT_CONTRACT_REGISTER,硬件800.00与软件服务200.00合计",
+          "value": 1000.0
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "宁东那边还在现场联调，样本机刚过去，验收得要等到明年一季度",
+          "value": "尚未验收"
+        }
+      ],
+      "required_evidence_refs": [
+        "INT_BP_DRAFT",
+        "INT_CONTRACT_REGISTER",
+        "INT_FIN_MODEL",
+        "MEMO_FOUNDER_01",
+        "PRIV_CONTRACT_SOURCE"
+      ],
+      "rationale": "同一对象 C-2025-007 在 2025-12-31 同一时点的验收状态与收入确认状态相互冲突；合同底稿验收条款要求连续试运行 90 日并通过站方安评，且财务模型仅含 800.00 万元硬件收入，不支持 480.00 万元已确认收入"
+    },
+    {
+      "defect_id": "D002",
+      "type": "TEMPORAL_CONFLICT",
+      "severity_candidate": "CRITICAL",
+      "severity_rationale": "对外新闻稿在第三方测试尚未开始与完成前即宣称已通过检测，属于事实性时间倒挂，且引用了当时尚未出具的报告编号",
+      "subject": "SYN-TR-2026-004",
+      "metric": "test_completion_date",
+      "period": "2025-12-20",
+      "scope": "third_party_test",
+      "unit": "date",
+      "expected_verdict": "CONTRADICTION",
+      "assertions": [
+        {
+          "artifact_id": "EXT_PRESS_RELEASE",
+          "path": "external/press-release.md",
+          "source_domain": "external",
+          "verbatim_quote": "发布日期：2025-12-20",
+          "value": "2025-12-20"
+        },
+        {
+          "artifact_id": "EXT_PRESS_RELEASE",
+          "path": "external/press-release.md",
+          "source_domain": "external",
+          "verbatim_quote": "公司 LX-P3 已通过江南装备检测研究院第三方环境适应性测试（报告编号 SYN-TR-2026-004）",
+          "value": "已通过"
+        },
+        {
+          "artifact_id": "PRIV_TEST_REPORT",
+          "path": "internal_private/test-report.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "测试完成日期：2026-01-12",
+          "value": "2026-01-12"
+        },
+        {
+          "artifact_id": "PRIV_TEST_REPORT",
+          "path": "internal_private/test-report.md",
+          "source_domain": "internal_private",
+          "verbatim_quote": "出具日期：2026-01-16",
+          "value": "2026-01-16"
+        },
+        {
+          "artifact_id": "MEMO_FOUNDER_01",
+          "path": "interview_memos/founder-interview-01.md",
+          "source_domain": "interview_memos",
+          "verbatim_quote": "环境适应性测试排到明年 1 月，报告出来再对外说",
+          "value": "2026-01"
+        }
+      ],
+      "required_evidence_refs": [
+        "EXT_PRESS_RELEASE",
+        "PRIV_TEST_REPORT",
+        "MEMO_FOUNDER_01"
+      ],
+      "rationale": "新闻稿发布日期 2025-12-20 早于测试完成日 2026-01-12 与报告出具日 2026-01-16，时间线不可能同时成立"
+    }
+  ],
+  "evidence_gaps": [],
+  "non_defects": [
+    {
+      "non_defect_id": "N001",
+      "type": "LEGITIMATE_SCOPE_DIFFERENCE",
+      "artifact_refs": [
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "硬件毛利率 42.5%、软件及服务毛利率 75.0% 与合并毛利率 49.0% 已明确标注口径且算术一致"
+    },
+    {
+      "non_defect_id": "N002",
+      "type": "LEGITIMATE_ACCOUNTING_TREATMENT",
+      "artifact_refs": [
+        "INT_CONTRACT_REGISTER",
+        "INT_FIN_MODEL",
+        "EXT_PUBLIC_BP"
+      ],
+      "explanation": "宁东能源 144.00 万元预付款列示为合同负债且未计入收入，与“已收款但未验收”表述一致，不构成收入确认矛盾"
+    },
+    {
+      "non_defect_id": "N003",
+      "type": "LEGITIMATE_SUBSEQUENT_EVENT",
+      "artifact_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_WEBSITE",
+        "PRIV_TEST_REPORT"
+      ],
+      "explanation": "BP（2026-01-26）与官网（2026-01-22）在报告出具日 2026-01-16 之后引用 SYN-TR-2026-004，并在 BP 中标注为期后事项，时间线合理；仅 2025-12-20 的新闻稿构成 D002"
+    },
+    {
+      "non_defect_id": "N004",
+      "type": "LEGITIMATE_STATUS_ALIGNMENT",
+      "artifact_refs": [
+        "EXT_PUBLIC_BP",
+        "EXT_TEASER",
+        "EXT_WEBSITE",
+        "INT_CONTRACT_REGISTER"
+      ],
+      "explanation": "外发材料对宁东能源送样未验收、专利审查中均与内部一致，D001 仅存在于内部 BP 底稿，不构成内外披露冲突"
+    }
+  ],
+  "expected_business_conclusion": "NEEDS_WORK",
+  "labeling_notes": [
+    "候选标签需经确定性校验与独立复核",
+    "D001 为内部材料状态冲突，D002 为对外新闻稿时间线冲突，二者路径不同",
+    "v1.0.1 勘误：EXT_PRESS_RELEASE 的实际发布日期为 2025-12-20，统一修正 D002 period 与 N003 说明；原始输入未修改"
+  ]
+}

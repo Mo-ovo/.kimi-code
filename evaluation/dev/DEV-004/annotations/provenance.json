@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DEV-004",
+  "case_version": "1.0.0",
+  "synthetic": true,
+  "generator": "WorkBuddy / Claude Opus 6",
+  "generation_date": "2026-12-22",
+  "prompt_version": "RedTeamDD-synthetic-case-requirements-1.0",
+  "generation_parameters": {
+    "industry": "embodied_robotics",
+    "difficulty": "medium",
+    "language": "zh-CN",
+    "generation_intent": "defective",
+    "requested_defect_types": [
+      "DISCLOSURE_MISMATCH"
+    ]
+  },
+  "random_seed": null,
+  "manual_edits": [],
+  "file_hashes": {
+    "inputs/evidence-index.draft.json": "93e3164faed0cac994a573432174850aa15f841ff632797efef186512e2b8fed",
+    "inputs/external/press-release.md": "14e6e717c7cbb12a3cea3eda0ee9d755028930f13eb6f1a3d181e605d169edeb",
+    "inputs/external/public-bp.md": "61b87a2aaf67284523b2699798581c993bc54de8f66417214784a7cead40c974",
+    "inputs/external/teaser.md": "ae25c1161ba86b94a869f94f1ed7ddca3b8f3f6d6f885de9c341b2e28dc95294",
+    "inputs/external/website-copy.md": "ea5b068609bd1f26ef0654400577b8183a3cd3df6d66e5162de600a8b43128d9",
+    "inputs/internal/bp-draft.md": "a49dda331e6aa429a585397c83bc5167ec702036f5989ccfd0c819d992dd4c6b",
+    "inputs/internal/cap-table.csv": "54509d9901ef5c091ce39eeef1f0fa4c02dec602d65c1e0c1b467b2f84c5c7a5",
+    "inputs/internal/contract-register.csv": "d2db5827e6236b2a97ffe5e5620d0468e45adf091b96fff700b1f18ec991f066",
+    "inputs/internal/financial-model.csv": "be5f5d4218c1d9ca9d69cc143fbb93063a18067c66e19bebc5553c451523067d",
+    "inputs/internal/technical-notes.md": "f524e7d1ffc007caa0882e798e7a9dadd41fb25267381476094e0dd37d5ddde9",
+    "inputs/internal_private/contract-source.md": "16cd80405ce3ff346fa58939e7a7eac4d2b5b9d1688fb970751d2aad12346e48",
+    "inputs/internal_private/cost-breakdown.csv": "ade31ac027758b7b76f4ed0d2f851c83735cddc0875fe2bb241cbbf9b24682b3",
+    "inputs/internal_private/test-report.md": "167722475970a9c16e543b99133308eb1eb5128d0a0c41cc4f1a4bcc91f75bbe",
+    "inputs/interview_memos/customer-interview-01.md": "937065126e5eae3f4f0671967f791bffdca41f9701ceefe3c5c01cafb6883e4d",
+    "inputs/interview_memos/expert-interview-01.md": "f1c51c5767025d9791be40b9b33620500d482e19232054ad04ded355470063b2",
+    "inputs/interview_memos/founder-interview-01.md": "f1460675aa833d68a31c40ffc06d1b8eb5084d6c98cef837e364928c8ccf8451"
+  },
+  "notes": "所有 SHA-256 由生成脚本对最终文件实际计算；案例为全合成虚构数据，候选标签需独立复核。"
+}
