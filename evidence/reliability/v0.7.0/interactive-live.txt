@@ -1,0 +1,12 @@
+• I’ll start the live RedTeam DD case and inspect its evidence inputs.
+
+• 工作流已暂停，状态为 **AWAITING_HUMAN_INPUT**（运行 ID：`MINI-RUN-001`）。
+
+  创始人需回答：**“请说明 2025 年合并毛利率，并引用内部证据。”**
+
+  - 请求文件：`.redteam/checkpoints/HCP-001/response-request.json`
+  - 答复写入：`.redteam/checkpoints/HCP-001/human-response.json`
+  - 每项证据需包含：`artifact_id`、`verbatim_quote`、`source_hash`
+  - 未知事实须保留为“无法确认”。
+
+  创始人完成答复文件后，请运行 `/redteam-dd:start respond`。

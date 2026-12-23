@@ -1,0 +1,7 @@
+[
+  {
+    "question_id": "EXPERT-Q1",
+    "question": "请说明虚构样品的额定负载、测试时长和原始记录位置。",
+    "expected_evidence_fields": ["rated_load", "test_duration", "raw_record_path"]
+  }
+]

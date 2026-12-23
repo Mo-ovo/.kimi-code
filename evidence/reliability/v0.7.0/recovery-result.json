@@ -1,0 +1,26 @@
+{
+  "blocked": false,
+  "buckets": {
+    "Inconsistent": [],
+    "Missing": [],
+    "Pending": [
+      ".redteam\\rounds\\1\\answer.json",
+      ".redteam\\rounds\\1\\attack-request.json",
+      ".redteam\\rounds\\1\\stale-review.json",
+      "ACTIVE_REQUEST:REQ-MINI-RUN-001-2"
+    ],
+    "Running": [],
+    "Verified": [
+      "ANCHOR:RAW_INPUTS",
+      "input_manifest_file",
+      "tree"
+    ]
+  },
+  "can_resume": true,
+  "next_step": "AWAIT_ATTACK",
+  "state_revision": 2,
+  "state_status": "IN_PROGRESS",
+  "status": "VERIFIED",
+  "trace_quarantine": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\recovery-case\\.redteam\\quarantine\\trace-original-17d5fbc5e50a48eeaeb647fe12961245.jsonl",
+  "trace_repaired": true
+}

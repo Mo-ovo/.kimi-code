@@ -1,0 +1,15 @@
+{
+  "check_type": "reliability_regression",
+  "coverage": [
+    "interactive pause and evidence-bound human response",
+    "expert brief and E1/E3 intake",
+    "trace repair with preserved original",
+    "input and package-version mismatch blocking",
+    "stale report quarantine without retry consumption",
+    "terminal state no-auto-resume",
+    "worker Running bucket"
+  ],
+  "exit_code": 0,
+  "status": "ok",
+  "tests_run": 10
+}

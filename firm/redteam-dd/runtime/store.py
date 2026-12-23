@@ -27,6 +27,21 @@ def atomic_write_json(path, value):
         raise
 
 
+def atomic_write_text(path, text):
+    path = Path(path).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(prefix=f".{path.name}-", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except Exception:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+
+
 def read_json(path):
     with Path(path).open("r", encoding="utf-8") as handle:
         return json.load(handle)

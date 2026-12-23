@@ -1,0 +1,22 @@
+{
+  "candidate_id": "MINI-CANDIDATE-001",
+  "checkpoint_id": "HCP-001",
+  "expected_evidence_fields": [
+    "artifact_id",
+    "verbatim_quote",
+    "source_hash"
+  ],
+  "instructions": "Batch answers and evidence are accepted only at this checkpoint. Unknown facts must remain 无法确认.",
+  "output_path": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\interactive-case\\.redteam\\checkpoints\\HCP-001\\human-response.json",
+  "question": "请说明2025年合并毛利率，并引用内部证据。",
+  "question_id": "Q-GM-INTERNAL",
+  "run_id": "MINI-RUN-001",
+  "schema_version": "1.0",
+  "target": {
+    "metric": "gross_margin",
+    "period": "2025",
+    "scope": "consolidated",
+    "subject": "company",
+    "unit": "ratio"
+  }
+}

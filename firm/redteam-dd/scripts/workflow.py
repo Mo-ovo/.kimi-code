@@ -12,7 +12,7 @@ from runtime.workflow import VerticalSliceWorkflow
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Controller for the RedTeam DD vertical slice")
-    parser.add_argument("command", choices=("start", "submit-attack", "submit-specialist", "submit-review", "submit-coach", "submit-delivery-review", "approve", "replay", "status"))
+    parser.add_argument("command", choices=("start", "submit-attack", "submit-specialist", "submit-review", "submit-coach", "submit-delivery-review", "submit-human", "approve", "replay", "status"))
     parser.add_argument("--project", type=Path, default=Path.cwd())
     parser.add_argument("--artifact", type=Path)
     parser.add_argument("--role", choices=("EVIDENCE_AUDITOR", "ASSUMPTION_BREAKER"))
@@ -41,6 +41,8 @@ def main(argv=None):
                 if not arguments.role:
                     raise ValueError("--role is required for specialist submissions")
                 result = workflow.submit_specialist(arguments.role, arguments.artifact)
+            elif arguments.command == "submit-human":
+                result = workflow.submit_human_response(arguments.artifact)
             elif arguments.command == "submit-coach":
                 result = workflow.submit_coach(arguments.artifact)
             elif arguments.command == "submit-delivery-review":

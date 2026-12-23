@@ -1,0 +1,18 @@
+{
+  "approved_by": "founder-test",
+  "evidence_level": "E3",
+  "expert_id": "SYNTHETIC-EXPERT-1",
+  "interview_date": "2026-12-23",
+  "interviewer": "founder-test",
+  "recorded_at": "2026-12-23T05:43:23.263154Z",
+  "reviewer_approved": true,
+  "schema_version": "1.0",
+  "session_id": "EXPERT-VERIFIED",
+  "source_path": "expert-memo.md",
+  "source_sha256": "04f8e82dbaa82e59cf9b0daa60717b546fdbee78d48318a49299e6162891f4ba",
+  "status": "VERIFIED",
+  "stored_memo_sha256": "04f8e82dbaa82e59cf9b0daa60717b546fdbee78d48318a49299e6162891f4ba",
+  "system_contacted_expert": false,
+  "verification_method": "CALLBACK",
+  "verification_ref": "synthetic-callback-record-001"
+}

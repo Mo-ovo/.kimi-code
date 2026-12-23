@@ -1,0 +1,7 @@
+{
+  "artifact": "D:\\windows\\Lenovo\\大三上\\DSPF\\finalPJ\\demo\\recovery-case\\.redteam\\quarantine\\stale-review-35954a5c4d1f4045ad22c1204d35628a.json",
+  "reason": "late duplicate test report",
+  "retry_budget_changed": false,
+  "state_revision": 2,
+  "status": "QUARANTINED"
+}

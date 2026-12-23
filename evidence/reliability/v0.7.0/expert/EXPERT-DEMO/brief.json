@@ -1,0 +1,18 @@
+{
+  "human_contact_required": true,
+  "instructions": "A human founder or advisor conducts the interview. AI does not invent answers or expert identity.",
+  "questions": [
+    {
+      "expected_evidence_fields": [
+        "rated_load",
+        "test_duration",
+        "raw_record_path"
+      ],
+      "question": "请说明虚构样品的额定负载、测试时长和原始记录位置。",
+      "question_id": "EXPERT-Q1"
+    }
+  ],
+  "schema_version": "1.0",
+  "session_id": "EXPERT-DEMO",
+  "system_contacts_expert": false
+}

@@ -4,7 +4,7 @@ from runtime.store import append_jsonl, read_jsonl
 
 EVENT_TYPES = {
     "RUN_CREATED", "DISPATCH", "RETURN", "GATE_PASS", "GATE_FAIL", "DECISION",
-    "PAUSE", "RESUME", "DELIVER", "BUDGET_EXHAUSTED",
+    "PAUSE", "RESUME", "DELIVER", "BUDGET_EXHAUSTED", "RECOVERY",
 }
 
 

@@ -1,0 +1,9 @@
+{
+  "expert_id": "SYNTHETIC-EXPERT-1",
+  "interview_date": "2026-12-23",
+  "interviewer": "founder-test",
+  "verification_method": "CALLBACK",
+  "verification_ref": "synthetic-callback-record-001",
+  "reviewer_approved": true,
+  "approved_by": "founder-test"
+}

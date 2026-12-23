@@ -1,0 +1,12 @@
+• I’ll prepare the expert brief for session `EXPERT-COMMAND` using `questions.json`.
+
+• The question file contains the required fields. I’ll generate the brief now.
+
+• Expert brief generated for `EXPERT-COMMAND`.
+
+  - **Path:** `.redteam/expert-intake/EXPERT-COMMAND/brief.json`
+  - **Status:** `BRIEF_READY`
+  - **Questions:** 1
+  - **Evidence level:** `E1` once human-provided interview material is submitted through intake
+
+  A human founder or advisor must conduct the interview.

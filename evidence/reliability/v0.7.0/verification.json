@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.7.0",
+  "package_hash": "023ce9fbec7a34774aa78eacb9c588f484ba2ff84d0413b58865cebeb262e76c",
+  "status": "PASS",
+  "unit_tests": {
+    "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+    "tests_run": 72,
+    "exit_code": 0,
+    "evidence": "evidence/reliability/v0.7.0/unit-tests.txt"
+  },
+  "interactive": {
+    "status": "PAUSED",
+    "next_step": "AWAITING_HUMAN_INPUT",
+    "checkpoint_id": "HCP-001",
+    "attack_rounds_consumed_before_answer": 0,
+    "response_request": "evidence/reliability/v0.7.0/interactive-response-request.json",
+    "saved_state": "evidence/reliability/v0.7.0/interactive-state.json",
+    "cli_stdout": "evidence/reliability/v0.7.0/interactive-live.txt",
+    "cli_progress": "evidence/reliability/v0.7.0/interactive-live-progress.txt",
+    "synthetic_response_regression": "test_interactive_pauses_then_accepts_evidence_bound_human_response"
+  },
+  "expert": {
+    "brief_status": "BRIEF_READY",
+    "pending_intake": "PENDING_REVIEW + E1",
+    "verified_intake": "VERIFIED + E3",
+    "system_contacted_expert": false,
+    "plugin_command": "/redteam-dd:expert-mode",
+    "plugin_command_status": "BRIEF_READY",
+    "actual_artifacts": "evidence/reliability/v0.7.0/expert/",
+    "cli_stdout": "evidence/reliability/v0.7.0/cli-expert.txt",
+    "brief_result": "evidence/reliability/v0.7.0/expert-brief.json",
+    "pending_result": "evidence/reliability/v0.7.0/expert-pending.json",
+    "verified_result": "evidence/reliability/v0.7.0/expert-verified.json"
+  },
+  "recovery": {
+    "four_anchors": [
+      "saved state",
+      "worker status",
+      "actual artifacts and hashes",
+      "raw inputs and package version"
+    ],
+    "five_buckets": [
+      "Verified",
+      "Pending",
+      "Running",
+      "Missing",
+      "Inconsistent"
+    ],
+    "trace_repaired": true,
+    "trace_original_preserved": "evidence/reliability/v0.7.0/quarantined-trace-original.jsonl",
+    "before_state": "evidence/reliability/v0.7.0/recovery-before-state.json",
+    "after_state": "evidence/reliability/v0.7.0/recovery-after-state.json",
+    "after_trace": "evidence/reliability/v0.7.0/recovery-after-trace.jsonl",
+    "reconciliation": "evidence/reliability/v0.7.0/recovery-result.json",
+    "stale_report_quarantined_without_retry": true,
+    "stale_report": "evidence/reliability/v0.7.0/quarantined-stale-review.json",
+    "quarantine_result": "evidence/reliability/v0.7.0/quarantine-result.json",
+    "plugin_command": "/redteam-dd:recover",
+    "plugin_command_status": "VERIFIED",
+    "plugin_command_stdout": "evidence/reliability/v0.7.0/cli-recover.txt",
+    "terminal_no_auto_resume_test": "test_terminal_state_never_auto_resumes",
+    "package_mismatch_test": "test_package_mismatch_and_input_change_block_recovery",
+    "concurrent_revision_test": "test_controller_lock_blocks_concurrent_writer"
+  },
+  "self_check": {
+    "command": "kimi -p \"/redteam-dd:start self-check\"",
+    "exit_code": 0,
+    "reliability_tests_run": 10,
+    "stdout": "evidence/reliability/v0.7.0/cli-self-check.txt",
+    "progress": "evidence/reliability/v0.7.0/cli-self-check-progress.txt"
+  },
+  "source_managed_reliability_outputs_match": true,
+  "deployment": {
+    "status": "ok",
+    "issues": [],
+    "evidence": "evidence/reliability/v0.7.0/deployment-check.json"
+  }
+}

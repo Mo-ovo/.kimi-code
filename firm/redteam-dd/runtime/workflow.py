@@ -9,11 +9,13 @@ from runtime.coverage import business_conclusion as evaluate_business_conclusion
 from runtime.coverage import complete_check, downgrade_evidence
 from runtime.delivery import DeliveryMixin
 from runtime.evidence import validate_evidence_report
+from runtime.human import HumanMixin
 from runtime.identity import GateError, require_identity
 from runtime.inputs import artifact_map, build_input_manifest, validate_assertion_evidence, verify_input_manifest
 from runtime.numeric import compare_numeric
 from runtime.package import sha256_file
 from runtime.parallel import OUTPUT_FILES, REQUEST_FILES, initial_batch, pending_roles, register_return, require_parallel_identity, role_request
+from runtime.recovery import reconcile
 from runtime.responder import AnswerBook
 from runtime.schemas import require_object, require_text, validate_assertion, validate_finding
 from runtime.store import atomic_write_json, read_json
@@ -33,7 +35,7 @@ def render_recorded(value, bindings):
     return value
 
 
-class VerticalSliceWorkflow(DeliveryMixin):
+class VerticalSliceWorkflow(DeliveryMixin, HumanMixin):
     def __init__(self, project_root):
         self.project_root = Path(project_root).resolve()
         self.controller = RunController(self.project_root)
@@ -76,19 +78,22 @@ class VerticalSliceWorkflow(DeliveryMixin):
                 self.config,
                 manifest,
                 package_version,
-                sha256_file(self.project_root / self.config["answer_book_path"]),
+                sha256_file(self.project_root / self.config["answer_book_path"]) if self.config["response_mode"] == "simulated" else None,
             )
             tree = InterrogationTree()
             tree.add_node(self.seed_node())
             self.controller.update_tree(0, tree)
         else:
+            recovery = reconcile(self.project_root, package_version)
+            if recovery["blocked"]:
+                raise GateError(f"Recovery reconciliation blocked continuation: {recovery['buckets']['Inconsistent']}")
             state = self.controller.load_state()
-            if state["package_version"] != package_version:
-                raise GateError("Active package_version does not match the run's bound package_version")
-            verify_input_manifest(self.project_root, read_json(self.manifest_path))
         state = self.controller.load_state()
         if state["status"] in {"COMPLETED", "EXHAUSTED", "CANCELLED"}:
             return self.terminal_result(state)
+        if state["status"] == "PAUSED" and state["next_step"] == "AWAITING_HUMAN_INPUT":
+            checkpoint = self.controller.runtime_root / "checkpoints" / state["active_checkpoint_id"] / "response-request.json"
+            return {"next_step": "AWAITING_HUMAN_INPUT", "request": read_json(checkpoint), "state": state}
         if state["next_step"] == "AWAIT_COACH" and state["active_request_id"]:
             path = self.delivery_root() / "coach-request.json"
             if path.exists():
@@ -120,6 +125,9 @@ class VerticalSliceWorkflow(DeliveryMixin):
         raise GateError(f"Unsupported workflow next_step: {state['next_step']}")
 
     def dispatch_attack(self):
+        human_pause = self.pause_for_human()
+        if human_pause is not None:
+            return human_pause
         state = self.controller.dispatch(
             self.controller.load_state()["state_revision"],
             "ATTACK",
@@ -137,11 +145,21 @@ class VerticalSliceWorkflow(DeliveryMixin):
                 state["state_revision"], "DECISION", initialize, {"batch_id": state["active_request_id"]}
             )
         round_root = self.round_root(state["round"])
-        book = AnswerBook.load(self.project_root, self.config["answer_book_path"])
         manifest = read_json(self.manifest_path)
-        response = book.answer(self.seed["question_id"], self.project_root, manifest)
+        if self.config["response_mode"] == "interactive":
+            response = read_json(state["pending_human_response"])
+            atomic_write_json(round_root / "answer.json", response)
+
+            def clear_pending(updated):
+                updated.pop("pending_human_response", None)
+
+            state = self.controller.commit(state["state_revision"], "DECISION", clear_pending, {"response_received": True})
+        else:
+            book = AnswerBook.load(self.project_root, self.config["answer_book_path"])
+            response = book.answer(self.seed["question_id"], self.project_root, manifest)
         response_path = round_root / "answer.json"
-        atomic_write_json(response_path, response)
+        if self.config["response_mode"] != "interactive":
+            atomic_write_json(response_path, response)
         if len(response["assertions"]) != 1:
             raise GateError("The vertical slice requires exactly one internal answer assertion")
         seed_assertions = [validate_assertion(item) for item in self.config.get("seed_assertions", [])]
