@@ -1,0 +1,88 @@
+{
+  "case_count": 6,
+  "cases": [
+    {
+      "case_id": "DEV-001",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 5,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "DEV-002",
+      "expected_numeric_conflicts": 1,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 1.0,
+      "missed": [
+        "D001"
+      ],
+      "non_defect_count": 3,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "DEV-003",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 4,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "DEV-004",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 3,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "DEV-005",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 4,
+      "unmatched_findings": []
+    },
+    {
+      "case_id": "DEV-006",
+      "expected_numeric_conflicts": 0,
+      "false_positive_rate": 0.0,
+      "false_positives": [],
+      "finding_count": 0,
+      "matched": [],
+      "miss_rate": 0.0,
+      "missed": [],
+      "non_defect_count": 4,
+      "unmatched_findings": []
+    }
+  ],
+  "detected_numeric_conflicts": 0,
+  "expected_numeric_conflicts": 1,
+  "false_positive_rate": 0.0,
+  "miss_rate": 1.0,
+  "rules_sha256": "9fada6eda6bf43e145ee3d89d476ab2c554b40285795a92f8981c67159c4ecbe",
+  "schema_version": "1.0",
+  "scope": "NUMERIC_CONFLICT raw-material extraction",
+  "total_findings": 0,
+  "unmatched_finding_count": 0
+}

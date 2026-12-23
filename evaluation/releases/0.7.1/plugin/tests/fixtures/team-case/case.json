@@ -1,0 +1,73 @@
+{
+  "case_id": "TEAM-001",
+  "response_mode": "simulated",
+  "answer_book_path": "answer-book.json",
+  "run_id": "TEAM-RUN-001",
+  "candidate_id": "TEAM-CANDIDATE-001",
+  "seed_question": {
+    "node_id": "NODE-1",
+    "question_id": "Q-GM-INTERNAL",
+    "canonical_question": "2025年合并毛利率的内部口径是什么",
+    "question": "请说明2025年合并毛利率，并引用内部证据。",
+    "comparison_artifact_id": "external:public-bp.md",
+    "target": {
+      "subject": "company",
+      "metric": "gross_margin",
+      "period": "2025",
+      "scope": "consolidated",
+      "unit": "ratio"
+    },
+    "dimension": "finance",
+    "depth_level": "D1"
+  },
+  "required_roles": [
+    "CONTRADICTION_HUNTER",
+    "EVIDENCE_AUDITOR",
+    "ASSUMPTION_BREAKER"
+  ],
+  "seed_assertions": [
+    {
+      "assertion_id": "A-GM-EXTERNAL",
+      "subject": "company",
+      "metric": "gross_margin",
+      "value": 0.68,
+      "period": "2025",
+      "scope": "consolidated",
+      "unit": "ratio",
+      "source_domain": "external",
+      "artifact_id": "external:public-bp.md",
+      "speaker": "虚构公司",
+      "role": "external_bp",
+      "date": "2026-01-15",
+      "verbatim_quote": "2025年合并毛利率为68%。",
+      "source_type": "business_plan",
+      "source_hash": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62",
+      "round": 1,
+      "claimed_level": "E2"
+    }
+  ],
+  "check_role_map": {
+    "CHECK-GM-CROSS": "CONTRADICTION_HUNTER",
+    "CHECK-GM-EVIDENCE": "EVIDENCE_AUDITOR"
+  },
+  "coverage_cells": [
+    {
+      "dimension": "finance",
+      "depth": "D3",
+      "coverage_status": "UNEXPLORED",
+      "business_status": "PASS",
+      "evidence_level": "E2",
+      "required_check_ids": ["CHECK-GM-CROSS", "CHECK-GM-EVIDENCE"],
+      "completed_check_ids": [],
+      "review_status": "PENDING",
+      "assertion_ids": ["A-GM-INTERNAL", "A-GM-EXTERNAL"]
+    }
+  ],
+  "budgets": {
+    "max_elapsed_seconds": 60,
+    "max_attack_rounds": 4,
+    "max_nodes": 12,
+    "max_retries_per_node": 2,
+    "max_review_rounds": 6
+  }
+}
