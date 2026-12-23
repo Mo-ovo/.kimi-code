@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "role": "ASSUMPTION_BREAKER",
+  "contract": "agents/assumption-breaker.md",
+  "version": "0.4.2",
+  "overall_status": "PASS",
+  "checks": {
+    "necessity": {"status": "PASS", "evidence": "The role exposes hidden assumptions and binds expert-style follow-up questions to required evidence fields without answering for the company."},
+    "role_contract": {"status": "PASS", "evidence": "Inputs, outputs, Read/Write tools, question rubric, dimension/depth enums, target object, and output path are explicit."},
+    "context": {"status": "PASS", "evidence": "Only the target fact, observed issue, expert rubric, and two cited artifacts were supplied."},
+    "model_python_boundary": {"status": "PASS", "evidence": "The role proposes assumptions and questions; Python computes fingerprints and rejects answer or verdict fields."},
+    "permissions_and_privacy": {"status": "PASS", "evidence": "All basis_refs are limited to supplied artifacts and no technical parameter or expert testimony is fabricated."},
+    "state_and_errors": {"status": "PASS", "evidence": "v0.4.0 exposed prose dimensions and numeric depths; v0.4.1 exposed a string target. Both were rejected, and v0.4.2 added explicit contracts and regression tests."},
+    "real_verification": {"status": "PASS", "evidence": "ROLE-ASSUMPTION-003 produced four assumptions and seven valid questions; Python accepted output/assumptions-v042.json with hash f7590b7d1481d2137c8c452ae411c7da03f90f6f8dee49f1bb63c23cfa9fe254."}
+  },
+  "course_check": {
+    "works": "PASS",
+    "can_be_checked": "PASS",
+    "improves": "Two real schema failures were converted into explicit contracts and regression evidence; formal Evo adoption still requires the reserved evaluation."
+  },
+  "evidence": [
+    "demo/role-check/output/assumptions.json",
+    "evidence/team/v0.4.0/assumption-enum-validation.json",
+    "demo/role-check/output/assumptions-v041.json",
+    "evidence/team/v0.4.1/assumption-target-validation.json",
+    "demo/role-check/output/assumptions-v042.json",
+    "evidence/team/v0.4.2/assumption-validation.json",
+    "evidence/team/v0.4.2/assumption-live-progress.txt"
+  ]
+}

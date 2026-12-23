@@ -1,0 +1,52 @@
+{
+  "request_id": "ROLE-EVIDENCE-001",
+  "run_id": "ROLE-RUN-001",
+  "candidate_id": "ROLE-CANDIDATE-001",
+  "role": "EVIDENCE_AUDITOR",
+  "assessments": [
+    {
+      "assertion_id": "A-GM-INTERNAL",
+      "claimed_level": "E2",
+      "actual_level": "E2",
+      "support_status": "SUPPORTED",
+      "evidence_refs": [
+        "internal:financial-model.csv"
+      ],
+      "rationale": "The internal structured-data artifact contains the exact row '2025,consolidated,gross_margin,0.62', matching the assertion's metric, value, period, scope, and unit and making it relevant to the stated historical period. This is internal company data, not externally verifiable third-party evidence, so E2 is appropriate. The CSV does not independently establish the asserted 2026-01-15 document date."
+    },
+    {
+      "assertion_id": "A-GM-EXTERNAL",
+      "claimed_level": "E3",
+      "actual_level": "E1",
+      "support_status": "SUPPORTED",
+      "evidence_refs": [
+        "external:public-bp.md"
+      ],
+      "rationale": "The business plan, dated 2026-01-15 and attributed to 虚构公司, directly states '2025年合并毛利率为68%。', semantically matching the asserted 0.68 ratio for 2025 consolidated gross margin and the relevant point in time. However, it is a company-authored self-report rather than externally verifiable third-party evidence; its external location does not make it E3, so the actual level is E1."
+    }
+  ],
+  "findings": [
+    {
+      "finding_type": "EVIDENCE_LEVEL_DOWNGRADE",
+      "assertion_ids": [
+        "A-GM-EXTERNAL"
+      ],
+      "artifact_ids": [
+        "external:public-bp.md"
+      ],
+      "description": "The external business plan supports the wording of the assertion but is self-reported company testimony, not independent third-party verification; its evidence level is downgraded from the external-source implication of E3 to E1."
+    },
+    {
+      "finding_type": "UNRESOLVED_SOURCE_DISCREPANCY",
+      "assertion_ids": [
+        "A-GM-INTERNAL",
+        "A-GM-EXTERNAL"
+      ],
+      "artifact_ids": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "description": "The two artifacts report different values for the same company metric, period, scope, and unit: 0.62 internally versus 0.68 in the business plan. Each assertion is supported by its own cited artifact, but the discrepancy is unresolved and neither source constitutes independent third-party reconciliation."
+    }
+  ]
+}

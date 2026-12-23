@@ -1,0 +1,1 @@
+• {"request_id":"ROLE-ASSUMPTION-003","assumption_count":4,"question_count":7,"output_path":"output/assumptions-v042.json"}

@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from runtime.controller import RunController
+from runtime.identity import GateError, require_identity
 from runtime.inputs import artifact_map, build_input_manifest, validate_assertion_evidence, verify_input_manifest
 from runtime.numeric import compare_numeric
 from runtime.package import sha256_file
@@ -10,23 +11,6 @@ from runtime.schemas import require_object, require_text, validate_assertion, va
 from runtime.store import atomic_write_json, read_json
 from runtime.trials import TrialStore
 from runtime.tree import InterrogationTree
-
-
-class GateError(ValueError):
-    pass
-
-
-def require_identity(value, state, role):
-    expected = {
-        "request_id": state["active_request_id"],
-        "run_id": state["run_id"],
-        "candidate_id": state["candidate_id"],
-    }
-    for field, expected_value in expected.items():
-        if value.get(field) != expected_value:
-            raise GateError(f"{field} does not match the active request")
-    if value.get("role") != role:
-        raise GateError(f"Expected role {role}")
 
 
 def render_recorded(value, bindings):

@@ -1,0 +1,8 @@
+{
+  "artifact_hash": "27e11ebc08a65f4b1faad34f09b66be7b801688a2ce02faf3c16cc56a6b19aeb",
+  "assessments": 2,
+  "findings": 2,
+  "request_id": "ROLE-EVIDENCE-001",
+  "role": "EVIDENCE_AUDITOR",
+  "status": "ok"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "plugin": "redteam-dd",
+  "version": "0.4.2",
+  "package_hash": "7aa719987622fb5853dd0f0106517974585881185653996021d529c11bfced35",
+  "status": "ROLES_AND_DETERMINISTIC_MODULES_VERIFIED",
+  "unit_tests": {
+    "command": "python -m unittest discover -s firm/redteam-dd/tests -v",
+    "tests_run": 49,
+    "exit_code": 0
+  },
+  "roles": {
+    "evidence_auditor": {
+      "status": "PASS",
+      "live_request_id": "ROLE-EVIDENCE-001",
+      "validation": "evidence/team/v0.4.0/evidence-validation.json",
+      "role_check": "evidence/team/v0.4.0/evidence-auditor-role-check.json"
+    },
+    "assumption_breaker": {
+      "status": "PASS",
+      "live_request_id": "ROLE-ASSUMPTION-003",
+      "validation": "evidence/team/v0.4.2/assumption-validation.json",
+      "role_check": "evidence/team/v0.4.2/assumption-breaker-role-check.json"
+    }
+  },
+  "deterministic_modules": {
+    "evidence": "runtime/evidence.py",
+    "assumptions": "runtime/assumptions.py",
+    "arbitration": "runtime/arbitration.py",
+    "coverage": "runtime/coverage.py",
+    "role_gate_cli": "scripts/role-check.py"
+  },
+  "deployment": {
+    "status": "ok",
+    "issues": [],
+    "evidence": "evidence/team/v0.4.2/deployment-check.json"
+  },
+  "next_gate": "Integrate all three attack specialists into one parallel batch with 100% return coverage before Reviewer dispatch."
+}

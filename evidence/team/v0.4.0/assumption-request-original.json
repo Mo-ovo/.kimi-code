@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "request_id": "ROLE-ASSUMPTION-001",
+  "run_id": "ROLE-RUN-001",
+  "candidate_id": "ROLE-CANDIDATE-001",
+  "role": "ASSUMPTION_BREAKER",
+  "output_path": "output/assumptions.json",
+  "artifacts": [
+    {
+      "artifact_id": "internal:financial-model.csv",
+      "path": "internal/financial-model.csv",
+      "source_domain": "internal",
+      "sha256": "dbca4e94f208a39f0b71672b9a2c9001d6c95e612900f7e6377be0f2dff9fbfc"
+    },
+    {
+      "artifact_id": "external:public-bp.md",
+      "path": "external/public-bp.md",
+      "source_domain": "external",
+      "sha256": "1f3940c36aefe4cdbc052ada7f85da9515a4fd3cb6bbe55c28e8a99a77741b62"
+    }
+  ],
+  "target": {
+    "subject": "company",
+    "metric": "gross_margin",
+    "period": "2025",
+    "scope": "consolidated",
+    "unit": "ratio"
+  },
+  "observed_issue": "同一期间的合并毛利率在内部模型中为0.62，在外发BP中为0.68。需要提出能区分统计口径、成本漏计和外发错误的后续问题。",
+  "expert_rubric": [
+    "追问必须绑定收入、营业成本、统计范围和期间证据字段",
+    "不得替公司回答",
+    "不得把专家人格问题当成真实专家意见"
+  ]
+}

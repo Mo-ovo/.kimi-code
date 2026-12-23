@@ -167,11 +167,11 @@ case_id：中性案例编号，例如 CASE_001
 
 使用以下证据阶梯：
 
-- `L1`：公司人员或访谈中的口述；
-- `L2`：内部数据、内部底稿或纪要线索；
-- `L3`：可外部核验的第三方证据，例如可回访客户、合同、中标公告或检测报告。
+- `E1`：公司人员或访谈中的口述；
+- `E2`：内部数据、内部底稿或纪要线索；
+- `E3`：可外部核验的第三方证据，例如可回访客户、合同、中标公告或检测报告。
 
-访谈纪要本身不自动构成 L3。若主张声称具有第三方背书，实际却只有口述或二手转述，可设计为 `EVIDENCE_LEVEL_CONFLICT`。
+访谈纪要本身不自动构成 E3。若主张声称具有第三方背书，实际却只有口述或二手转述，可设计为 `EVIDENCE_LEVEL_CONFLICT`。
 
 ### 5.5 真实感与噪声
 
@@ -411,7 +411,7 @@ case_id：中性案例编号，例如 CASE_001
       "path": "internal/financial-model.csv",
       "source_domain": "internal",
       "source_type": "structured_data",
-      "evidence_level": "L2",
+      "evidence_level": "E2",
       "document_date": "2026-01-15",
       "information_cutoff": "2025-12-31",
       "sha256": null
@@ -438,7 +438,7 @@ case_id：中性案例编号，例如 CASE_001
   "synthetic": true,
   "generator": "填写实际生成工具或模型名称",
   "generation_date": "填写实际日期",
-  "prompt_version": "RedTeamDD-synthetic-case-requirements-1.0",
+  "prompt_version": "RedTeamDD-synthetic-case-requirements-1.1",
   "generation_parameters": {
     "industry": "embodied_robotics",
     "difficulty": "medium",

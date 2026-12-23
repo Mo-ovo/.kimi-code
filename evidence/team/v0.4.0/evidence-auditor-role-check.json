@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "role": "EVIDENCE_AUDITOR",
+  "contract": "agents/evidence-auditor.md",
+  "version": "0.4.0",
+  "overall_status": "PASS",
+  "checks": {
+    "necessity": {"status": "PASS", "evidence": "Semantic evidence sufficiency and evidence-level review are distinct from numeric conflict extraction and independent delivery review."},
+    "role_contract": {"status": "PASS", "evidence": "Inputs, outputs, Read/Write tools, E0-E3 rubric, required assertion coverage, permitted artifacts, and output path are explicit."},
+    "context": {"status": "PASS", "evidence": "Only the two requested assertions and two cited artifacts were supplied."},
+    "model_python_boundary": {"status": "PASS", "evidence": "The role assesses semantic support while Python enforces identities, levels, references, and effective_level=min(claimed, actual)."},
+    "permissions_and_privacy": {"status": "PASS", "evidence": "Only output/evidence-audit.json was generated; all references passed the request allowlist."},
+    "state_and_errors": {"status": "PASS", "evidence": "Full assertion coverage, unknown references, duplicate assertions, and invalid levels are blocked by runtime/evidence.py."},
+    "real_verification": {"status": "PASS", "evidence": "ROLE-EVIDENCE-001 produced two assessments and passed scripts/role-check.py with artifact hash 27e11ebc08a65f4b1faad34f09b66be7b801688a2ce02faf3c16cc56a6b19aeb."}
+  },
+  "course_check": {
+    "works": "PASS",
+    "can_be_checked": "PASS",
+    "improves": "Evidence downgrades feed later coverage and Evo evaluation without treating company-authored external materials as automatic third-party evidence."
+  },
+  "evidence": [
+    "demo/role-check/output/evidence-audit.json",
+    "evidence/team/v0.4.0/evidence-validation.json",
+    "evidence/team/v0.4.0/evidence-live.txt",
+    "evidence/team/v0.4.0/evidence-live-progress.txt"
+  ]
+}

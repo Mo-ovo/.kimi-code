@@ -1,0 +1,8 @@
+{
+  "artifact_hash": "f7590b7d1481d2137c8c452ae411c7da03f90f6f8dee49f1bb63c23cfa9fe254",
+  "assumptions": 4,
+  "questions": 7,
+  "request_id": "ROLE-ASSUMPTION-003",
+  "role": "ASSUMPTION_BREAKER",
+  "status": "ok"
+}

@@ -1,0 +1,163 @@
+{
+  "request_id": "ROLE-ASSUMPTION-002",
+  "run_id": "ROLE-RUN-001",
+  "candidate_id": "ROLE-CANDIDATE-001",
+  "role": "ASSUMPTION_BREAKER",
+  "assumptions": [
+    {
+      "assumption_id": "A-001",
+      "statement": "内部模型的0.62与外发BP的68%被视为可直接比较的同一2025年合并毛利率，且两份材料的期间和合并统计范围定义一致。",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "两份材料使用相同的期间、范围和指标标签却给出不同数值；若期间或合并范围不同，差异可能来自统计口径而非数据错误，需先验证可比性。"
+    },
+    {
+      "assumption_id": "A-002",
+      "statement": "两份材料被认为采用相同的毛利率公式、收入与营业成本定义及比率/百分比换算，且差异不是由展示方式、四舍五入或公式引用造成。",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "0.62与68%可能同时涉及计算和呈现环节；不核对公式、输入值和单位，无法区分计算口径差异与外发错误。"
+    },
+    {
+      "assumption_id": "A-003",
+      "statement": "内部模型的0.62被隐含地当作营业成本完整、归集和分摊一致且没有漏计的结果。",
+      "basis_refs": [
+        "internal:financial-model.csv"
+      ],
+      "rationale": "将内部值作为基准会隐含成本完整性假设；营业成本漏计、跨期或分类不一致可能解释其与外发68%的差异。"
+    },
+    {
+      "assumption_id": "A-004",
+      "statement": "两份材料被认为使用完整且一致的2025年合并收入，收入确认、内部交易抵销和截止性处理没有差异。",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "毛利率不仅受营业成本影响；收入确认或抵销口径不同也会改变结果，需与成本因素分别核查。"
+    },
+    {
+      "assumption_id": "A-005",
+      "statement": "外发BP的68%被隐含地视为来自与内部模型相同且可追溯的数据版本，外发摘录、转录、计算和发布过程未引入错误。",
+      "basis_refs": [
+        "internal:financial-model.csv",
+        "external:public-bp.md"
+      ],
+      "rationale": "内部模型与外发材料不一致时，不能预设任何一份正确；数据版本和外发传递过程是独立于统计口径及成本完整性的待验证解释。"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q-001",
+      "canonical_question": "两份材料的毛利率公式、收入和营业成本口径是否一致？",
+      "question": "请提供内部模型和外发BP各自计算2025年合并毛利率的公式、收入与营业成本输入值及单位，并展示0.62与68%的对应计算过程；两者是否均采用同一收入减营业成本口径？",
+      "target": "company",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "revenue",
+        "operating_cost",
+        "gross_margin_formula",
+        "source_input_values",
+        "unit"
+      ],
+      "dimension": "finance",
+      "depth_level": "D1"
+    },
+    {
+      "question_id": "Q-002",
+      "canonical_question": "两份材料的期间与合并统计范围是否完全一致？",
+      "question": "请列示两份材料的2025年期间起止、纳入合并的主体和业务范围、内部交易抵销及收入与营业成本的归属规则，并提供范围变更或截止性调整记录；这些差异能否解释0.62与68%的不同？",
+      "target": "company",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "revenue",
+        "operating_cost",
+        "consolidation_entities",
+        "elimination_entries",
+        "cutoff_adjustments"
+      ],
+      "dimension": "finance",
+      "depth_level": "D1"
+    },
+    {
+      "question_id": "Q-003",
+      "canonical_question": "收入差异是否来自确认、抵销或漏计？",
+      "question": "请将两份材料用于毛利率计算的2025年合并收入逐项与内部收入明细及合并抵销记录勾稽，标出确认时点、收入类别、抵销和任何未纳入项目，并量化其对毛利率差异的影响。",
+      "target": "company",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "revenue",
+        "operating_cost",
+        "revenue_recognition",
+        "revenue_reconciliation",
+        "consolidation_eliminations",
+        "gross_margin_bridge"
+      ],
+      "dimension": "finance",
+      "depth_level": "D2"
+    },
+    {
+      "question_id": "Q-004",
+      "canonical_question": "营业成本是否完整计入且两份材料分类一致？",
+      "question": "请提供两份材料2025年合并营业成本的逐项明细、成本归集与分摊规则及与总账和合并报表的勾稽，明确哪些成本已计入或排除在毛利率计算之外，并检查是否存在漏计、跨期或分类不一致；请量化相关影响。",
+      "target": "company",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "revenue",
+        "operating_cost",
+        "cost_line_items",
+        "cost_allocation_policy",
+        "cost_reconciliation",
+        "cost_inclusion_exclusion",
+        "gross_margin_bridge"
+      ],
+      "dimension": "finance",
+      "depth_level": "D2"
+    },
+    {
+      "question_id": "Q-005",
+      "canonical_question": "外发BP的68%是否由内部数据准确传递和计算？",
+      "question": "请提供外发BP所用数据版本、计算底稿、公式引用、单位转换及发布前复核记录，将68%的收入、营业成本和毛利率与内部模型0.62逐项核对，并定位任何外发摘录、转录、公式或版本差异。",
+      "target": "company",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "revenue",
+        "operating_cost",
+        "source_version",
+        "calculation_workbook",
+        "formula_references",
+        "unit_conversion",
+        "publication_review"
+      ],
+      "dimension": "finance",
+      "depth_level": "D2"
+    },
+    {
+      "question_id": "Q-006",
+      "canonical_question": "能否用统一口径桥接并解释全部毛利率差异？",
+      "question": "请在不预设任一份材料正确的前提下，按同一2025年期间和合并范围重建收入、营业成本及毛利率，提供从0.62到68%的桥接表，分别列示统计口径、收入或成本漏计与分类、期间或范围、外发错误及单位或公式因素的影响，并注明每项调整所依据的内部记录。",
+      "target": "company",
+      "expected_evidence_fields": [
+        "period",
+        "scope",
+        "revenue",
+        "operating_cost",
+        "gross_margin_bridge",
+        "adjustment_reason",
+        "adjustment_amount",
+        "supporting_internal_records",
+        "recalculated_gross_margin"
+      ],
+      "dimension": "finance",
+      "depth_level": "D3"
+    }
+  ]
+}
